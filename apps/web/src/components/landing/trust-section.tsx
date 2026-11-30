@@ -25,13 +25,13 @@ const testimonials = [
   },
 ]
 
+// Aliados con acuerdo vigente; se agregan conforme se firmen más.
 const partners = [
-  { name: 'Notaría 45', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Notaria45.jpg' },
-  { name: 'Colegio de Notarios', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Colegiodenotarios.png' },
-  { name: 'AMPI', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/AMPI.png' },
-  { name: 'PROFECO', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/PROFECO.png' },
-  { name: 'CNBV', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/CNBV.png' },
-  { name: 'RAN', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Logo_RAN.png' },
+  { name: 'TANNER & Asociados', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/aliados/tanner-asociados.png' },
+  { name: 'Golf & Beach Properties', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/aliados/gbp-golf-beach.png' },
+  { name: 'UPIM · Unión de Profesionales Inmobiliarios de México', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/aliados/upim.png' },
+  { name: 'Academia Iberoamericana de Estudios Inmobiliarios', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/aliados/academia-iberoamericana.png' },
+  { name: 'livit PRO · Blindaje de Arrendamiento', src: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/aliados/livit-pro.png' },
 ]
 
 export function TrustSection() {
@@ -118,7 +118,7 @@ export function TrustSection() {
               {[...partners, ...partners, ...partners].map((partner, i) => (
                 <div
                   key={`${partner.name}-${i}`}
-                  className="relative h-16 w-24 shrink-0 opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-20 sm:w-32"
+                  className="relative h-16 w-36 shrink-0 opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-20 sm:w-44"
                 >
                   <Image
                     src={partner.src}
@@ -127,7 +127,7 @@ export function TrustSection() {
                     placeholder="blur"
                     blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzNnLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMyMDIwMjAiLz48L3N2Zz4="
                     className="object-contain"
-                    sizes="128px"
+                    sizes="176px"
                   />
                 </div>
               ))}
