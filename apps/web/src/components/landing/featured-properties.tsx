@@ -15,7 +15,7 @@ import { cleanPhotoSrc } from '@/lib/clean-photo'
 /* ------------------------------------------------------------------ */
 
 const FALLBACK_IMAGE =
-  'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Casa1.jpg'
+  'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Casa1.webp'
 
 /** Tabs are pure views over the same published set — no extra queries. */
 const filterTabs = [
@@ -359,7 +359,7 @@ export function FeaturedProperties() {
 
                       {/* Price overlay */}
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pt-10 pb-3">
-                        <div className="text-[10px] text-white/60">Precio</div>
+                        <div className="text-xs text-white/60">Precio</div>
                         <div className="text-lg font-bold text-white">
                           {property.price}
                         </div>

@@ -132,7 +132,7 @@ export function SecurityBrcSection() {
                 style={{ background: 'radial-gradient(circle at 60% 40%, hsl(221 83% 53% / 0.4), transparent 60%)' }}
               />
               <Image
-                src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Seguridad.png"
+                src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Seguridad.webp"
                 alt="Familia protegida por BitHauss BRC"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

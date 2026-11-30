@@ -182,7 +182,7 @@ export default function LoginPage() {
         {/* Links row */}
         <div className="flex items-center justify-between text-xs">
           <Link
-            href="#"
+            href="/auth/recuperar"
             className="text-primary hover:underline"
           >
             ¿Olvidaste tu contraseña?

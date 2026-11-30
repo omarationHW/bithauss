@@ -36,6 +36,13 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs";
 import { createClient } from "@/lib/supabase/client";
+import {
+  LIMITS,
+  validateEmail,
+  validateMessage,
+  validateName,
+  validatePhone,
+} from "@/lib/form-validation";
 import { ShieldBrc } from '@/components/ui/shield-brc'
 import { FichaTecnicaTemplate } from "@/components/propiedades/ficha-tecnica-template";
 import { PropertyVideoGallery } from "@/components/propiedades/property-video-gallery";
@@ -310,8 +317,13 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
     e.preventDefault();
     setError(null);
 
-    if (!name.trim() || !email.trim()) {
-      setError("Nombre y email son obligatorios.");
+    const invalid =
+      validateName(name) ??
+      validateEmail(email) ??
+      validatePhone(phone) ??
+      validateMessage(message);
+    if (invalid) {
+      setError(invalid);
       return;
     }
 
@@ -322,7 +334,7 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
         property_id: propertyId,
         owner_id: ownerId,
         name: name.trim(),
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         phone: phone.trim() || null,
         message: message.trim() || null,
         status: "NUEVO",
@@ -430,6 +442,8 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
             className="text-sm"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            maxLength={LIMITS.name}
+            autoComplete="name"
             required
           />
         </div>
@@ -442,6 +456,8 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
             className="text-sm"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            maxLength={LIMITS.email}
+            autoComplete="email"
             required
           />
         </div>
@@ -454,6 +470,9 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
             className="text-sm"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            maxLength={LIMITS.phone}
+            autoComplete="tel"
+            inputMode="tel"
           />
         </div>
         <div className="space-y-1.5">
@@ -465,6 +484,7 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
             className="text-sm"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
+            maxLength={LIMITS.message}
           />
         </div>
         <Button
@@ -476,7 +496,7 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
           {sending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
           {sending ? "Enviando..." : "Enviar mensaje"}
         </Button>
-        <p className="text-center text-[10px] text-muted-foreground">
+        <p className="text-center text-xs text-muted-foreground">
           Al contactar, aceptas nuestros{" "}
           <Link href="#" className="underline hover:text-foreground">
             términos de servicio

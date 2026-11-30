@@ -61,7 +61,7 @@ const properties = [
     area: 320,
     address: "Insurgentes 890, Del Valle, Benito Juárez\nCDMX, C.P. 03100",
     notary: "Camila Torres Aguilar",
-    image: "https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/casa8.jpg",
+    image: "https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/casa8.webp",
     timeAgo: "Hace 6 Horas",
     timeLabel: "Agregado",
     isNew: true,
@@ -140,7 +140,7 @@ export function NearbyProperties() {
                       Certificado BRC
                     </span>
                   )}
-                  <div className="text-white/60 text-[10px]">Precio</div>
+                  <div className="text-white/60 text-xs">Precio</div>
                   <div className="text-white font-bold text-lg">
                     {property.price}
                   </div>

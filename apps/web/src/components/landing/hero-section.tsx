@@ -106,7 +106,7 @@ export function HeroSection() {
     <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-[var(--header-offset)]">
       {/* Background image */}
       <Image
-        src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/header.jpg"
+        src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/header.webp"
         alt="BitHauss - Compra, vende y renta bienes raíces certificados"
         fill
         className="object-cover"

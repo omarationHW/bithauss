@@ -214,7 +214,7 @@ function mapProperty(p: PropertyFromDB): MappedProperty {
     area: p.area_total || 0,
     brc: p.brc_status === "CERTIFICADO",
     // Sin la marca de agua de la inmobiliaria (ver lib/clean-photo.ts).
-    image: cleanPhotoSrc(p.featured_image_url, 960) || "https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Casa1.jpg",
+    image: cleanPhotoSrc(p.featured_image_url, 960) || "https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Casa1.webp",
     tag: op === "VENTA_RENTA" ? "Compra o Renta" : op === "RENTA" ? "Renta" : "Compra",
     operation: op,
     type: p.type ? (PROPERTY_TYPE_MAP[p.type.toUpperCase()] ?? p.type) : "",
@@ -941,7 +941,7 @@ function PropiedadesPageInner() {
                     style={{ animationDelay: `${i * 50}ms` }}
                   >
                     {/* Time label */}
-                    <div className="flex items-center gap-1 px-3 py-2 text-[10px] xl:text-[9px] text-muted-foreground">
+                    <div className="flex items-center gap-1 px-3 py-2 text-xs text-muted-foreground">
                       <Home className="h-3 w-3" />
                       <span>Agregado</span>
                       <span className="font-semibold text-foreground">{property.timeAgo}</span>
@@ -1017,7 +1017,7 @@ function PropiedadesPageInner() {
 
                       {/* Price overlay */}
                       <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent pt-10 pb-2 px-3">
-                        <div className="text-white/60 text-[9px]">Precio</div>
+                        <div className="text-white/60 text-xs">Precio</div>
                         <div className="text-white font-bold text-sm xl:text-base">{property.price}</div>
                       </div>
                     </div>
@@ -1038,18 +1038,18 @@ function PropiedadesPageInner() {
                         </button>
                       </div>
 
-                      <div className="flex items-center gap-1.5 mt-1.5 text-[10px] text-muted-foreground flex-wrap">
+                      <div className="flex items-center gap-1.5 mt-1.5 text-xs text-muted-foreground flex-wrap">
                         {property.bedrooms > 0 && <span>● {property.bedrooms} rec.</span>}
                         {property.bathrooms > 0 && <span>● {property.bathrooms} baños</span>}
                         {property.area > 0 && <span>● {property.area}m²</span>}
                       </div>
 
-                      <p className="mt-1.5 text-[10px] text-muted-foreground whitespace-pre-line leading-relaxed line-clamp-2">
+                      <p className="mt-1.5 text-xs text-muted-foreground whitespace-pre-line leading-relaxed line-clamp-2">
                         {property.address}
                       </p>
 
                       {property.notary && (
-                        <p className="mt-1.5 text-[10px] text-muted-foreground">
+                        <p className="mt-1.5 text-xs text-muted-foreground">
                           Notario: <span className="font-semibold text-foreground">{property.notary}</span>
                         </p>
                       )}
