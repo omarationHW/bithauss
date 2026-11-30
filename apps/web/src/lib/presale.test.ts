@@ -8,6 +8,9 @@ describe("isPresale", () => {
     "Departamento en pre-venta",
     "Pre venta exclusiva",
     "Últimas preventas",
+    "Pre–venta con descuento",
+    "Pre_venta",
+    "No es casa, es preventa",
   ])("detecta %s", (title) => {
     expect(isPresale({ title })).toBe(true);
   });
@@ -18,6 +21,15 @@ describe("isPresale", () => {
 
   it.each(["Departamento en venta", "Casa en renta", "Venta de oficina"])("no marca %s", (title) => {
     expect(isPresale({ title, description: "Escriturado, listo para habitar" })).toBe(false);
+  });
+
+  it.each([
+    "Entrega inmediata, no es preventa",
+    "Ya no es preventa: escriturado",
+    "Departamento sin preventa",
+    "No es una preventa",
+  ])("no marca la negación %s", (description) => {
+    expect(isPresale({ title: "Departamento en venta", description })).toBe(false);
   });
 
   it("tolera datos vacíos", () => {

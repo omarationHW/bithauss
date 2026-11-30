@@ -10,8 +10,12 @@
 
 create or replace function public.is_presale_text(p_title text, p_description text)
 returns boolean language sql immutable as $$
-  select coalesce(p_title, '') || ' ' || coalesce(p_description, '')
-         ~* '\mpre[[:space:]-]?ventas?\M|\mpresale\M';
+  -- "no es preventa", "sin preventa" o "ni preventa" dicen lo contrario.
+  select regexp_replace(
+           coalesce(p_title, '') || ' ' || coalesce(p_description, ''),
+           '\m(no[[:space:]]+(es|son|está|esta|hay)[[:space:]]+((una?|de|en)[[:space:]]+)?|sin[[:space:]]+|ni[[:space:]]+)pre[[:space:]_–-]?ventas?\M',
+           ' ', 'gi')
+         ~* '\mpre[[:space:]_–-]?ventas?\M|\mpresale\M';
 $$;
 
 create or replace function public.brc_expedientes_block_presale()
