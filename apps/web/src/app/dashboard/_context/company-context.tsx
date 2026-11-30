@@ -89,7 +89,7 @@ export function CompanyProvider({ children }: { children: ReactNode }) {
 /**
  * Filtro PostgREST `or` para los inmuebles visibles: la inmobiliaria elegida o,
  * con "Todas", los propios más los de las inmobiliarias que la sesión opera.
- * El ADMIN sin selección conserva "los míos".
+ * El ADMIN con "Todas" ve todo (la RLS ya se lo permite).
  */
 export function propertyScope(
   userId: string,
@@ -98,6 +98,7 @@ export function propertyScope(
   active: Pick<CompanyAccess, "id"> | null,
 ): string {
   if (active) return `company_id.eq.${active.id}`;
-  if (isAdmin || companies.length === 0) return `owner_id.eq.${userId}`;
+  if (isAdmin) return "id.not.is.null";
+  if (companies.length === 0) return `owner_id.eq.${userId}`;
   return `owner_id.eq.${userId},company_id.in.(${companies.map((c) => c.id).join(",")})`;
 }
