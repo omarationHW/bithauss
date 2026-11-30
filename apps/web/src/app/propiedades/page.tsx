@@ -691,29 +691,44 @@ function PropiedadesPageInner() {
     ...initialFilters,
     operationType: parseOperation(searchParams.get("op")),
     query: searchParams.get("q") ?? "",
+    state: searchParams.get("estado") ?? "",
     city: searchParams.get("ciudad") ?? "",
+    neighborhood: searchParams.get("colonia") ?? "",
     types: searchParams.get("tipo") ? [searchParams.get("tipo") as string] : [],
   }));
 
-  // The home hero and the city cards link here with ?op / ?q / ?ciudad / ?tipo.
+  // The home hero and the region cards link here with ?op / ?q / ?estado /
+  // ?ciudad / ?colonia / ?tipo.
   // Those were previously ignored, so every one of those links landed on an
   // unfiltered list.
   useEffect(() => {
     const op = parseOperation(searchParams.get("op"));
     const q = searchParams.get("q") ?? "";
+    const estado = searchParams.get("estado") ?? "";
     const ciudad = searchParams.get("ciudad") ?? "";
+    const colonia = searchParams.get("colonia") ?? "";
     const tipo = searchParams.get("tipo");
     setFilters((f) => {
       const types = tipo ? [tipo] : f.types;
       if (
         f.operationType === op &&
         f.query === q &&
+        f.state === estado &&
         f.city === ciudad &&
+        f.neighborhood === colonia &&
         f.types.join() === types.join()
       ) {
         return f;
       }
-      return { ...f, operationType: op, query: q, city: ciudad, types };
+      return {
+        ...f,
+        operationType: op,
+        query: q,
+        state: estado,
+        city: ciudad,
+        neighborhood: colonia,
+        types,
+      };
     });
   }, [searchParams]);
 

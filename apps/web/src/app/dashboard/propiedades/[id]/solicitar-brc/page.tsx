@@ -35,6 +35,7 @@ import { BrcPriceSummary } from "./brc-price-summary";
 import { useUser } from "@/app/dashboard/_context/user-context";
 import { ShieldBrc } from '@/components/ui/shield-brc'
 import { BrcExclusionNotice } from '@/components/ui/brc-exclusion-notice'
+import { isPresale } from '@/lib/presale'
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 /* ------------------------------------------------------------------ */
@@ -59,6 +60,7 @@ interface Property {
   brc_status: string;
   type: string | null;
   operation: string | null;
+  description: string | null;
 }
 
 interface BrcTariff {
@@ -223,7 +225,7 @@ export default function SolicitarBrcPage() {
         const { data: prop, error: propError } = await supabase
           .from("properties")
           .select(
-            "id, title, address_line, street, exterior_number, interior_number, neighborhood, zip_code, city, state, price, price_sale, currency, brc_status, type, operation",
+            "id, title, address_line, street, exterior_number, interior_number, neighborhood, zip_code, city, state, price, price_sale, currency, brc_status, type, operation, description",
           )
           .eq("id", id)
           .single();
@@ -843,6 +845,30 @@ export default function SolicitarBrcPage() {
           className="text-sm font-semibold text-blue-600 hover:underline"
         >
           Ver mis expedientes
+        </Link>
+      </div>
+    );
+  }
+
+  /* ---- Preventa: no se certifica ---- */
+  if (isPresale(property)) {
+    return (
+      <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center gap-4 text-center">
+        <AlertCircle className="h-12 w-12 text-amber-500" />
+        <p className="text-lg font-semibold text-gray-900">
+          Esta propiedad está en preventa
+        </p>
+        <p className="text-sm text-gray-600">
+          La certificación BRC aplica únicamente a propiedades edificadas y
+          escrituradas, por lo que no es posible continuar con el trámite. Si
+          la propiedad ya no es preventa, actualiza su título y descripción.
+        </p>
+        <BrcExclusionNotice className="text-left" />
+        <Link
+          href="/dashboard/propiedades"
+          className="text-sm font-semibold text-blue-600 hover:underline"
+        >
+          Volver a propiedades
         </Link>
       </div>
     );
