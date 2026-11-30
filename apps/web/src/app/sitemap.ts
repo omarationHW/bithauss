@@ -13,19 +13,21 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "daily" 
   { path: "/nosotros", priority: 0.5, changeFrequency: "monthly" },
 ];
 
-async function publishedProperties(): Promise<{ id: string; updated_at: string | null }[]> {
+type Row = { id: string; slug: string | null; updated_at: string | null };
+
+async function publishedProperties(): Promise<Row[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return [];
   const supabase = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const rows: { id: string; updated_at: string | null }[] = [];
+  const rows: Row[] = [];
   // PostgREST corta en 1000 filas por petición: se pagina.
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("properties")
-      .select("id, updated_at")
+      .select("id, slug, updated_at")
       .eq("status", "PUBLICADO")
       .order("id")
       .range(from, from + 999);
@@ -50,7 +52,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: r.priority,
     })),
     ...properties.map((p) => ({
-      url: `${SITE_URL}/propiedades/${p.id}`,
+      // Igual que el canonical de la página: el slug cuando existe.
+      url: `${SITE_URL}/propiedades/${encodeURIComponent(p.slug || p.id)}`,
       lastModified: p.updated_at ? new Date(p.updated_at) : now,
       changeFrequency: "weekly" as const,
       priority: 0.8,

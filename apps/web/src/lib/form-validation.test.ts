@@ -30,6 +30,10 @@ describe("form-validation", () => {
     expect(validatePhone("12345")).toMatch(/10 dígitos/);
     expect(validatePhone("55 1234 abcd")).toMatch(/10 dígitos/);
     expect(phoneDigits("+52 55 1234 5678")).toBe("5512345678");
+    expect(validatePhone("+52 1 55 1234 5678")).toBeNull();
+    expect(validatePhone("55.1234.5678")).toBeNull();
+    expect(validatePhone("+1 (310) 555-1234")).toBeNull();
+    expect(validatePhone("1 310 555 1234")).toMatch(/10 dígitos/);
   });
 
   it("RFC de persona moral y física", () => {
@@ -38,6 +42,8 @@ describe("form-validation", () => {
     expect(validateRfc("")).toBeNull();
     expect(validateRfc("", { required: true })).toMatch(/obligatorio/);
     expect(validateRfc("TAA13101")).toMatch(/no es válido/);
+    expect(validateRfc("TAA-131010-HN6")).toBeNull();
+    expect(validateRfc("ÑAÑ&800101AB1")).toBeNull();
   });
 
   it("mensaje", () => {

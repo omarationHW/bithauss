@@ -4,7 +4,7 @@ import { Home, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Página no encontrada | BitHauss",
+  title: "Página no encontrada",
   robots: { index: false },
 };
 

@@ -172,8 +172,12 @@ export default function RegistroPage() {
     }
 
     // Formato de teléfono y RFC (si se capturaron).
+    // Teléfono secundario y RFC solo existen en el formulario de broker e inmobiliaria.
     const formatError =
-      validatePhone(phone) ?? validatePhone(secondaryPhone) ?? validateRfc(rfc);
+      validatePhone(phone) ??
+      (isBroker || isInmobiliaria
+        ? validatePhone(secondaryPhone) ?? validateRfc(rfc)
+        : null);
     if (formatError) {
       setError(formatError);
       return;
@@ -488,7 +492,7 @@ export default function RegistroPage() {
               id="rfc"
               placeholder="XAXX010101000"
               value={rfc}
-              onChange={(e) => setRfc(e.target.value.toUpperCase().slice(0, 13))}
+              onChange={(e) => setRfc(e.target.value.toUpperCase().replace(/[\s-]/g, "").slice(0, 13))}
               disabled={loading}
               maxLength={13}
             />

@@ -67,6 +67,12 @@ export async function GET(request: Request) {
     }
   }
 
+  // Enlace de recuperación caducado, ya usado o abierto en otro navegador:
+  // la pantalla de contraseña nueva, sin sesión, ofrece pedir otro enlace.
+  if (next === "/auth/nueva-contrasena") {
+    return NextResponse.redirect(`${origin}/auth/nueva-contrasena`);
+  }
+
   // If something went wrong, redirect to login with error
   return NextResponse.redirect(`${origin}/auth/login?error=callback_error`);
 }
