@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -11,6 +11,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { ShieldBrc } from '@/components/ui/shield-brc'
 import { SecurityBrcSection } from "@/components/nosotros/security-brc-section";
+import { MEMBERSHIP_TRIAL_DAYS } from "@bithauss/config";
+import { formatCount, getPlatformStats } from "@/lib/platform-stats";
 
 export const metadata: Metadata = {
   title: "Nosotros",
@@ -176,18 +178,25 @@ const values = [
   },
 ];
 
-const platformStats = [
-  { value: "2,500+", label: "Propiedades" },
-  { value: "150+", label: "Notarios" },
-  { value: "500+", label: "Brokers" },
-  { value: "32", label: "Estados" },
-];
 
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
 
-export default function NosotrosPage() {
+/** Se regenera cada hora con las cifras reales del inventario. */
+export const revalidate = 3600;
+
+export default async function NosotrosPage() {
+  const live = await getPlatformStats();
+  const platformStats = live
+    ? [
+        { value: formatCount(live.properties), label: "Propiedades publicadas" },
+        { value: formatCount(live.states), label: "Estados" },
+        { value: formatCount(live.cities), label: "Municipios" },
+        { value: `${MEMBERSHIP_TRIAL_DAYS} días`, label: "De prueba gratis" },
+      ]
+    : [];
+
   return (
     <main className="min-h-screen">
       {/* ============================================================ */}
@@ -521,9 +530,9 @@ export default function NosotrosPage() {
       </section>
 
       {/* ============================================================ */}
-      {/*  8. Números que nos respaldan — COMENTADO temporalmente      */}
+      {/*  8. Números que nos respaldan (cifras reales del inventario)  */}
       {/* ============================================================ */}
-      {false && (
+      {platformStats.length > 0 && (
         <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
             <h2 className="text-2xl sm:text-3xl font-bold text-center mb-12">

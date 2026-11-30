@@ -1,10 +1,23 @@
-﻿import { ShieldBrc } from "@/components/ui/shield-brc"
+import { MEMBERSHIP_TRIAL_DAYS } from "@bithauss/config";
+import { ShieldBrc } from "@/components/ui/shield-brc";
+import { formatCount, getPlatformStats } from "@/lib/platform-stats";
 
-export default function AuthLayout({
+export default async function AuthLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const live = await getPlatformStats();
+  const stats = [
+    ...(live
+      ? [
+          { value: formatCount(live.properties), label: "Propiedades publicadas" },
+          { value: formatCount(live.cities), label: "Municipios" },
+        ]
+      : []),
+    { value: `${MEMBERSHIP_TRIAL_DAYS} días`, label: "De prueba gratis" },
+  ];
+
   return (
     <div className="flex min-h-screen">
       {/* Left branding panel - hidden on mobile */}
@@ -22,27 +35,20 @@ export default function AuthLayout({
           <p className="text-xl font-medium text-blue-100">
             Bienes Raíces Certificados
           </p>
-          <p className="text-sm leading-relaxed text-blue-200/80">
-            La plataforma líder en México para comprar, vender y rentar
-            propiedades con certificación blockchain. Transacciones seguras,
-            documentación verificada y la confianza que necesitas en cada
-            operación inmobiliaria.
+          <p className="text-sm leading-relaxed text-blue-100/90">
+            Portal inmobiliario con CRM y certificación BRC: cada expediente
+            pasa por revisión documental y validación notarial antes de
+            certificarse.
           </p>
           <div className="mx-auto h-px w-16 bg-white/20" />
-          <div className="flex items-center justify-center gap-8 text-xs text-blue-200/60">
-            <div className="text-center">
-              <p className="text-2xl font-bold text-white">2,500+</p>
-              <p>Propiedades</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold text-white">1,200+</p>
-              <p>Brokers</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold text-white">98%</p>
-              <p>Satisfacción</p>
-            </div>
-          </div>
+          <dl className="flex items-start justify-center gap-8 text-xs text-blue-100/80">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse text-center">
+                <dt className="mt-1">{s.label}</dt>
+                <dd className="text-2xl font-bold text-white">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 
