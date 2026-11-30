@@ -12,7 +12,7 @@ type Step = {
 
 const steps: Step[] = [
   {
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Solicitud.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Solicitud-png.webp',
     title: 'Solicitud',
     description:
       'El propietario o broker inicia el proceso de certificación registrando la propiedad en la plataforma.',
@@ -21,7 +21,7 @@ const steps: Step[] = [
     keepOriginalColor: true,
   },
   {
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/verificacion-documental.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/verificacion-documental.webp',
     title: 'Verificación Documental',
     description:
       'Nuestro equipo legal apoyado con Inteligencia Artificial efectúa la primera revisión documental del Inmueble',
@@ -30,7 +30,7 @@ const steps: Step[] = [
     keepOriginalColor: true,
   },
   {
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Validacion-notarial.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Validacion-notarial-png.webp',
     title: 'Validación Notarial',
     description:
       'La revisión profunda del expediente es llevada a cabo por Notarios, quienes revisan todos los aspectos legales y documentales para validar el status jurídico del Inmueble.',
@@ -39,7 +39,7 @@ const steps: Step[] = [
     keepOriginalColor: true,
   },
   {
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Certificado-BRC.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Certificado-BRC.webp',
     title: 'Certificado BRC',
     description:
       'BitHauss emite un Certificado Digital en la Blockchain que garantiza inmutabilidad del BRC - Bien Raíz Cerificado - Certificado Notarial, que puede ser consultado de manera pública.',

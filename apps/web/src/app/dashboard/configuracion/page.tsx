@@ -747,9 +747,9 @@ export default function ConfiguracionPage() {
     const { data: { user: authUser } } = await supabase.auth.getUser();
     if (authUser?.email) {
       await supabase.auth.resetPasswordForEmail(authUser.email, {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${window.location.origin}/auth/callback?next=/auth/nueva-contrasena`,
       });
-      alert("Se ha enviado un enlace para cambiar tu contraseña a tu correo electrónico.");
+      alert("Te enviamos un enlace a tu correo para crear tu contraseña nueva.");
     }
   }
 
@@ -975,7 +975,7 @@ export default function ConfiguracionPage() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Casa1.jpg"
+                    src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Casa1.webp"
                     alt="Muestra"
                     className="h-full w-full object-cover"
                   />

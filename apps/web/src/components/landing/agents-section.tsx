@@ -68,8 +68,8 @@ export function AgentsSection() {
                 Registra tu correo para ver un resumen y contactar con agentes
               </p>
 
-              <Button className="from-primary to-accent shadow-accent/20 mt-6 bg-gradient-to-r text-white shadow-md hover:opacity-90">
-                Contacta con agentes
+              <Button asChild className="from-primary to-accent shadow-accent/20 mt-6 bg-gradient-to-r text-white shadow-md hover:opacity-90">
+                <Link href="/propiedades">Contacta con agentes</Link>
               </Button>
             </div>
 
@@ -159,7 +159,7 @@ export function AgentsSection() {
                   <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
                     Los portales tradicionales cobran de $20,000 a $80,000 MXN por publicar 500
                     propiedades, con un jugador dominante controlando el 70% del mercado. En
-                    BitHauss ofrecemos precios justos con CRM integrado, 14 días de prueba gratis.
+                    BitHauss ofrecemos precios justos con CRM integrado, 7 días de prueba gratis.
                   </p>
                   <Link
                     href="/auth/registro"

@@ -7,7 +7,8 @@ import { ShieldBrc } from '@/components/ui/shield-brc'
 import { BrcExclusionNotice } from '@/components/ui/brc-exclusion-notice'
 
 export const metadata: Metadata = {
-  title: 'Como Funciona - BitHauss',
+  title: 'Cómo funciona la certificación BRC',
+  alternates: { canonical: '/como-funciona' },
   description:
     'Descubre como funciona BitHauss: la plataforma mas segura para comprar, vender e invertir en bienes raices en Mexico con certificacion BRC.',
 }
@@ -26,13 +27,13 @@ const buyerSteps = [
   {
     title: 'Verifica',
     description: 'Revisa el certificado BRC y la validación notarial de cada propiedad',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Verifica.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Verifica.webp',
     bg: 'bg-gray-100',
   },
   {
     title: 'Compra con seguridad',
     description: 'Realiza tu compra con total confianza y respaldo jurídico',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/COMPRA-CON-SEGURIDAD.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/COMPRA-CON-SEGURIDAD.webp',
     bg: 'bg-blue-600',
     textWhite: true,
     fullImage: true,
@@ -43,19 +44,19 @@ const sellerSteps = [
   {
     title: 'Publica',
     description: 'Sube tu propiedad con fotos, descripción y documentación',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Publica.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Publica.webp',
     bg: 'bg-gray-100',
   },
   {
     title: 'Certifica',
     description: 'Solicita el certificado BRC para aumentar la confianza y visibilidad',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/CERTIFICA.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/CERTIFICA.webp',
     bg: 'bg-gray-100',
   },
   {
     title: 'Cierra Tratos',
     description: 'Recibe leads calificados y gestiona todo desde tu dashboard',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/CIERRA-TRATOS.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/CIERRA-TRATOS.webp',
     bg: 'bg-emerald-500',
     textWhite: true,
     fullImage: true,
@@ -67,7 +68,7 @@ const brcSteps = [
     step: 1,
     title: 'Solicitud',
     description: 'El broker o vendedor solicita la certificación BRC para su propiedad',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Solicitud.jpg',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Solicitud-jpg.webp',
     cta: 'Comienza tu solicitud',
     badgeColor: 'bg-blue-500',
   },
@@ -82,14 +83,14 @@ const brcSteps = [
     step: 3,
     title: 'Primera Revisión',
     description: 'Nuestro equipo Legal efectúa la revisión documental del expediente.\nUsamos Inteligencia Artificial',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Primera-Revision.jpg',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Primera-Revision.webp',
     badgeColor: 'bg-orange-500',
   },
   {
     step: 4,
     title: 'Validación Notarial',
     description: 'Un Notario Público revisa a fondo la documentación legal y el status del Inmueble',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Validacion-Notarial.jpg',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Validacion-Notarial-jpg.webp',
     badgeColor: 'bg-violet-500',
   },
   {
@@ -152,7 +153,7 @@ export default function ComoFuncionaPage() {
         {/* Right image - full height */}
         <div className="absolute right-0 top-0 bottom-0 w-1/2 hidden md:block">
           <Image
-            src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Hero.png"
+            src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Hero.webp"
             alt="BitHauss"
             fill
             className="object-contain object-right-bottom"
@@ -198,7 +199,7 @@ export default function ComoFuncionaPage() {
                 <div className="flex items-center mb-2">
                   {/* Circle 1 */}
                   <div className="relative h-12 w-12 rounded-full overflow-hidden">
-                    <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Casa1.jpg" alt="" fill className="object-cover" />
+                    <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Casa1.webp" alt="" fill className="object-cover" />
                     <div
                       className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full flex items-center justify-center"
                       style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
@@ -208,7 +209,7 @@ export default function ComoFuncionaPage() {
                   </div>
                   {/* Circle 2 */}
                   <div className="relative h-12 w-12 rounded-full overflow-hidden -ml-3">
-                    <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/casa2.jpg" alt="" fill className="object-cover" />
+                    <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/casa2.webp" alt="" fill className="object-cover" />
                     <div
                       className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full flex items-center justify-center"
                       style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
@@ -221,7 +222,7 @@ export default function ComoFuncionaPage() {
                     <span className="text-white text-lg font-light">+</span>
                   </div>
                 </div>
-                <p className="text-[10px] text-white/70 leading-snug text-justify">
+                <p className="text-xs text-white/70 leading-snug text-justify">
                   Verificamos a fondo la documentación legal y el status del Inmueble
                 </p>
               </div>
@@ -229,7 +230,7 @@ export default function ComoFuncionaPage() {
                 <div className="mb-2 h-16 w-16 rounded-full bg-white/10 flex items-center justify-center">
                   <ShieldBrc className="h-10 w-10 text-white" />
                 </div>
-                <p className="text-[10px] text-white/70 leading-snug text-justify">
+                <p className="text-xs text-white/70 leading-snug text-justify">
                   Emitimos el Certificado BRC con sello digital verificable ante notario
                 </p>
               </div>
@@ -240,7 +241,7 @@ export default function ComoFuncionaPage() {
                 >
                   <ArrowRight className="h-5 w-5 text-blue-600 rotate-[-90deg]" />
                 </div>
-                <p className="text-[10px] text-white/70 leading-snug text-justify">
+                <p className="text-xs text-white/70 leading-snug text-justify">
                   Tu propiedad recibirá el mayor número de compradores
                 </p>
               </div>
@@ -473,7 +474,7 @@ export default function ComoFuncionaPage() {
                   </Button>
 
                   <Button asChild variant="outline">
-                    <Link href="#">Agendar Demo</Link>
+                    <a href="tel:+525544420222">Agendar Demo</a>
                   </Button>
                 </div>
 
@@ -484,7 +485,7 @@ export default function ComoFuncionaPage() {
 
               <div className="relative min-h-[300px] hidden md:block">
                 <Image
-                  src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Listo-para-empezar.jpg"
+                  src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Listo-para-empezar.webp"
                   alt="Listo para empezar"
                   fill
                   className="object-cover"

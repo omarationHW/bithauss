@@ -23,7 +23,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const property = await fetchSharedProperty(decodeURIComponent(id));
-  if (!property) return {};
+  // Sin publicar o inexistente: que no se indexe la página vacía.
+  if (!property) return { robots: { index: false } };
   return buildPropertyShareMetadata(property, resolveBaseUrl(await headers()));
 }
 

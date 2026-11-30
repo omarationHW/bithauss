@@ -33,6 +33,7 @@ import {
   SIGNUP_CHECK_YOUR_EMAIL,
   signupErrorMessage,
 } from "@/lib/auth-messages";
+import { validatePhone, validateRfc } from "@/lib/form-validation";
 
 type Role = "comprador" | "vendedor" | "broker" | "inmobiliaria" | "notario";
 
@@ -170,6 +171,14 @@ export default function RegistroPage() {
       return;
     }
 
+    // Formato de teléfono y RFC (si se capturaron).
+    const formatError =
+      validatePhone(phone) ?? validatePhone(secondaryPhone) ?? validateRfc(rfc);
+    if (formatError) {
+      setError(formatError);
+      return;
+    }
+
     // Role-specific validation
     if (isInmobiliaria) {
       if (!companyName.trim()) {
@@ -259,7 +268,7 @@ export default function RegistroPage() {
         if (message === null) {
           const { error: recoveryError } =
             await supabase.auth.resetPasswordForEmail(email, {
-              redirectTo: `${window.location.origin}/auth/callback?next=/dashboard/configuracion`,
+              redirectTo: `${window.location.origin}/auth/callback?next=/auth/nueva-contrasena`,
             });
           // Not surfaced to the user: any difference in the UI would bring
           // the account-existence oracle back.
@@ -422,7 +431,7 @@ export default function RegistroPage() {
                   isSelected ? "text-primary" : "text-muted-foreground"
                 )}
               />
-              <span className="text-[10px] font-medium">{role.label}</span>
+              <span className="text-[11px] font-medium">{role.label}</span>
             </button>
           );
         })}

@@ -140,7 +140,7 @@ export function buildPropertyShareMetadata(
       ]
     : undefined;
   return {
-    title: `${p.title} | BitHauss`,
+    title: p.title,
     description,
     alternates: { canonical: url },
     openGraph: {

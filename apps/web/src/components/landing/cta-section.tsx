@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -83,24 +84,28 @@ export function CtaSection() {
 
             <p className="mt-6 text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
               Únete a los profesionales que ya protegen sus transacciones
-              con BitHauss. Comienza tu prueba gratuita de 14 días hoy.
+              con BitHauss. Comienza tu prueba gratuita de 7 días hoy.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
+                asChild
                 size="lg"
                 className="h-13 px-10 text-base font-semibold bg-primary text-white hover:bg-primary/90 transition-all duration-300"
               >
-                Comenzar Gratis
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <Link href="/auth/registro">
+                  Comenzar Gratis
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
               </Button>
 
               <Button
+                asChild
                 size="lg"
                 variant="outline"
                 className="h-13 px-10 text-base font-semibold border-white/30 bg-transparent text-white hover:bg-white/10 hover:border-white/50 hover:text-white transition-all duration-300"
               >
-                Agendar Demo
+                <a href="tel:+525544420222">Agendar Demo</a>
               </Button>
             </div>
 
