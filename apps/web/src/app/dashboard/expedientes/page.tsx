@@ -317,7 +317,9 @@ export default function ExpedientesPage() {
           ? me.role === "ADMIN"
             ? base(true).eq("properties.company_id", active.id)
             : base(true).eq("properties.company_id", active.id).eq("requested_by", me.id)
-          : base().eq("requested_by", me.id);
+          : me.role === "ADMIN"
+            ? base()
+            : base().eq("requested_by", me.id);
       // Del resto del equipo solo llegan inmueble, estatus y fecha (045).
       const wantsTeam = !isNotary && me.role !== "ADMIN" && companies.length > 0;
       const [own, team] = await Promise.all([

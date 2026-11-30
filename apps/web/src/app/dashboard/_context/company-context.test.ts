@@ -13,8 +13,11 @@ describe("propertyScope", () => {
   it("sin elegir, suma las propias y las de sus inmobiliarias", () => {
     expect(propertyScope("u", false, [a, b], null)).toBe("owner_id.eq.u,company_id.in.(a,b)");
   });
-  it("sin inmobiliarias o siendo ADMIN, sólo las propias", () => {
+  it("sin inmobiliarias, sólo las propias", () => {
     expect(propertyScope("u", false, [], null)).toBe("owner_id.eq.u");
-    expect(propertyScope("u", true, [a], null)).toBe("owner_id.eq.u");
+  });
+  it("el ADMIN con Todas ve todo; con una elegida, sólo esa", () => {
+    expect(propertyScope("u", true, [a], null)).toBe("id.not.is.null");
+    expect(propertyScope("u", true, [a, b], a)).toBe("company_id.eq.a");
   });
 });
