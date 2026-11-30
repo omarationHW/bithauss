@@ -5,7 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { logError } from "@/lib/log";
 import { useUser } from "../_context/user-context";
-import { propertyScope, useCompany } from "../_context/company-context";
+import { useCompany } from "../_context/company-context";
 import {
   Bell,
   Shield,
@@ -390,12 +390,17 @@ export default function ConfiguracionPage() {
 
     if (!ready) return;
     const isAdmin = user.role === "ADMIN";
+    // La marca de agua es de la cuenta: un miembro del equipo no la estampa
+    // sobre las fotos de una inmobiliaria ajena.
+    if (active && active.access === "ADMINISTRADOR") {
+      setReprocessError(
+        `Solo la cuenta dueña de ${active.trade_name} puede aplicar la marca de agua a sus fotos.`
+      );
+      return;
+    }
     // Cada inmobiliaria tiene su logo: nunca sellar varias de una sola vez.
-    if (
-      !isAdmin &&
-      !active &&
-      (companies.length > 1 || companies.some((c) => c.access === "ADMINISTRADOR"))
-    ) {
+    // Sin inmobiliaria elegida solo se tocan las propiedades propias.
+    if (!isAdmin && !active && companies.filter((c) => c.access === "DUENO").length > 1) {
       setReprocessError(
         "Elige primero una inmobiliaria en el menú: la marca de agua se aplica a una a la vez."
       );
@@ -438,7 +443,7 @@ export default function ConfiguracionPage() {
       const { data: props, error: propsErr } = await supabase
         .from("properties")
         .select("id, title")
-        .or(propertyScope(user.id, isAdmin, companies, active))
+        .or(active ? `company_id.eq.${active.id}` : `owner_id.eq.${user.id}`)
         .neq("status", "ELIMINADO");
       if (propsErr) throw propsErr;
 

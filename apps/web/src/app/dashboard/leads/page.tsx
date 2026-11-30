@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   Users,
   UserPlus,
@@ -141,8 +141,12 @@ export default function LeadsPage() {
   );
 
   /* ---- Fetch leads ---- */
+  // Al cambiar de inmobiliaria, una respuesta lenta de la anterior no debe
+  // pisar la lista nueva.
+  const fetchSeq = useRef(0);
   const fetchLeads = useCallback(async () => {
     if (!user || !ready) return;
+    const seq = ++fetchSeq.current;
     const supabase = createClient();
 
     // Admins see every lead (policy "Admins can view all leads", migration
@@ -161,6 +165,7 @@ export default function LeadsPage() {
     const { data, error } = await query.order("created_at", {
       ascending: false,
     });
+    if (seq !== fetchSeq.current) return;
 
     if (error) {
       logError("Error fetching leads:", error);

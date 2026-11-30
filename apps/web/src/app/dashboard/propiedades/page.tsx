@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -205,8 +205,11 @@ export default function PropiedadesPage() {
   const [historyProp, setHistoryProp] = useState<Property | null>(null);
 
   /* ---- Fetch properties ------------------------------------------ */
+  // Una respuesta lenta de la inmobiliaria anterior no debe pisar la nueva.
+  const fetchSeq = useRef(0);
   const fetchProperties = useCallback(async () => {
     if (!user || !ready) return;
+    const seq = ++fetchSeq.current;
     const supabase = createClient();
     const { data, error } = await supabase
       .from("properties")
@@ -218,6 +221,7 @@ export default function PropiedadesPage() {
       // (under their own tab). Only the legacy ELIMINADO rows are hidden.
       .neq("status", "ELIMINADO")
       .order("created_at", { ascending: false });
+    if (seq !== fetchSeq.current) return;
 
     if (!error && data) {
       setProperties(data as Property[]);

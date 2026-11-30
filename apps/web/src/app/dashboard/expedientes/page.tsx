@@ -274,7 +274,9 @@ export default function ExpedientesPage() {
     async function fetchExpedientes() {
       const supabase = createClient();
 
-      const base = () => supabase
+      // !inner solo cuando se filtra por inmobiliaria: un notario no puede leer
+      // un inmueble pausado o vendido y, con !inner, perdería su expediente.
+      const base = (byCompany = false) => supabase
         .from("brc_expedientes")
         .select(
           `
@@ -285,7 +287,7 @@ export default function ExpedientesPage() {
           created_at,
           assigned_notary_id,
           requested_by,
-          properties!inner ( title, company_id ),
+          ${byCompany ? "properties!inner" : "properties"} ( title, company_id ),
           notary_profile:profiles!brc_expedientes_assigned_notary_id_fkey ( first_name, last_name ),
           requester_profile:profiles!brc_expedientes_requested_by_fkey ( first_name, last_name ),
           brc_documents (
@@ -313,8 +315,8 @@ export default function ExpedientesPage() {
         ? base().eq("assigned_notary_id", me.id)
         : active
           ? me.role === "ADMIN"
-            ? base().eq("properties.company_id", active.id)
-            : base().eq("properties.company_id", active.id).eq("requested_by", me.id)
+            ? base(true).eq("properties.company_id", active.id)
+            : base(true).eq("properties.company_id", active.id).eq("requested_by", me.id)
           : base().eq("requested_by", me.id);
       // Del resto del equipo solo llegan inmueble, estatus y fecha (045).
       const wantsTeam = !isNotary && me.role !== "ADMIN" && companies.length > 0;
