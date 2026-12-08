@@ -312,6 +312,9 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Antispam: campo trampa y hora en que se mostró el formulario.
+  const [website, setWebsite] = useState("");
+  const startedAt = useRef(Date.now());
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -329,26 +332,33 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
 
     setSending(true);
     try {
-      const supabase = createClient();
-      const { error: insertError } = await supabase.from("leads").insert({
-        property_id: propertyId,
-        owner_id: ownerId,
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
-        phone: phone.trim() || null,
-        message: message.trim() || null,
-        status: "NUEVO",
-        source: "ORGANICO",
+      // El lead entra por el servidor (límite por IP y filtro antispam).
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          propertyId,
+          name,
+          email,
+          phone,
+          message,
+          website,
+          elapsedMs: Date.now() - startedAt.current,
+        }),
       });
+      const result = (await res.json().catch(() => null)) as
+        | { error?: string; saved?: boolean }
+        | null;
+      if (!res.ok) {
+        throw new Error(result?.error ?? "No pudimos enviar tu mensaje. Inténtalo más tarde.");
+      }
 
-      if (insertError) throw new Error(insertError.message);
-
-      // Increment lead_count on the property
-      supabase.rpc("increment_property_lead_count", { prop_id: propertyId }).then();
+      const supabase = createClient();
 
       // Create a conversation if user is logged in
       const { data: { user: currentUser } } = await supabase.auth.getUser();
-      if (currentUser && currentUser.id !== ownerId) {
+      // El chat solo se abre si el lead se guardó (no en reenvíos duplicados).
+      if (result?.saved && currentUser && currentUser.id !== ownerId) {
         // Check if conversation already exists between these users for this property
         const { data: existingConvs } = await supabase
           .from("conversation_participants")
@@ -428,7 +438,7 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
   return (
     <div className="rounded-2xl border border-border/50 p-5">
       <h3 className="font-semibold text-sm mb-4">Agenda una visita</h3>
-      <form onSubmit={handleSubmit} className="space-y-3">
+      <form onSubmit={handleSubmit} className="relative space-y-3">
         {error && (
           <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-2 text-sm text-red-600">
             {error}
@@ -473,6 +483,23 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
             maxLength={LIMITS.phone}
             autoComplete="tel"
             inputMode="tel"
+          />
+        </div>
+        {/* Campo trampa: invisible para personas y lectores de pantalla. */}
+        <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0">
+          <label htmlFor="contact-bh-ref">No llenar este campo</label>
+          <input
+            id="contact-bh-ref"
+            name="bh_ref"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            data-1p-ignore="true"
+            data-lpignore="true"
+            data-bwignore="true"
+            data-form-type="other"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
           />
         </div>
         <div className="space-y-1.5">
