@@ -18,8 +18,6 @@ import {
  */
 
 export const MIN_FILL_MS = 3000;
-/** Un formulario abierto más de un día tampoco es creíble (token reciclado). */
-export const MAX_FILL_MS = 24 * 60 * 60 * 1000;
 const MAX_LINKS = 2;
 
 export interface LeadInput {
@@ -30,12 +28,16 @@ export interface LeadInput {
   message: string;
   /** Campo trampa; una persona lo deja vacío. */
   website: string;
-  /** Date.now() del navegador cuando se mostró el formulario. */
-  startedAt: number;
+  /**
+   * Milisegundos entre que se mostró el formulario y el envío, medidos con el
+   * reloj del navegador (restar contra el reloj del servidor fallaría con
+   * computadoras con la hora mal puesta).
+   */
+  elapsedMs: number;
 }
 
 export type LeadVerdict =
-  | { kind: "ok"; lead: Omit<LeadInput, "website" | "startedAt"> }
+  | { kind: "ok"; lead: Omit<LeadInput, "website" | "elapsedMs"> }
   | { kind: "bot"; reason: string }
   | { kind: "invalid"; error: string };
 
@@ -55,15 +57,15 @@ export function parseLeadInput(body: unknown): LeadInput | null {
     phone: str(b.phone),
     message: str(b.message),
     website: str(b.website),
-    startedAt: typeof b.startedAt === "number" ? b.startedAt : NaN,
+    elapsedMs: typeof b.elapsedMs === "number" ? b.elapsedMs : NaN,
   };
 }
 
-export function assessLead(input: LeadInput, now: number = Date.now()): LeadVerdict {
+export function assessLead(input: LeadInput): LeadVerdict {
   if (input.website.trim()) return { kind: "bot", reason: "honeypot" };
 
-  const elapsed = now - input.startedAt;
-  if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS || elapsed > MAX_FILL_MS) {
+  // Sin tope superior: una pestaña abierta todo el fin de semana es normal.
+  if (!Number.isFinite(input.elapsedMs) || input.elapsedMs < MIN_FILL_MS) {
     return { kind: "bot", reason: "timing" };
   }
 

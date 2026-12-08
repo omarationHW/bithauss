@@ -22,7 +22,9 @@ const DAILY = { limit: 20, windowMs: 24 * 60 * 60 * 1000 };
 const DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_BODY_BYTES = 16 * 1024;
 
+/** Respuesta a bots y a reenvíos: parece éxito, pero no se guardó nada. */
 const SENT = { ok: true } as const;
+const SAVED = { ok: true, saved: true } as const;
 
 export async function POST(req: Request) {
   const limited =
@@ -86,7 +88,7 @@ export async function POST(req: Request) {
     .from("leads")
     .select("id", { count: "exact", head: true })
     .eq("property_id", property.id)
-    .eq("email", lead.email)
+    .eq("email", lead.email) // ya viene en minúsculas, igual que lo guardamos
     .gte("created_at", since);
   if ((recent ?? 0) > 0) return NextResponse.json(SENT);
 
@@ -101,7 +103,11 @@ export async function POST(req: Request) {
     source: "ORGANICO",
   });
   if (insertError) {
-    // El tope por correo de la migración 047 responde con este código.
+    // Topes de la migración 047. El duplicado (doble clic simultáneo) se
+    // trata como enviado; el tope por hora sí se le dice a la persona.
+    if (insertError.code === "P0001" && /esta propiedad/i.test(insertError.message)) {
+      return NextResponse.json(SENT);
+    }
     if (insertError.code === "P0001" && /demasiados/i.test(insertError.message)) {
       return NextResponse.json(
         { error: "Ya enviaste varios mensajes. Espera un rato e inténtalo de nuevo." },
@@ -115,5 +121,5 @@ export async function POST(req: Request) {
     );
   }
 
-  return NextResponse.json(SENT);
+  return NextResponse.json(SAVED);
 }

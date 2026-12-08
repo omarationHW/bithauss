@@ -343,19 +343,22 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
           phone,
           message,
           website,
-          startedAt: startedAt.current,
+          elapsedMs: Date.now() - startedAt.current,
         }),
       });
+      const result = (await res.json().catch(() => null)) as
+        | { error?: string; saved?: boolean }
+        | null;
       if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(body?.error ?? "No pudimos enviar tu mensaje. Inténtalo más tarde.");
+        throw new Error(result?.error ?? "No pudimos enviar tu mensaje. Inténtalo más tarde.");
       }
 
       const supabase = createClient();
 
       // Create a conversation if user is logged in
       const { data: { user: currentUser } } = await supabase.auth.getUser();
-      if (currentUser && currentUser.id !== ownerId) {
+      // El chat solo se abre si el lead se guardó (no en reenvíos duplicados).
+      if (result?.saved && currentUser && currentUser.id !== ownerId) {
         // Check if conversation already exists between these users for this property
         const { data: existingConvs } = await supabase
           .from("conversation_participants")
@@ -484,13 +487,17 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
         </div>
         {/* Campo trampa: invisible para personas y lectores de pantalla. */}
         <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0">
-          <label htmlFor="contact-website">No llenar este campo</label>
+          <label htmlFor="contact-bh-ref">No llenar este campo</label>
           <input
-            id="contact-website"
-            name="website"
+            id="contact-bh-ref"
+            name="bh_ref"
             type="text"
             tabIndex={-1}
             autoComplete="off"
+            data-1p-ignore="true"
+            data-lpignore="true"
+            data-bwignore="true"
+            data-form-type="other"
             value={website}
             onChange={(e) => setWebsite(e.target.value)}
           />

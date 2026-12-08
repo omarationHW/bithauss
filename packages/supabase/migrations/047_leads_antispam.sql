@@ -15,7 +15,8 @@
 --
 -- 1. Se quita el permiso de insertar leads desde el navegador.
 -- 2. Tope en la base (aplica a cualquier camino, también a la API):
---    - el mismo correo no puede dejar más de 5 leads en una hora;
+--    - el mismo correo no puede dejar más de 10 leads en una hora (un comprador
+--      activo contacta varias propiedades);
 --    - el mismo correo no puede repetir lead en la misma propiedad en 10 min.
 -- ============================================================
 
@@ -41,7 +42,7 @@ begin
     from leads
    where lower(email) = v_email
      and created_at > now() - interval '1 hour';
-  if v_hour >= 5 then
+  if v_hour >= 10 then
     raise exception 'Demasiados mensajes desde este correo; intenta más tarde'
       using errcode = 'P0001';
   end if;
