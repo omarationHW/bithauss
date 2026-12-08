@@ -43,6 +43,7 @@ import {
   validateName,
   validatePhone,
 } from "@/lib/form-validation";
+import { shortPath } from "@/lib/short-link";
 import { ShieldBrc } from '@/components/ui/shield-brc'
 import { FichaTecnicaTemplate } from "@/components/propiedades/ficha-tecnica-template";
 import { PropertyVideoGallery } from "@/components/propiedades/property-video-gallery";
@@ -868,13 +869,12 @@ export default function PropertyDetailClient() {
               onMouseEnter={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))"; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
               onClick={() => {
+                // Link corto (/p/9b218809) en lugar de la URL completa.
+                const url = `${window.location.origin}${shortPath(property.id)}`;
                 if (navigator.share) {
-                  navigator.share({
-                    title: property.title,
-                    url: window.location.href,
-                  }).catch(() => {});
+                  navigator.share({ title: property.title, url }).catch(() => {});
                 } else {
-                  navigator.clipboard.writeText(window.location.href);
+                  navigator.clipboard.writeText(url);
                   alert("Link copiado al portapapeles");
                 }
               }}
