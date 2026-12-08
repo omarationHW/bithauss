@@ -9,6 +9,14 @@ on:
 permissions:
   contents: read
 
+# Dos merges seguidos lanzaban dos deploys en paralelo y el más viejo podía
+# terminar al último y pisar al nuevo (pasó con #16/#17). Así hacen fila; si
+# llega un tercero mientras uno espera, el que esperaba se descarta porque el
+# nuevo ya trae su código.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy-web:
     name: Deploy Web
