@@ -132,7 +132,10 @@ export function PricingSection() {
     <section
       id="membresias"
       aria-labelledby="membresias-heading"
-      className="bg-muted/30 px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+      // overflow-x-clip: the GOLD electric-border canvas bleeds ~40px past the
+      // card; on a phone that would widen the page. clip (not hidden) keeps
+      // the section from becoming a scroll container.
+      className="overflow-x-clip bg-muted/30 px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         {/* ── Encabezado ────────────────────────────────────── */}
@@ -604,14 +607,17 @@ function ComparisonTable({ period }: { period: MembershipPeriodKey }) {
 
       {/*
         The table scrolls inside its own container: on a phone the page itself
-        must never scroll sideways. tabindex + role make the scroll region
+        must never scroll sideways. `relative` is required: without it the
+        sr-only (position: absolute) texts in the cells escape the scroller and
+        widen the whole page to ~770px on mobile, which zooms everything out.
+        tabindex + role make the scroll region
         reachable and announced for keyboard and screen-reader users.
       */}
       <div
         role="region"
         aria-label="Tabla comparativa de membresías"
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl border border-border/60 bg-white shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="relative overflow-x-auto rounded-2xl border border-border/60 bg-white shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <table className="w-full min-w-[760px] border-collapse text-sm">
           <caption className="sr-only">

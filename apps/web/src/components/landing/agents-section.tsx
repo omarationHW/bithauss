@@ -74,9 +74,9 @@ export function AgentsSection() {
             </div>
 
             {/* Right - Agent cards */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4">
               {agents.map((agent) => (
-                <div key={agent.name} className="relative text-center">
+                <div key={agent.name} className="relative min-w-0 text-center">
                   {/* Card content */}
                   <div className={agent.blurred ? 'blur-[2px]' : ''}>
                     {/* Avatar */}
@@ -97,7 +97,7 @@ export function AgentsSection() {
 
                     <h3 className="text-foreground text-sm font-semibold">{agent.name}</h3>
                     <p className="text-muted-foreground text-xs">{agent.role}</p>
-                    <p className="text-muted-foreground mt-0.5 text-xs">
+                    <p className="text-muted-foreground mt-0.5 text-xs break-words">
                       Certificado BRC: {agent.certId}
                     </p>
 
