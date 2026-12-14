@@ -367,7 +367,7 @@ export default function ExpedientesPage() {
       glow: "color-mix(in srgb, var(--brand-from) 12%, transparent)",
     },
     {
-      label: "En Revision",
+      label: "En revisión",
       value: String(
         expedientes.filter(
           (e) =>
@@ -427,8 +427,8 @@ export default function ExpedientesPage() {
           </h2>
           <p className="mt-1 text-sm text-gray-500">
             {isNotario
-              ? "Revisa y valida los expedientes de certificacion asignados."
-              : "Gestiona tus solicitudes de certificados de bienes raices."}
+              ? "Revisa y valida los expedientes de certificación asignados."
+              : "Gestiona tus solicitudes de certificados de bienes raíces."}
           </p>
         </div>
         {!isNotario && (
@@ -500,10 +500,10 @@ export default function ExpedientesPage() {
           </h3>
           <p className="relative mb-6 max-w-sm text-sm text-gray-500">
             {isNotario
-              ? "Aun no tienes expedientes asignados para revision."
+              ? "Aún no tienes expedientes asignados para revisión."
               : needsProperty
                 ? "El certificado BRC se emite sobre una propiedad publicada. Publica la tuya y después solicita aquí su certificación."
-                : "Aun no tienes solicitudes de certificacion BRC. Comienza seleccionando una propiedad para certificar."}
+                : "Aún no tienes solicitudes de certificación BRC. Comienza seleccionando una propiedad para certificar."}
           </p>
           {!isNotario &&
             (needsProperty ? (
@@ -893,7 +893,7 @@ export default function ExpedientesPage() {
                   <p className="text-sm text-gray-500 max-w-xs">
                     {isTeamOnly
                       ? "Solo la cuenta dueña de la inmobiliaria puede solicitar el BRC."
-                      : "Todas tus propiedades ya tienen certificacion o estan en proceso."}
+                      : "Todas tus propiedades ya tienen certificación o están en proceso."}
                   </p>
                 </div>
               ) : (
