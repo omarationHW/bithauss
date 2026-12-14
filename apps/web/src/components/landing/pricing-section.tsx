@@ -96,7 +96,7 @@ const MAX_PREPAID_SAVINGS_PCT = Math.max(
   ...TIERS.map((t) => getPrepaidAnnualSavingsPct(t.tier)),
 );
 
-/** Nombre sin el número ("1 START" → "START"); el número va en su insignia. */
+/** Nombre sin el número ("1 START" → "START"); el número solo se anuncia a lectores de pantalla. */
 function tierLabel(tier: MembershipTierDefinition): string {
   return tier.name.replace(/^\d+\s*/, "");
 }

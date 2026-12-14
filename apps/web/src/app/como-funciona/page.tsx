@@ -357,7 +357,7 @@ export default function ComoFuncionaPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="text-3xl font-bold tabular-nums leading-none text-primary/30 sm:text-4xl"
+                  className="text-3xl font-bold tabular-nums leading-none text-primary/50 sm:text-4xl"
                   style={{ fontFamily: 'Barlow, Inter, sans-serif' }}
                 >
                   {String(index + 1).padStart(2, '0')}
@@ -382,7 +382,7 @@ export default function ComoFuncionaPage() {
                         src={step.image}
                         alt=""
                         fill
-                        sizes="(max-width: 640px) 80vw, 136px"
+                        sizes="136px"
                         className="object-cover"
                       />
                     </div>

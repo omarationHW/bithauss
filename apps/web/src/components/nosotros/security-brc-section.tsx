@@ -38,7 +38,7 @@ export function SecurityBrcSection() {
   return (
     <section className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="relative mx-auto aspect-[4/3] w-full max-w-md sm:aspect-[4/5] overflow-hidden rounded-2xl lg:sticky lg:top-[calc(var(--header-offset)+2rem)]">
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-md sm:aspect-[4/5] lg:max-h-[calc(100vh-var(--header-offset)-4rem)] overflow-hidden rounded-2xl lg:sticky lg:top-[calc(var(--header-offset)+2rem)]">
           <Image
             src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Seguridad.webp"
             alt="Asesor mostrando el escudo del Certificado BRC"

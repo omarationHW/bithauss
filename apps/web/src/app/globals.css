@@ -111,21 +111,6 @@
   }
 }
 
-@keyframes float-slower {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  25% {
-    transform: translate(-12px, 10px) scale(1.03);
-  }
-  50% {
-    transform: translate(8px, -12px) scale(0.97);
-  }
-  75% {
-    transform: translate(15px, 5px) scale(1.01);
-  }
-}
-
 @keyframes float-drift {
   0%, 100% {
     transform: translate(0, 0) rotate(0deg);
@@ -138,15 +123,6 @@
   }
   75% {
     transform: translate(-20px, 10px) rotate(1deg);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 4px 2px color-mix(in srgb, var(--brand-green) 30%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 12px 6px color-mix(in srgb, var(--brand-green) 50%, transparent);
   }
 }
 
@@ -182,16 +158,8 @@
   animation: float-slow 12s ease-in-out infinite;
 }
 
-@utility animate-float-slower {
-  animation: float-slower 18s ease-in-out infinite;
-}
-
 @utility animate-float-drift {
   animation: float-drift 20s ease-in-out infinite;
-}
-
-@utility animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
 }
 
 @utility animate-shimmer {
@@ -482,74 +450,4 @@
   .spotlight-card__glow {
     transition: none;
   }
-}
-
-/* ------------------------------------------------------------------ */
-/*  ElectricBorder (React Bits) con degradado de marca                */
-/* ------------------------------------------------------------------ */
-.electric-border {
-  position: relative;
-  border-radius: inherit;
-  overflow: visible;
-  isolation: isolate;
-}
-.eb-canvas-container {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 2;
-}
-.eb-canvas {
-  display: block;
-}
-.eb-content {
-  position: relative;
-  border-radius: inherit;
-  z-index: 1;
-}
-.eb-layers {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 0;
-}
-.eb-glow-1,
-.eb-glow-2,
-.eb-background-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-sizing: border-box;
-}
-/* Anillos de resplandor con degradado: fondo + máscara que recorta el centro. */
-.eb-glow-1,
-.eb-glow-2 {
-  padding: 2px;
-  background: linear-gradient(135deg, var(--eb-from), var(--eb-to));
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.eb-glow-1 {
-  opacity: 0.6;
-  filter: blur(1px);
-}
-.eb-glow-2 {
-  filter: blur(4px);
-}
-.eb-background-glow {
-  z-index: -1;
-  transform: scale(1.1);
-  filter: blur(32px);
-  opacity: 0.3;
-  background: linear-gradient(-30deg, var(--eb-to), transparent, var(--eb-from));
 }
