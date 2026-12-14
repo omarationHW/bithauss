@@ -609,7 +609,7 @@ export default function BRCExpedientesPage() {
                   <p className="font-bold">Emisión a cargo de BitHauss.</p>
                   <p className="mt-1">
                     El Certificado Notarial de la notaría es el sustento legal.
-                    Al emitir, BitHauss genera el folio BRC, lo tokeniza y
+                    Al emitir, BitHauss genera el folio BRC, lo registra y
                     coloca el sello en la publicación del inmueble. El folio se
                     asigna en el servidor, de forma secuencial.
                   </p>

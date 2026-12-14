@@ -42,7 +42,7 @@ const steps: Step[] = [
     image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Certificado-BRC.webp',
     title: 'Certificado BRC',
     description:
-      'BitHauss emite un Certificado Digital en la Blockchain que garantiza inmutabilidad del BRC - Bien Raíz Cerificado - Certificado Notarial, que puede ser consultado de manera pública.',
+      'BitHauss emite el Certificado BRC — Bien Raíz Certificado — con validación notarial, folio único y código QR para que cualquiera pueda verificarlo en línea.',
     color: 'text-emerald-600',
     bgColor: 'bg-white',
     keepOriginalColor: true,

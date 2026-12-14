@@ -1,5 +1,5 @@
 ﻿import Image from 'next/image'
-import { Lock, Link2, FileCheck } from 'lucide-react'
+import { Lock, QrCode, FileCheck } from 'lucide-react'
 import { ShieldBrc } from '@/components/ui/shield-brc'
 import { BrcExclusionNotice } from '@/components/ui/brc-exclusion-notice'
 
@@ -11,10 +11,10 @@ const features = [
       'Todos tus datos viajan y se almacenan cifrados con el mismo estándar que usan los bancos. Nadie puede interceptarlos.',
   },
   {
-    icon: Link2,
-    title: 'Registro inmutable en Blockchain',
+    icon: QrCode,
+    title: 'Certificado verificable en línea',
     description:
-      'El Certificado BRC se graba en la Blockchain. Una vez emitido, es técnicamente imposible alterarlo.',
+      'Cada Certificado BRC tiene folio único, huella digital y un código QR que lo valida contra nuestro registro oficial. Una copia alterada no pasa la verificación.',
   },
   {
     icon: FileCheck,
@@ -55,8 +55,8 @@ export function SecurityBrcSection() {
             <span className="text-primary">100% protegidos</span>
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Combinamos cifrado bancario, tecnología Blockchain y validación
-            notarial para que cada transacción sea segura, transparente e inviolable.
+            Combinamos cifrado bancario, certificados verificables en línea y
+            validación notarial para que cada transacción sea segura y transparente.
           </p>
           <BrcExclusionNotice className="mt-6" />
 
