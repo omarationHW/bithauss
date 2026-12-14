@@ -270,7 +270,7 @@ export default function PerfilPage() {
                 className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-gray-100 shadow-sm text-2xl font-bold text-white"
                 style={{
                   background:
-                    "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                    "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                 }}
               >
                 {initials}
@@ -309,7 +309,7 @@ export default function PerfilPage() {
                 className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-white"
                 style={{
                   background:
-                    "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                    "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                 }}
               >
                 <Award className="h-3 w-3" />
@@ -333,10 +333,10 @@ export default function PerfilPage() {
               className="flex h-10 w-10 items-center justify-center rounded-xl"
               style={{
                 background:
-                  "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                  "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
               }}
             >
-              <User className="h-5 w-5" style={{ color: "hsl(221 83% 53%)" }} />
+              <User className="h-5 w-5" style={{ color: "var(--brand-from)" }} />
             </div>
             <h3
               className="text-lg font-bold text-gray-900"
@@ -432,12 +432,12 @@ export default function PerfilPage() {
                 className="flex h-10 w-10 items-center justify-center rounded-xl"
                 style={{
                   background:
-                    "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                    "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
                 }}
               >
                 <ShieldBrc
                   className="h-5 w-5"
-                  style={{ color: "hsl(221 83% 53%)" }}
+                  style={{ color: "var(--brand-from)" }}
                 />
               </div>
               <h3
@@ -544,12 +544,12 @@ export default function PerfilPage() {
               className="flex h-10 w-10 items-center justify-center rounded-xl"
               style={{
                 background:
-                  "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                  "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
               }}
             >
               <Briefcase
                 className="h-5 w-5"
-                style={{ color: "hsl(221 83% 53%)" }}
+                style={{ color: "var(--brand-from)" }}
               />
             </div>
             <h3
@@ -624,12 +624,12 @@ export default function PerfilPage() {
               className="flex h-10 w-10 items-center justify-center rounded-xl"
               style={{
                 background:
-                  "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                  "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
               }}
             >
               <MapPin
                 className="h-5 w-5"
-                style={{ color: "hsl(221 83% 53%)" }}
+                style={{ color: "var(--brand-from)" }}
               />
             </div>
             <h3

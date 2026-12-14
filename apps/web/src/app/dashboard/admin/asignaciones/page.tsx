@@ -416,7 +416,7 @@ export default function AsignacionesPage() {
                 disabled={currentModalTarget}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-[opacity,box-shadow] duration-200 hover:opacity-90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 disabled:opacity-50"
                 style={{
-                  background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                  background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                 }}
               >
                 {exp.assigned_notary_id ? (
@@ -459,7 +459,7 @@ export default function AsignacionesPage() {
         {[
           { label: "Sin Asignar", value: stats.sinAsignar, icon: AlertCircle, change: "pendientes", iconBg: "bg-amber-50", iconColor: "text-amber-600", glow: "hsl(35 92% 53% / 0.14)" },
           { label: "En Proceso", value: stats.enProceso, icon: Clock, change: "activos", iconBg: "bg-blue-50", iconColor: "text-blue-600", glow: undefined },
-          { label: "Certificados", value: stats.certificados, icon: CheckCircle2, change: "completados", iconBg: "bg-emerald-50", iconColor: "text-emerald-600", glow: "hsl(160 84% 39% / 0.12)" },
+          { label: "Certificados", value: stats.certificados, icon: CheckCircle2, change: "completados", iconBg: "bg-emerald-50", iconColor: "text-emerald-600", glow: "color-mix(in srgb, var(--brand-to) 12%, transparent)" },
           { label: "Total Expedientes", value: stats.total, icon: FileText, change: "registrados", iconBg: "bg-gray-100", iconColor: "text-gray-600", glow: undefined },
         ].map((kpi) => (
           <SpotlightCard key={kpi.label} padding="md" spotlightColor={kpi.glow}>
@@ -698,7 +698,7 @@ export default function AsignacionesPage() {
                         <div
                           className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
                           style={{
-                            background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                            background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                           }}
                         >
                           {initials}
@@ -730,7 +730,7 @@ export default function AsignacionesPage() {
                           <span
                             className="flex-shrink-0 rounded-lg px-2 py-1 text-[10px] font-semibold text-white"
                             style={{
-                              background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                              background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                             }}
                           >
                             Seleccionar

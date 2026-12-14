@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { MASCOT_RATIO, MASCOT_WAVE_URL } from "@/lib/brand";
+import Image from "next/image";
 import Link from "next/link";
 import { Home, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,6 +14,14 @@ export default function NotFound() {
   return (
     <main className="flex min-h-[70vh] items-center justify-center bg-background px-4 pt-[var(--header-offset)] pb-16">
       <div className="mx-auto max-w-lg text-center">
+        <Image
+          src={MASCOT_WAVE_URL}
+          alt=""
+          width={140}
+          height={Math.round(140 / MASCOT_RATIO)}
+          className="mx-auto mb-2"
+          priority
+        />
         <p
           className="bg-gradient-to-r from-primary to-accent bg-clip-text text-7xl font-bold tracking-tight text-transparent sm:text-8xl"
           style={{ fontFamily: "Barlow, Inter, sans-serif" }}

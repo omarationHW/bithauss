@@ -1,5 +1,6 @@
 "use client";
 
+import { MASCOT_RATIO, MASCOT_WAVE_URL } from "@/lib/brand";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
@@ -61,6 +62,14 @@ export function CtaSection() {
 
           {/* Content */}
           <div className="relative z-10 px-6 sm:px-12 lg:px-20 py-16 sm:py-24 text-center">
+            {/* Mascota BitHauss saludando. */}
+            <Image
+              src={MASCOT_WAVE_URL}
+              alt=""
+              width={120}
+              height={Math.round(120 / MASCOT_RATIO)}
+              className="mx-auto mb-6 h-auto w-24 drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:w-28"
+            />
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
               ¿Listo para{" "}
               <span className="relative inline-block">
@@ -73,7 +82,7 @@ export function CtaSection() {
                 >
                   <path
                     d="M1 8.5C50 2.5 100 1 150 3.5C200 6 250 2.5 299 8.5"
-                    stroke="hsl(160 84% 39%)"
+                    stroke="var(--brand-mint)"
                     strokeWidth="3"
                     strokeLinecap="round"
                   />

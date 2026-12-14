@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import { MASCOT_RATIO, MASCOT_WAVE_URL } from "@/lib/brand";
+import { BrcSeal } from "@/components/brc/brc-seal";
 import { useEffect, useMemo, useState, Suspense } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -910,7 +912,17 @@ function PropiedadesPageInner() {
                 not load anything", which are very different for the visitor. */}
             {!loading && properties.length === 0 && viewMode === "lista" && (
               <div className="flex flex-col items-center justify-center py-20 text-center">
-                <Search className="h-12 w-12 text-muted-foreground/50 mb-4" />
+                {loadError ? (
+                  <Search className="h-12 w-12 text-muted-foreground/50 mb-4" />
+                ) : (
+                  <Image
+                    src={MASCOT_WAVE_URL}
+                    alt=""
+                    width={120}
+                    height={Math.round(120 / MASCOT_RATIO)}
+                    className="mb-4"
+                  />
+                )}
                 <h3 className="text-lg font-semibold mb-1">
                   {loadError
                     ? "No pudimos cargar las propiedades"
@@ -973,22 +985,14 @@ function PropiedadesPageInner() {
 
                       {/* BRC Shield */}
                       {property.brc && (
-                        <div className="absolute top-2 right-2 h-8 w-8 flex items-center justify-center">
-                          <Image
-                            src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/ICONO-DE-VERIFICACION.png"
-                            alt="Verificado BRC"
-                            width={32}
-                            height={32}
-                            className="object-contain"
-                          />
-                        </div>
+                        <BrcSeal size="sm" className="absolute top-2 right-2 z-10" />
                       )}
 
                       {/* Crypto badge overlay */}
                       {property.acceptsCrypto && (
                         <div className={cn(
                           "absolute right-2 z-10 flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-sm px-1.5 py-0.5 shadow-md",
-                          property.brc ? "top-12" : "top-2"
+                          property.brc ? "top-14" : "top-2"
                         )}>
                           <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Bitcoin-icono.png" alt="Bitcoin" width={12} height={12} className="object-contain" />
                           <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/ethereum-icon.png" alt="Ethereum" width={12} height={12} className="object-contain" />
@@ -1008,7 +1012,7 @@ function PropiedadesPageInner() {
                       {property.brc && (
                         <div className="absolute left-1/2 bottom-12 -translate-x-1/2 z-10">
                           <span className="inline-flex items-center bg-black/80 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">
-                            <span className="text-[9px] font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                            <span className="text-[9px] font-bold bg-gradient-to-r from-[var(--brand-sky)] to-[var(--brand-mint)] bg-clip-text text-transparent">
                               Certificado BRC
                             </span>
                           </span>

@@ -34,7 +34,7 @@ const buyerSteps = [
     title: 'Compra con seguridad',
     description: 'Realiza tu compra con total confianza y respaldo jurídico',
     image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/COMPRA-CON-SEGURIDAD.webp',
-    bg: 'bg-blue-600',
+    bg: 'bg-primary',
     textWhite: true,
     fullImage: true,
   },
@@ -70,7 +70,7 @@ const brcSteps = [
     description: 'El broker o vendedor solicita la certificación BRC para su propiedad',
     image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Solicitud-jpg.webp',
     cta: 'Comienza tu solicitud',
-    badgeColor: 'bg-blue-500',
+    badgeColor: 'bg-primary',
   },
   {
     step: 2,
@@ -97,7 +97,7 @@ const brcSteps = [
     step: 5,
     title: 'Certificado Digital',
     description: 'Se emite el Certificado BRC con sello digital verificable',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/ICONO-DE-VERIFICACION.png',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/marca/escudo-brc.webp',
     cta: 'Certifica tu propiedad',
     badgeColor: 'bg-emerald-500',
     smallImage: true,
@@ -152,7 +152,7 @@ export default function ComoFuncionaPage() {
         <div
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(135deg, hsl(221 83% 53%) 0%, hsl(160 84% 39%) 100%)',
+            background: 'linear-gradient(135deg, var(--brand-from) 0%, var(--brand-to) 100%)',
           }}
         />
 
@@ -189,7 +189,7 @@ export default function ComoFuncionaPage() {
                 <span
                   className="font-semibold"
                   style={{
-                    background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))',
+                    background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                   }}
@@ -208,7 +208,7 @@ export default function ComoFuncionaPage() {
                     <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Casa1.webp" alt="" fill className="object-cover" />
                     <div
                       className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full flex items-center justify-center"
-                      style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                      style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
                     >
                       <ShieldBrc className="h-3 w-3 text-white" />
                     </div>
@@ -218,7 +218,7 @@ export default function ComoFuncionaPage() {
                     <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/casa2.webp" alt="" fill className="object-cover" />
                     <div
                       className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full flex items-center justify-center"
-                      style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                      style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
                     >
                       <ShieldBrc className="h-3 w-3 text-white" />
                     </div>
@@ -245,7 +245,7 @@ export default function ComoFuncionaPage() {
                   className="mb-2 h-11 w-11 rounded-full flex items-center justify-center"
                   style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #DBDBDB 100%)' }}
                 >
-                  <ArrowRight className="h-5 w-5 text-blue-600 rotate-[-90deg]" />
+                  <ArrowRight className="h-5 w-5 text-primary rotate-[-90deg]" />
                 </div>
                 <p className="text-xs text-white/70 leading-snug text-justify">
                   Tu propiedad recibirá el mayor número de compradores
@@ -342,14 +342,14 @@ export default function ComoFuncionaPage() {
       <section
         className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
         style={{
-          background: 'linear-gradient(135deg, hsl(221 83% 53% / 0.04) 0%, hsl(160 84% 39% / 0.04) 100%)',
+          background: 'linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 4%, transparent) 0%, color-mix(in srgb, var(--brand-to) 4%, transparent) 100%)',
         }}
       >
         <div className="mx-auto max-w-4xl">
           <div className="mb-14 text-center">
             <span
               className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium text-white"
-              style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+              style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
             >
               <ShieldBrc className="h-4 w-4" />
               Certificación BRC
@@ -391,7 +391,7 @@ export default function ComoFuncionaPage() {
                           size="sm"
                           className="mt-4 w-fit border-0 text-white"
                           style={{
-                            background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))',
+                            background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))',
                           }}
                         >
                           <Link href="/auth/registro">{step.cta}</Link>
@@ -473,7 +473,7 @@ export default function ComoFuncionaPage() {
                     asChild
                     className="border-0 text-white"
                     style={{
-                      background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))',
+                      background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))',
                     }}
                   >
                     <Link href="/auth/registro">

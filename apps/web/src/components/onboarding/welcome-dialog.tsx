@@ -44,7 +44,7 @@ export function WelcomeDialog({ open, firstName, onStartTour, onSkip }: WelcomeD
           <div
             aria-hidden
             className="pointer-events-none absolute -left-16 -top-24 h-64 w-64 rounded-full blur-3xl"
-            style={{ background: "radial-gradient(circle, hsl(221 83% 53% / 0.18), transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--brand-from) 18%, transparent), transparent 70%)" }}
           />
           <div className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
             <Sparkles className="h-6 w-6" aria-hidden />
@@ -82,8 +82,8 @@ export function WelcomeDialog({ open, firstName, onStartTour, onSkip }: WelcomeD
           <button
             type="button"
             onClick={onStartTour}
-            className="h-11 flex-1 rounded-xl px-5 text-sm font-bold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_hsl(221_83%_53%/0.6)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
-            style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+            className="h-11 flex-1 rounded-xl px-5 text-sm font-bold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--brand-from)_60%,transparent)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+            style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
           >
             Empezar recorrido · 1 min
           </button>

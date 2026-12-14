@@ -115,7 +115,7 @@ const rolLabels: Record<UserRole, string> = {
 
 const SIDEBAR_COLLAPSED_KEY = "bh:sidebar-collapsed";
 const SIDEBAR_BG = "#0F172A";
-const BRAND_GRADIENT = "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))";
+const BRAND_GRADIENT = "linear-gradient(135deg, var(--brand-from), var(--brand-to))";
 
 function UserAvatar({
   name,
@@ -185,7 +185,7 @@ function SidebarContent({
       <div
         aria-hidden
         className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full opacity-60 blur-3xl"
-        style={{ background: "radial-gradient(circle, hsl(221 83% 53% / 0.28), transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--brand-from) 28%, transparent), transparent 70%)" }}
       />
 
       {/* Logo */}
@@ -197,7 +197,7 @@ function SidebarContent({
         >
           {collapsed ? (
             <span
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-[0_8px_20px_-8px_hsl(221_83%_53%/0.8)]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-[0_8px_20px_-8px_color-mix(in_srgb,var(--brand-from)_80%,transparent)]"
               style={{ background: BRAND_GRADIENT }}
             >
               <ShieldBrc className="h-5 w-5" />
@@ -262,7 +262,7 @@ function SidebarContent({
                   className={cn(
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200",
                     isActive
-                      ? "text-white shadow-[0_8px_20px_-8px_hsl(221_83%_53%/0.8)]"
+                      ? "text-white shadow-[0_8px_20px_-8px_color-mix(in_srgb,var(--brand-from)_80%,transparent)]"
                       : "bg-white/[0.05] text-slate-400 group-hover:bg-white/10 group-hover:text-white",
                   )}
                   style={isActive ? { background: BRAND_GRADIENT } : undefined}

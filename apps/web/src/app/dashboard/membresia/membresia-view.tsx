@@ -38,7 +38,7 @@ import {
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 const BRAND_GRADIENT =
-  "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))";
+  "linear-gradient(135deg, var(--brand-from), var(--brand-to))";
 
 export interface MembresiaViewProps {
   holdings: MembershipHolding[];
@@ -204,7 +204,7 @@ export function MembresiaView({
               <button
                 type="button"
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold shadow-sm transition-[transform,box-shadow] duration-300 hover:shadow-lg motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-600"
-                style={{ color: "hsl(221 83% 53%)" }}
+                style={{ color: "var(--brand-from)" }}
               >
                 Renovar plan
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

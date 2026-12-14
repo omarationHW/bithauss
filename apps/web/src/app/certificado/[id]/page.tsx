@@ -366,16 +366,16 @@ export default function CertificadoPage() {
           {/* Gradient ribbon */}
           <div
             className="absolute inset-x-0 top-0 h-2"
-            style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+            style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
           />
           {/* Decorative orbs */}
           <div
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
-            style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+            style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
           />
           <div
             className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full opacity-15 blur-3xl"
-            style={{ background: "linear-gradient(135deg, hsl(160 84% 39%), hsl(221 83% 53%))" }}
+            style={{ background: "linear-gradient(135deg, var(--brand-to), var(--brand-from))" }}
           />
 
           <div className="relative p-6 sm:p-10">
@@ -385,7 +385,7 @@ export default function CertificadoPage() {
                 <div
                   className="flex h-24 w-24 items-center justify-center rounded-full shadow-lg"
                   style={{
-                    background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                    background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                   }}
                 >
                   <ShieldBrc className="h-12 w-12 text-white" strokeWidth={1.6} />
@@ -477,7 +477,7 @@ export default function CertificadoPage() {
                   {formatCurrency(property.price, property.currency)}
                 </p>
               )}
-              <Button asChild className="mt-5 w-fit rounded-xl text-white" style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}>
+              <Button asChild className="mt-5 w-fit rounded-xl text-white" style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}>
                 <Link href={`/propiedades/${property.id}`}>
                   Ver propiedad completa
                 </Link>
@@ -508,9 +508,9 @@ export default function CertificadoPage() {
               >
                 <div
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                  style={{ background: "linear-gradient(135deg, hsl(221 83% 53% / 0.12), hsl(160 84% 39% / 0.12))" }}
+                  style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 12%, transparent), color-mix(in srgb, var(--brand-to) 12%, transparent))" }}
                 >
-                  <CheckCircle2 className="h-5 w-5" style={{ color: "hsl(160 84% 39%)" }} />
+                  <CheckCircle2 className="h-5 w-5" style={{ color: "var(--brand-to)" }} />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-slate-900">{v.title}</p>
@@ -556,7 +556,7 @@ export default function CertificadoPage() {
             <div className="mt-4 flex items-start gap-3">
               <div
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-base font-bold text-white shadow-md"
-                style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
               >
                 {notaryName ? notaryName.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase() : "NP"}
               </div>
@@ -601,7 +601,7 @@ export default function CertificadoPage() {
                 <Button
                   asChild
                   className="w-full rounded-xl text-white sm:w-auto"
-                  style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                  style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
                 >
                   <Link href={`/certificado/${certificate.id}/oficio`}>
                     <Download className="mr-2 h-4 w-4" />
@@ -688,8 +688,8 @@ export default function CertificadoPage() {
         <section
           className="mt-8 rounded-3xl border p-6 text-center"
           style={{
-            background: "linear-gradient(135deg, hsl(221 83% 53% / 0.06), hsl(160 84% 39% / 0.06))",
-            borderColor: "hsl(221 83% 53% / 0.18)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 6%, transparent), color-mix(in srgb, var(--brand-to) 6%, transparent))",
+            borderColor: "color-mix(in srgb, var(--brand-from) 18%, transparent)",
           }}
         >
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -698,7 +698,7 @@ export default function CertificadoPage() {
               Verificado por{" "}
               <span
                 className="bg-clip-text text-transparent"
-                style={{ backgroundImage: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                style={{ backgroundImage: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
               >
                 BitHauss
               </span>

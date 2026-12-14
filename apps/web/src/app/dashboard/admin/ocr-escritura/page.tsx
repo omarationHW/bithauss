@@ -420,7 +420,7 @@ export default function OcrEscrituraPage() {
             onClick={runCrossCheck}
             disabled={!escrituraReady || crossLoading}
             className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
-            style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+            style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
           >
             {crossLoading ? (
               <>

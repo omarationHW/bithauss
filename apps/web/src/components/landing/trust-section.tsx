@@ -52,7 +52,7 @@ export function TrustSection() {
               >
                 <path
                   d="M1 8.5C50 2.5 100 1 150 3.5C200 6 250 2.5 299 8.5"
-                  stroke="hsl(160 84% 39%)"
+                  stroke="var(--brand-to)"
                   strokeWidth="3"
                   strokeLinecap="round"
                 />

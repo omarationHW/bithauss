@@ -54,7 +54,7 @@ const PERIOD_TAB_LABEL: Record<MembershipPeriodKey, string> = {
   ANUAL_ANTICIPADO: "Anual · pago anticipado",
 };
 
-const BRAND_COLORS: [string, string] = ["hsl(221 83% 53%)", "hsl(160 84% 39%)"];
+const BRAND_COLORS: [string, string] = ["var(--brand-from)", "var(--brand-to)"];
 const BRAND_GRADIENT = `linear-gradient(135deg, ${BRAND_COLORS[0]}, ${BRAND_COLORS[1]})`;
 
 /** "o un solo pago trimestral de…" */
@@ -159,7 +159,7 @@ export function PricingSection() {
               >
                 <path
                   d="M1 8.5C50 2.5 100 1 150 3.5C200 6 250 2.5 299 8.5"
-                  stroke="hsl(160 84% 39%)"
+                  stroke="var(--brand-to)"
                   strokeWidth="3"
                   strokeLinecap="round"
                 />

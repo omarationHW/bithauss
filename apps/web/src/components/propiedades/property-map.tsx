@@ -27,7 +27,7 @@ interface PropertyMapProps {
 
 function makePriceIcon(priceLabel: string, active: boolean): L.DivIcon {
   const bg = active
-    ? "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))"
+    ? "linear-gradient(135deg, var(--brand-from), var(--brand-to))"
     : "white";
   const color = active ? "white" : "#0f172a";
   const border = active ? "transparent" : "#cbd5e1";
@@ -113,19 +113,19 @@ export default function PropertyMap({ properties, activeId, onMarkerClick }: Pro
                 }}
               />
               <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>{p.title}</div>
-              <div style={{ fontWeight: 800, fontSize: 16, color: "hsl(221 83% 53%)", marginBottom: 6 }}>
+              <div style={{ fontWeight: 800, fontSize: 16, color: "var(--brand-from)", marginBottom: 6 }}>
                 {p.priceLabel}
               </div>
               <div style={{ fontSize: 12, color: "#64748b", marginBottom: 8 }}>
                 {p.bedrooms} rec · {p.bathrooms} baños · {p.area} m²
-                {p.brc && <span style={{ marginLeft: 6, color: "hsl(160 84% 39%)", fontWeight: 700 }}>BRC ✓</span>}
+                {p.brc && <span style={{ marginLeft: 6, color: "var(--brand-green)", fontWeight: 700 }}>BRC ✓</span>}
               </div>
               <Link
                 href={`/propiedades/${p.id}`}
                 style={{
                   display: "inline-block",
                   padding: "6px 12px",
-                  background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                  background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                   color: "white",
                   fontWeight: 600,
                   fontSize: 12,

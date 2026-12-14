@@ -139,7 +139,7 @@ export function PropertyVideoGallery({
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, hsl(221 83% 25%), hsl(160 84% 20%))",
+                    "linear-gradient(135deg, var(--brand-navy), hsl(217 81% 12%))",
                 }}
               />
             )}

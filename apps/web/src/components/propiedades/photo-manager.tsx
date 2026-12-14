@@ -88,10 +88,10 @@ export function PhotoManager({
           className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl"
           style={{
             background:
-              "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+              "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
           }}
         >
-          <ImagePlus className="h-6 w-6" style={{ color: "hsl(221 83% 53%)" }} />
+          <ImagePlus className="h-6 w-6" style={{ color: "var(--brand-from)" }} />
         </div>
         <p className="text-sm font-semibold text-gray-700">
           {full

@@ -3,39 +3,40 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* BitHauss Brand - Deep blue + emerald accent */
+  /* BitHauss — identidad 2027: azul marino/rey principal + verde de acento.
+     Los valores de marca viven en :root (--brand-*). */
   --color-background: hsl(210 20% 98%);
   --color-foreground: hsl(222 47% 11%);
   --color-card: hsl(0 0% 100%);
   --color-card-foreground: hsl(222 47% 11%);
   --color-popover: hsl(0 0% 100%);
   --color-popover-foreground: hsl(222 47% 11%);
-  --color-primary: hsl(221 83% 53%);
+  --color-primary: hsl(217 73% 31%);
   --color-primary-foreground: hsl(0 0% 100%);
   --color-secondary: hsl(210 40% 96%);
   --color-secondary-foreground: hsl(222 47% 11%);
   --color-muted: hsl(210 40% 96%);
   --color-muted-foreground: hsl(215 16% 47%);
-  --color-accent: hsl(160 84% 39%);
+  --color-accent: hsl(160 84% 32%);
   --color-accent-foreground: hsl(0 0% 100%);
   --color-destructive: hsl(0 84% 60%);
   --color-destructive-foreground: hsl(0 0% 98%);
   --color-border: hsl(214 32% 91%);
   --color-input: hsl(214 32% 91%);
-  --color-ring: hsl(221 83% 53%);
-  --color-chart-1: hsl(221 83% 53%);
-  --color-chart-2: hsl(160 84% 39%);
+  --color-ring: hsl(218 56% 41%);
+  --color-chart-1: hsl(217 73% 31%);
+  --color-chart-2: hsl(160 84% 32%);
   --color-chart-3: hsl(30 80% 55%);
   --color-chart-4: hsl(280 65% 60%);
   --color-chart-5: hsl(340 75% 55%);
-  --color-sidebar-background: hsl(222 47% 11%);
+  --color-sidebar-background: hsl(217 81% 14%);
   --color-sidebar-foreground: hsl(210 40% 96%);
-  --color-sidebar-primary: hsl(221 83% 53%);
+  --color-sidebar-primary: hsl(218 56% 41%);
   --color-sidebar-primary-foreground: hsl(0 0% 100%);
   --color-sidebar-accent: hsl(217 33% 17%);
   --color-sidebar-accent-foreground: hsl(210 40% 96%);
   --color-sidebar-border: hsl(217 33% 17%);
-  --color-sidebar-ring: hsl(221 83% 53%);
+  --color-sidebar-ring: hsl(218 56% 41%);
   --radius: 0.625rem;
 }
 
@@ -44,6 +45,20 @@
    otherwise the ticker sits on top of the first heading. */
 :root {
   --header-offset: 6.25rem;
+
+  /* Marca BitHauss (estudio cromático 2027). Azul = tecnología, seguridad,
+     confianza; verde = cercanía, exclusividad, crecimiento patrimonial.
+     --brand-from/--brand-to forman el degradado de la marca en todo el sitio;
+     para darle más verde, basta con cambiar --brand-to por --brand-green. */
+  --brand-navy: hsl(217 81% 20%);       /* #0A2A5E */
+  --brand-blue: hsl(217 73% 31%);       /* #154189 */
+  --brand-blue-light: hsl(218 56% 41%); /* #2E5AA5 */
+  --brand-green: hsl(160 84% 32%);
+  --brand-from: var(--brand-blue);
+  --brand-to: var(--brand-blue-light);
+  /* Para texto/acentos sobre fondos oscuros o fotos (contraste AA). */
+  --brand-sky: hsl(214 95% 75%);
+  --brand-mint: hsl(158 64% 62%);
 }
 
 @layer base {
@@ -128,10 +143,10 @@
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 4px 2px hsl(160 84% 39% / 0.3);
+    box-shadow: 0 0 4px 2px color-mix(in srgb, var(--brand-green) 30%, transparent);
   }
   50% {
-    box-shadow: 0 0 12px 6px hsl(160 84% 39% / 0.5);
+    box-shadow: 0 0 12px 6px color-mix(in srgb, var(--brand-green) 50%, transparent);
   }
 }
 
@@ -246,10 +261,10 @@
 /* Pricing card popular glow */
 @keyframes card-glow {
   0%, 100% {
-    box-shadow: 0 0 20px hsl(221 83% 53% / 0.15), 0 8px 32px hsl(221 83% 53% / 0.1);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--brand-from) 15%, transparent), 0 8px 32px color-mix(in srgb, var(--brand-from) 10%, transparent);
   }
   50% {
-    box-shadow: 0 0 35px hsl(221 83% 53% / 0.25), 0 8px 40px hsl(221 83% 53% / 0.15);
+    box-shadow: 0 0 35px color-mix(in srgb, var(--brand-from) 25%, transparent), 0 8px 40px color-mix(in srgb, var(--brand-from) 15%, transparent);
   }
 }
 
@@ -351,7 +366,7 @@
 
 /* --- Gradient text using brand primary to accent --- */
 @utility gradient-text {
-  background: linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%));
+  background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -367,7 +382,7 @@
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%));
+    background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
@@ -453,7 +468,7 @@
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--spot-x) var(--spot-y),
-    var(--spotlight-color, hsl(221 83% 53% / 0.14)),
+    var(--spotlight-color, color-mix(in srgb, var(--brand-from) 14%, transparent)),
     transparent 65%
   );
   opacity: 0;

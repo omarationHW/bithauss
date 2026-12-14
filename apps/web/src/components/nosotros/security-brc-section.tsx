@@ -71,11 +71,11 @@ export function SecurityBrcSection() {
       {/* Decorative orbs — idénticos al CTA section */}
       <div
         className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-10 blur-3xl animate-float-slow"
-        style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+        style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
       />
       <div
         className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full opacity-8 blur-3xl animate-float-reverse"
-        style={{ background: 'linear-gradient(135deg, hsl(160 84% 39%), hsl(221 83% 53%))' }}
+        style={{ background: 'linear-gradient(135deg, var(--brand-to), var(--brand-from))' }}
       />
 
       <div className="relative mx-auto max-w-6xl">
@@ -89,7 +89,7 @@ export function SecurityBrcSection() {
         >
           <span
             className="inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white mb-4"
-            style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+            style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
           >
             Seguridad de nivel bancario
           </span>
@@ -97,7 +97,7 @@ export function SecurityBrcSection() {
             Tus datos y tu propiedad,{' '}
             <span
               style={{
-                background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))',
+                background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}
@@ -129,7 +129,7 @@ export function SecurityBrcSection() {
               {/* Orb interno flotando detrás de la imagen */}
               <div
                 className="absolute inset-0 rounded-2xl opacity-20 animate-float-slower"
-                style={{ background: 'radial-gradient(circle at 60% 40%, hsl(221 83% 53% / 0.4), transparent 60%)' }}
+                style={{ background: 'radial-gradient(circle at 60% 40%, color-mix(in srgb, var(--brand-from) 40%, transparent), transparent 60%)' }}
               />
               <Image
                 src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Seguridad.webp"

@@ -425,10 +425,10 @@ export function VideoManager({
           className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl"
           style={{
             background:
-              "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+              "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
           }}
         >
-          <Video className="h-6 w-6" style={{ color: "hsl(221 83% 53%)" }} />
+          <Video className="h-6 w-6" style={{ color: "var(--brand-from)" }} />
         </div>
         <p className="text-sm font-semibold text-gray-700">
           {full
@@ -500,7 +500,7 @@ export function VideoManager({
             className="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
             style={{
               background:
-                "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
             }}
           >
             Agregar video
@@ -628,7 +628,7 @@ export function VideoManager({
                           style={{
                             width: `${item.progress}%`,
                             background:
-                              "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                              "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                           }}
                         />
                       </div>

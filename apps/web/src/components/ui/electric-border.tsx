@@ -27,7 +27,17 @@ export interface ElectricBorderProps {
   style?: CSSProperties;
 }
 
-const BRAND: [string, string] = ["hsl(221 83% 53%)", "hsl(160 84% 39%)"];
+const BRAND: [string, string] = ["var(--brand-from)", "var(--brand-to)"];
+
+/** El canvas no entiende var(--x): se resuelve al valor real antes de dibujar. */
+function resolveColor(c: string): string {
+  const m = /^var\((--[\w-]+)\)$/.exec(c.trim());
+  if (!m || typeof window === "undefined") return c;
+  let v = getComputedStyle(document.documentElement).getPropertyValue(m[1] ?? "").trim();
+  // las variables de marca pueden apuntar a otra variable (--brand-from: var(--brand-blue))
+  for (let i = 0; i < 3 && v.startsWith("var("); i++) v = resolveColor(v);
+  return v || c;
+}
 
 function random(x: number) {
   return (Math.sin(x * 12.9898) * 43758.5453) % 1;
@@ -157,8 +167,8 @@ export function ElectricBorder({
       ctx.scale(dpr, dpr);
 
       const gradient = ctx.createLinearGradient(offset, offset, width - offset, height - offset);
-      gradient.addColorStop(0, from);
-      gradient.addColorStop(1, to);
+      gradient.addColorStop(0, resolveColor(from));
+      gradient.addColorStop(1, resolveColor(to));
       ctx.strokeStyle = gradient;
       ctx.lineWidth = 1.25;
       ctx.lineCap = "round";

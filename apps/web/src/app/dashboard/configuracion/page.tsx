@@ -65,7 +65,7 @@ function Toggle({
         enabled
           ? {
               background:
-                "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
             }
           : undefined
       }
@@ -815,10 +815,10 @@ export default function ConfiguracionPage() {
               className="flex h-10 w-10 items-center justify-center rounded-xl"
               style={{
                 background:
-                  "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                  "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
               }}
             >
-              <Stamp className="h-5 w-5" style={{ color: "hsl(221 83% 53%)" }} />
+              <Stamp className="h-5 w-5" style={{ color: "var(--brand-from)" }} />
             </div>
             <div>
               <h3
@@ -1059,7 +1059,7 @@ export default function ConfiguracionPage() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
                 style={{
                   background:
-                    "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                    "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                 }}
               >
                 {reprocessing ? (
@@ -1083,12 +1083,12 @@ export default function ConfiguracionPage() {
             className="flex h-10 w-10 items-center justify-center rounded-xl"
             style={{
               background:
-                "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
             }}
           >
             <Bell
               className="h-5 w-5"
-              style={{ color: "hsl(221 83% 53%)" }}
+              style={{ color: "var(--brand-from)" }}
             />
           </div>
           <div>
@@ -1161,12 +1161,12 @@ export default function ConfiguracionPage() {
             className="flex h-10 w-10 items-center justify-center rounded-xl"
             style={{
               background:
-                "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
             }}
           >
             <Shield
               className="h-5 w-5"
-              style={{ color: "hsl(221 83% 53%)" }}
+              style={{ color: "var(--brand-from)" }}
             />
           </div>
           <div>

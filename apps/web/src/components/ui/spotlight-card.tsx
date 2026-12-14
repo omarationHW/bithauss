@@ -48,7 +48,7 @@ export function SpotlightCard({
   href,
   interactive,
   padding = "md",
-  spotlightColor = "hsl(221 83% 53% / 0.14)",
+  spotlightColor = "color-mix(in srgb, var(--brand-from) 14%, transparent)",
   style,
   ...rest
 }: SpotlightCardProps) {

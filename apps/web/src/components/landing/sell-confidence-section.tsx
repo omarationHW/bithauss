@@ -22,7 +22,7 @@ export function SellConfidenceSection() {
                   >
                     <path
                       d="M1 4C40 1.5 80 1 100 2.5C120 4 160 1.5 199 4"
-                      stroke="hsl(160 84% 39%)"
+                      stroke="var(--brand-to)"
                       strokeWidth="2"
                       strokeLinecap="round"
                     />

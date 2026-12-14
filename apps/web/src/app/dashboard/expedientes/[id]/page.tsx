@@ -966,7 +966,7 @@ export default function ExpedienteDetailPage() {
         <Link
           href="/dashboard/expedientes"
           className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
-          style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+          style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
         >
           <ArrowLeft className="h-4 w-4" />
           Volver a Expedientes
@@ -1025,7 +1025,7 @@ export default function ExpedienteDetailPage() {
             href={`/certificado/${certificateId}`}
             target="_blank"
             className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-            style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+            style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
           >
             <Award className="h-4 w-4" />
             Ver Certificado
@@ -1065,7 +1065,7 @@ export default function ExpedienteDetailPage() {
                       }`}
                       style={
                         isCompleted
-                          ? { background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }
+                          ? { background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }
                           : undefined
                       }
                     >
@@ -1086,7 +1086,7 @@ export default function ExpedienteDetailPage() {
                   {idx < STATUS_STEPS.length - 1 && (
                     <div className="mx-2 h-0.5 flex-1 rounded-full" style={{
                       background: progressStep > idx
-                        ? "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))"
+                        ? "linear-gradient(135deg, var(--brand-from), var(--brand-to))"
                         : "#e5e7eb",
                     }} />
                   )}
@@ -1189,7 +1189,7 @@ export default function ExpedienteDetailPage() {
               <div className="flex items-center gap-4">
                 <div
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-                  style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                  style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
                 >
                   {owner.first_name[0]}{owner.last_name[0]}
                 </div>
@@ -1285,10 +1285,10 @@ export default function ExpedienteDetailPage() {
                       style={{
                         background:
                           log.action.includes("CERTIFICADO") || log.action.includes("VALIDADO")
-                            ? "hsl(160 84% 39% / 0.15)"
+                            ? "color-mix(in srgb, var(--brand-to) 15%, transparent)"
                             : log.action.includes("RECHAZADO")
                             ? "hsl(0 72% 51% / 0.15)"
-                            : "hsl(221 83% 53% / 0.15)",
+                            : "color-mix(in srgb, var(--brand-from) 15%, transparent)",
                       }}
                     >
                       {log.action.includes("CERTIFICADO") || log.action.includes("VALIDADO") ? (
@@ -1296,7 +1296,7 @@ export default function ExpedienteDetailPage() {
                       ) : log.action.includes("RECHAZADO") ? (
                         <XCircle className="h-3 w-3 text-red-500" />
                       ) : (
-                        <Clock className="h-3 w-3" style={{ color: "hsl(221 83% 53%)" }} />
+                        <Clock className="h-3 w-3" style={{ color: "var(--brand-from)" }} />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -1350,7 +1350,7 @@ export default function ExpedienteDetailPage() {
                   onClick={handleAddNote}
                   disabled={!newNote.trim() || submittingNote}
                   className="flex h-9 w-9 items-center justify-center rounded-lg text-white transition-all disabled:opacity-50"
-                  style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                  style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
                 >
                   {submittingNote ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -1426,7 +1426,7 @@ export default function ExpedienteDetailPage() {
                 onClick={handleIssueBrc}
                 disabled={brcIssuing}
                 className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
-                style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
               >
                 {brcIssuing ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldBrc className="h-4 w-4" />}
                 {brcIssuing ? "Emitiendo…" : "Emitir BRC"}
@@ -1459,7 +1459,7 @@ export default function ExpedienteDetailPage() {
                   onClick={() => setShowCertModal(true)}
                   disabled={!allRequiredValidated}
                   className="w-full rounded-xl py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-sm"
-                  style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                  style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
                 >
                   <div className="flex items-center justify-center gap-2">
                     <Stamp className="h-4 w-4" />
@@ -1584,7 +1584,7 @@ export default function ExpedienteDetailPage() {
             {/* Header */}
             <div
               className="p-6 text-white"
-              style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+              style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -1740,7 +1740,7 @@ export default function ExpedienteDetailPage() {
                     (certCrossFailures.length > 0 && certOverrideReason.trim().length < 20)
                   }
                   className="flex-1 rounded-xl py-2.5 text-sm font-bold text-white transition-all hover:opacity-90 disabled:opacity-50"
-                  style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                  style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
                 >
                   {certSubmitting ? (
                     <div className="flex items-center justify-center gap-2">

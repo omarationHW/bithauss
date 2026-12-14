@@ -404,9 +404,9 @@ export function Tour({ steps: allSteps, onFinish }: TourProps) {
               <button
                 type="button"
                 onClick={() => go(1)}
-                className="ml-auto flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_hsl(221_83%_53%/0.6)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+                className="ml-auto flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--brand-from)_60%,transparent)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
                 style={{
-                  background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                  background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                 }}
               >
                 {step.nextLabel ?? (isLast ? "Terminar" : "Siguiente")}
@@ -425,9 +425,9 @@ export function Tour({ steps: allSteps, onFinish }: TourProps) {
                 if (step.ctaEvent) window.dispatchEvent(new Event(step.ctaEvent));
                 else if (step.ctaHref) router.push(step.ctaHref);
               }}
-              className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_hsl(221_83%_53%/0.6)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+              className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--brand-from)_60%,transparent)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
               style={{
-                background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
               }}
             >
               {step.ctaLabel}

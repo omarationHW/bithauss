@@ -222,7 +222,7 @@ export default function LoginPage() {
           size="lg"
           disabled={loading}
           style={{
-            background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+            background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
           }}
         >
           {loading ? (
