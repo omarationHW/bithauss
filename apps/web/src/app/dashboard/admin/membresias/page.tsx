@@ -309,6 +309,9 @@ export default function AdminMembresiasPage() {
         const value = Number(amount);
         if (!Number.isFinite(value) || value < 1) throw new Error("Escribe un monto mayor a cero.");
         const n = instalment ? Number(instalment) : undefined;
+        if (n !== undefined && (!Number.isInteger(n) || n < 1)) {
+          throw new Error("El número de mensualidad debe ser un entero (1, 2, 3…).");
+        }
         await callApi(getToken, "/memberships/payments", {
           subscription_id: sub.id,
           amount: Math.round(value * 100) / 100,
@@ -316,9 +319,7 @@ export default function AdminMembresiasPage() {
           ...(n ? { instalment_number: n } : {}),
         }, "No se pudo registrar el pago.");
         setNotice(
-          sub.status === "PENDIENTE_PAGO"
-            ? `Pago de ${sub.clientName} registrado. Falta que otro administrador lo confirme para activar la membresía.`
-            : `Pago de ${sub.clientName} registrado.`,
+          `Pago de ${sub.clientName} registrado. Falta que otro administrador lo confirme para activar la membresía.`,
         );
       } else if (action.kind === "confirm") {
         await callApi(getToken, "/memberships/payments/confirm", {
@@ -522,6 +523,7 @@ export default function AdminMembresiasPage() {
                             type="number"
                             inputMode="numeric"
                             min={1}
+                            step={1}
                             value={instalment}
                             onChange={(e) => setInstalment(e.target.value)}
                             className={FIELD}
@@ -529,11 +531,9 @@ export default function AdminMembresiasPage() {
                         </div>
                       )}
                     </div>
-                    {action.sub.status === "PENDIENTE_PAGO" && (
-                      <p className="text-sm text-gray-600">
-                        Registrar el pago no activa la membresía: otro administrador tiene que confirmarlo.
-                      </p>
-                    )}
+                    <p className="text-sm text-gray-600">
+                      Registrar el pago no activa la membresía: otro administrador tiene que confirmarlo.
+                    </p>
                   </>
                 )}
 
@@ -665,10 +665,11 @@ function SubscriptionItem({
   const recordedByMe = !!pending && pending.recorded_by === me;
   const cancelOpen = isOpenCancellation(sub);
   const requestedByMe = cancelOpen && sub.cancellation_requested_by === me;
-  const canRecord =
-    !cancelOpen &&
-    ((sub.status === "PENDIENTE_PAGO" && !pending) ||
-      (sub.status === "ACTIVA" && sub.payment_mode === "DOMICILIADO"));
+  // Pagos que activan la membresía: por confirmar, o una prueba que el
+  // cliente ya pagó. Las mensualidades de una membresía activa no van aquí:
+  // el API todavía no tiene cómo confirmarlas (quedarían sin verificar).
+  const awaitsPayment = sub.status === "PENDIENTE_PAGO" || sub.status === "PRUEBA";
+  const canRecord = !cancelOpen && awaitsPayment && !pending;
   const canRequestCancel = !cancelOpen && sub.status !== "CANCELADA" && sub.status !== "VENCIDA";
   const end = sub.status === "PRUEBA" ? sub.trial_ends_at : sub.current_period_end;
 
@@ -718,7 +719,7 @@ function SubscriptionItem({
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {pending && sub.status === "PENDIENTE_PAGO" && !recordedByMe && (
+        {pending && awaitsPayment && !recordedByMe && (
           <button type="button" className={PRIMARY_BTN} onClick={() => onAction({ kind: "confirm", sub })}>
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             Confirmar pago
@@ -731,7 +732,7 @@ function SubscriptionItem({
             onClick={() => onAction({ kind: "record", sub })}
           >
             <Wallet className="h-4 w-4" aria-hidden="true" />
-            {sub.status === "ACTIVA" ? "Registrar mensualidad" : "Registrar pago"}
+            Registrar pago
           </button>
         )}
         {cancelOpen && !requestedByMe && (

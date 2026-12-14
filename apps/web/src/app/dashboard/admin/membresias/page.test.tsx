@@ -31,6 +31,16 @@ const DATA: Record<string, unknown[]> = {
     { ...base, id: "s-mine", profile_id: "c1", status: "PENDIENTE_PAGO" },
     { ...base, id: "s-other", profile_id: "c2", status: "PENDIENTE_PAGO" },
     { ...base, id: "s-new", profile_id: "c3", status: "PENDIENTE_PAGO" },
+    { ...base, id: "s-trial", profile_id: "c6", status: "PRUEBA", trial_ends_at: "2026-12-20T00:00:00Z" },
+    {
+      ...base,
+      id: "s-debit",
+      profile_id: "c7",
+      status: "ACTIVA",
+      payment_mode: "DOMICILIADO",
+      payment_confirmed_by: OTHER,
+      payment_confirmed_at: "2026-06-01T00:00:00Z",
+    },
     {
       ...base,
       id: "s-cancel",
@@ -64,6 +74,8 @@ const DATA: Record<string, unknown[]> = {
     { id: "c3", first_name: "Elena", last_name: "Tres", email: "elena@x.mx" },
     { id: "c4", first_name: "Fer", last_name: "Cuatro", email: "fer@x.mx" },
     { id: "c5", first_name: "Gabo", last_name: "Cinco", email: "gabo@x.mx" },
+    { id: "c6", first_name: "Hugo", last_name: "Prueba", email: "hugo@x.mx" },
+    { id: "c7", first_name: "Iris", last_name: "Activa", email: "iris@x.mx" },
     { id: ME, first_name: "Admin", last_name: "Uno", email: "a1@x.mx" },
     { id: OTHER, first_name: "Luis", last_name: "Prado", email: "a2@x.mx" },
   ],
@@ -186,5 +198,23 @@ describe("<AdminMembresiasPage />", () => {
     await user.click(await screen.findByRole("button", { name: /Suspender y solicitar/ }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/motivo/);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("una prueba que ya pagó se puede registrar para activarla", async () => {
+    const user = userEvent.setup();
+    render(<AdminMembresiasPage />);
+    await screen.findByText("Carla Uno");
+    await user.click(screen.getByRole("tab", { name: /En prueba/ }));
+    expect(within(row(/Hugo Prueba/)).getByRole("button", { name: /Registrar pago/ })).toBeInTheDocument();
+  });
+
+  it("una membresía activa no ofrece registrar mensualidades que nadie podría confirmar", async () => {
+    const user = userEvent.setup();
+    render(<AdminMembresiasPage />);
+    await screen.findByText("Carla Uno");
+    await user.click(screen.getByRole("tab", { name: /Activas/ }));
+    const r = row(/Iris Activa/);
+    expect(within(r).queryByRole("button", { name: /Registrar/ })).toBeNull();
+    expect(within(r).getByRole("button", { name: /Solicitar cancelación/ })).toBeInTheDocument();
   });
 });
