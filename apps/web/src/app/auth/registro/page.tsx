@@ -159,7 +159,7 @@ export default function RegistroPage() {
     setNotice(null);
 
     if (!acceptedTerms) {
-      setError("Debes aceptar los términos de servicio y política de privacidad.");
+      setError("Debes aceptar los Términos y Condiciones y el Aviso de Privacidad.");
       return;
     }
     if (password !== confirmPassword) {
@@ -759,8 +759,12 @@ export default function RegistroPage() {
           </button>
           <span className="text-xs text-muted-foreground">
             Acepto los{" "}
-            <Link href="#" className="text-primary hover:underline">
-              términos de servicio y política de privacidad
+            <Link href="/terminos" target="_blank" className="text-primary hover:underline">
+              Términos y Condiciones
+            </Link>{" "}
+            y el{" "}
+            <Link href="/privacidad" target="_blank" className="text-primary hover:underline">
+              Aviso de Privacidad
             </Link>
           </span>
         </label>

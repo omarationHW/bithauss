@@ -202,6 +202,7 @@ export default function LoginPage() {
             type="button"
             role="switch"
             aria-checked={rememberMe}
+            aria-label="Recordarme en este dispositivo"
             onClick={() => setRememberMe(!rememberMe)}
             className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
               rememberMe ? "bg-accent" : "bg-muted"
@@ -308,7 +309,7 @@ export default function LoginPage() {
       {/* Terms */}
       <p className="mt-6 text-center text-xs text-muted-foreground">
         Al iniciar sesión acepto los{" "}
-        <Link href="#" className="text-primary hover:underline">
+        <Link href="/terminos" target="_blank" className="text-primary hover:underline">
           Términos y Condiciones
         </Link>{" "}
         de BitHauss

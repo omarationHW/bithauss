@@ -11,6 +11,9 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "daily" 
   { path: "/propiedades", priority: 0.9, changeFrequency: "daily" },
   { path: "/como-funciona", priority: 0.7, changeFrequency: "monthly" },
   { path: "/nosotros", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/terminos", priority: 0.2, changeFrequency: "monthly" },
+  { path: "/seguridad", priority: 0.2, changeFrequency: "monthly" },
+  { path: "/privacidad", priority: 0.2, changeFrequency: "monthly" },
 ];
 
 type Row = { id: string; slug: string | null; updated_at: string | null };

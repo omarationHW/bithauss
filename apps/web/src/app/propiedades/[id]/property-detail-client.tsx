@@ -526,9 +526,13 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
           {sending ? "Enviando..." : "Enviar mensaje"}
         </Button>
         <p className="text-center text-xs text-muted-foreground">
-          Al contactar, aceptas nuestros{" "}
-          <Link href="#" className="underline hover:text-foreground">
-            términos de servicio
+          Al contactar, aceptas los{" "}
+          <Link href="/terminos" target="_blank" className="underline hover:text-foreground">
+            Términos y Condiciones
+          </Link>{" "}
+          y el{" "}
+          <Link href="/privacidad" target="_blank" className="underline hover:text-foreground">
+            Aviso de Privacidad
           </Link>
         </p>
       </form>

@@ -1008,7 +1008,9 @@ export class BrcService {
     if (!dto.qr_code_url) {
       await supabase
         .from('brc_certificates')
-        .update({ qr_code_url: `${PUBLIC_APP_URL}/verify/${cert.id}` })
+        // Misma ruta que imprime el QR del sitio (buildVerificationUrl en web):
+        // /verify no existe como página.
+        .update({ qr_code_url: `${PUBLIC_APP_URL}/certificado/${cert.id}` })
         .eq('id', cert.id);
     }
 

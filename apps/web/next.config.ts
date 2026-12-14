@@ -73,7 +73,9 @@ const securityHeaders = [
     value:
       "camera=(), microphone=(self), geolocation=(self), payment=(), usb=(), interest-cohort=()",
   },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  // Sin includeSubDomains/preload: en bithauss.com forzaría HTTPS en todos los
+  // subdominios del dominio (correo, redirecciones de GoDaddy), tengan o no SSL.
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
   // Isolates the browsing context so a cross-origin opener cannot reach into
   // this window (and vice versa) — cheap defence for the certificate pages,
   // which are meant to be opened from links people receive.

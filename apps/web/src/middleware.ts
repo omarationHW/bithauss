@@ -1,7 +1,17 @@
 import { updateSession } from "@/lib/supabase/middleware";
-import { type NextRequest } from "next/server";
+import { canonicalRedirectUrl } from "@/lib/canonical-host";
+import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
+  const target = canonicalRedirectUrl(
+    process.env.CANONICAL_HOST,
+    request.headers.get("host"),
+    request.nextUrl.pathname,
+    request.nextUrl.search,
+  );
+  // 308 conserva el método (un POST sigue siendo POST).
+  if (target) return NextResponse.redirect(target, 308);
+
   return await updateSession(request);
 }
 
