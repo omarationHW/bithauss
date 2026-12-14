@@ -8,7 +8,7 @@ import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isDashboard = pathname.startsWith("/dashboard") || pathname.startsWith("/admin");
+  const isDashboard = pathname.startsWith("/dashboard");
 
   if (isDashboard) {
     return <>{children}</>;
