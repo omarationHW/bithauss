@@ -8,13 +8,13 @@ const features = [
     icon: Lock,
     title: 'Cifrado bancario AES-256',
     description:
-      'Todos tus datos viajan y se almacenan cifrados con el mismo estándar que usan los bancos. Nadie puede interceptarlos.',
+      'Todos tus datos viajan y se almacenan cifrados con el mismo estándar que usan los bancos, para protegerlos de terceros.',
   },
   {
     icon: QrCode,
     title: 'Certificado verificable en línea',
     description:
-      'Cada Certificado BRC tiene folio único, huella digital y un código QR que lo valida contra nuestro registro oficial. Una copia alterada no pasa la verificación.',
+      'Cada Certificado BRC tiene folio único y un código QR que lleva a su registro oficial, para comprobar que existe, está vigente y que sus datos coinciden.',
   },
   {
     icon: FileCheck,
