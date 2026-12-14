@@ -7,9 +7,15 @@
  * en el App Service. Sin ella no redirige nada: así el código puede subirse
  * antes de que el dominio y su certificado SSL estén listos.
  *
- * /api/* nunca se redirige: llamadas entre servidores y verificaciones de
- * certificados no deben recibir un 308.
+ * No se redirigen:
+ * - /api/*: llamadas entre servidores y verificaciones de certificados.
+ * - /auth/callback: los correos de confirmación y recuperación enviados antes
+ *   del cambio apuntan a la dirección vieja, y la cookie PKCE del intercambio
+ *   vive en ese host; redirigirlos haría fallar el enlace.
  */
+
+/** Dirección vieja de Azure. Exacta: un slot de staging no debe caer en prod. */
+export const LEGACY_HOST = "bithauss-web.azurewebsites.net";
 export function canonicalRedirectUrl(
   canonicalHost: string | undefined,
   hostHeader: string | null,
@@ -19,11 +25,12 @@ export function canonicalRedirectUrl(
   const canonical = canonicalHost?.trim().toLowerCase();
   if (!canonical || !hostHeader) return null;
   if (pathname === "/api" || pathname.startsWith("/api/")) return null;
+  if (pathname === "/auth/callback") return null;
 
   const host = hostHeader.trim().toLowerCase().replace(/:\d+$/, "");
   if (host === canonical) return null;
 
-  const isAlias = host === `www.${canonical}` || host.endsWith(".azurewebsites.net");
+  const isAlias = host === `www.${canonical}` || host === LEGACY_HOST;
   if (!isAlias) return null;
 
   return `https://${canonical}${pathname}${search}`;

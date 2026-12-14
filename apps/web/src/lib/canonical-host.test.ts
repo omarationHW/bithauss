@@ -23,4 +23,12 @@ describe("canonicalRedirectUrl", () => {
     expect(r("bithauss.com", "www.bithauss.com", "/api/verify/abc", "")).toBeNull();
     expect(r("bithauss.com", "bithauss-web.azurewebsites.net", "/api", "")).toBeNull();
   });
+
+  it("los enlaces de correo viejos terminan su login en el host original", () => {
+    expect(r("bithauss.com", "bithauss-web.azurewebsites.net", "/auth/callback", "?code=x")).toBeNull();
+  });
+
+  it("solo la dirección vieja exacta, no cualquier app de Azure", () => {
+    expect(r("bithauss.com", "bithauss-web-staging.azurewebsites.net", "/", "")).toBeNull();
+  });
 });
