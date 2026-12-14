@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { DEFAULT_SIGNUP_ROLE } from "@/lib/auth-roles";
 import { logError } from "@/lib/log";
+import { publicOrigin } from "@/lib/request-origin";
 
 /**
  * Only same-origin relative paths may be used as the post-login destination.
@@ -15,7 +16,10 @@ function safeNext(raw: string | null): string {
 }
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  // No usar `origin` de request.url: en Azure es el nombre interno del
+  // contenedor y el usuario terminaría en una dirección inexistente.
+  const origin = publicOrigin(request.headers);
   const code = searchParams.get("code");
   const next = safeNext(searchParams.get("next"));
 
