@@ -1625,7 +1625,7 @@ export default function ExpedienteDetailPage() {
                     Con este documento haces constar que el expediente de la
                     propiedad está en regla. Es el sustento legal del
                     certificado BRC: <strong>BitHauss</strong> lo emitirá a
-                    partir de él, lo tokenizará y colocará el sello en la
+                    partir de él, lo registrará y colocará el sello en la
                     publicación del inmueble.
                   </p>
                 </div>

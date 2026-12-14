@@ -595,12 +595,12 @@ const CertificateDocument = ({
         <div className="abs check check-6">Constancia de no adeudo de agua</div>
         <div className="abs check check-7">Identificación y legitimación del propietario verificada</div>
 
-        <div className="abs qr-img" id="qr-target" role="img" aria-label="Código QR de verificación blockchain">
+        <div className="abs qr-img" id="qr-target" role="img" aria-label="Código QR de verificación del certificado">
           {qrSrc && <img src={qrSrc} alt="QR" />}
         </div>
         <div className="abs bithauss-logo" role="img" aria-label="Logo BitHauss" />
         <div className="abs qr-caption">
-          CERTIFICADO BRC<br />TOKENIZADO EN<br />LA BLOCKCHAIN
+          CERTIFICADO BRC<br />VERIFICABLE EN<br />BITHAUSS.COM
         </div>
 
         <div className="abs expedition-title">DATOS Y CONDICIONES DE EXPEDICIÓN</div>
@@ -617,8 +617,8 @@ const CertificateDocument = ({
           El presente <b>Certificado BRC</b> mantendrá su vigencia por un periodo de{" "}
           <b>90 días</b> a partir de la fecha de expedición. Su autenticidad puede ser
           verificada en todo momento mediante el código QR impreso en el presente
-          documento, el cual referencia el registro inmutable correspondiente en la
-          red blockchain de <b>BitHauss</b>.
+          documento, el cual remite al registro oficial del certificado en{" "}
+          <b>bithauss.com</b>.
         </p>
 
         <div className="abs sig-line-left">{notaryName}</div>

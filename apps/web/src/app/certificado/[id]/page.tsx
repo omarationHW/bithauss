@@ -707,7 +707,7 @@ export default function CertificadoPage() {
             </p>
           </div>
           <p className="mt-2 text-[11px] text-slate-400">
-            Tecnología blockchain + validación notarial — la primera certificación
+            Revisión legal + validación notarial — la primera certificación
             inmobiliaria digital de México.
           </p>
         </section>
