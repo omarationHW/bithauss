@@ -71,7 +71,7 @@ const securityHeaders = [
     // microphone=(self): the public property assistant takes voice notes
     // (Web Speech / MediaRecorder). Still first-party only — no iframe gets it.
     value:
-      "camera=(), microphone=(self), geolocation=(self), payment=(), usb=(), interest-cohort=()",
+      "camera=(), microphone=(self), geolocation=(self), payment=(), usb=()",
   },
   // Sin includeSubDomains/preload: en bithauss.com forzaría HTTPS en todos los
   // subdominios del dominio (correo, redirecciones de GoDaddy), tengan o no SSL.
@@ -99,6 +99,18 @@ const nextConfig: NextConfig = {
         source: "/api/v1/:path*",
         destination: `${apiUrl}/api/v1/:path*`,
       },
+    ];
+  },
+  // El panel aparte /admin se unió al dashboard. Quien tenga ligas guardadas
+  // llega a la pantalla equivalente.
+  async redirects() {
+    return [
+      { source: "/admin/brc", destination: "/dashboard/admin/emision-brc", permanent: false },
+      { source: "/admin/membresias", destination: "/dashboard/admin/membresias", permanent: false },
+      { source: "/admin/usuarios", destination: "/dashboard/admin/usuarios", permanent: false },
+      { source: "/admin/notarios", destination: "/dashboard/admin/notarios", permanent: false },
+      { source: "/admin", destination: "/dashboard", permanent: false },
+      { source: "/admin/:path*", destination: "/dashboard", permanent: false },
     ];
   },
   async headers() {

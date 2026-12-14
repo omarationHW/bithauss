@@ -44,6 +44,8 @@ import {
   Heart,
   FileText,
   ScanSearch,
+  Stamp,
+  Wallet,
   Compass,
 } from "lucide-react";
 import { ShieldBrc } from '@/components/ui/shield-brc'
@@ -63,6 +65,8 @@ const allNavItems = [
   { label: "Usuarios", icon: Users, href: "/dashboard/admin/usuarios", roles: ["ADMIN"] },
   { label: "Verificar Notarios", icon: ShieldBrc, href: "/dashboard/admin/notarios", roles: ["ADMIN", "OPERADOR_BRC"] },
   { label: "Asignar Expedientes", icon: FileText, href: "/dashboard/admin/asignaciones", roles: ["ADMIN", "OPERADOR_BRC"] },
+  { label: "Emitir BRC", icon: Stamp, href: "/dashboard/admin/emision-brc", roles: ["ADMIN"] },
+  { label: "Cobros de membresías", icon: Wallet, href: "/dashboard/admin/membresias", roles: ["ADMIN"] },
   { label: "Prueba OCR", icon: ScanSearch, href: "/dashboard/admin/ocr-test", roles: ["ADMIN"] },
   { label: "Prueba OCR Escritura", icon: ScanSearch, href: "/dashboard/admin/ocr-escritura", roles: ["ADMIN"] },
   { label: "Perfil", icon: User, href: "/dashboard/perfil", roles: ["ALL"] },

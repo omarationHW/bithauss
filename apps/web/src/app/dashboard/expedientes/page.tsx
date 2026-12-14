@@ -232,6 +232,24 @@ export default function ExpedientesPage() {
   }, [userId, active]);
 
   const isNotario = user?.role === "NOTARIO";
+  const isAdmin = user?.role === "ADMIN";
+
+  /* ---- Admin: expedientes esperando que BitHauss emita el BRC ---- */
+  const [pendingIssuance, setPendingIssuance] = useState(0);
+  useEffect(() => {
+    if (!isAdmin) return;
+    let cancelled = false;
+    (async () => {
+      const { count } = await createClient()
+        .from("brc_expedientes")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "PENDIENTE_EMISION_BRC");
+      if (!cancelled) setPendingIssuance(count ?? 0);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin]);
 
   /* ---- ¿Tiene propiedades? (solo dueños) ---- */
   useEffect(() => {
@@ -444,6 +462,23 @@ export default function ExpedientesPage() {
           </button>
         )}
       </div>
+
+      {isAdmin && pendingIssuance > 0 && (
+        <Link
+          href="/dashboard/admin/emision-brc"
+          className="flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900 transition-colors hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+        >
+          <span>
+            <strong>
+              {pendingIssuance === 1
+                ? "1 expediente espera"
+                : `${pendingIssuance} expedientes esperan`}
+            </strong>{" "}
+            que BitHauss emita su BRC.
+          </span>
+          <span className="shrink-0 font-semibold">Emitir BRC →</span>
+        </Link>
+      )}
 
       {/* ============================================================ */}
       {/*  Stats Cards                                                 */}
