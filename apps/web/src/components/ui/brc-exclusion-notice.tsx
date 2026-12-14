@@ -24,23 +24,19 @@ export function BrcExclusionNotice({ className, variant = "default" }: BrcExclus
     )
   }
 
+  // Nota sobria: una línea de acento a la izquierda y el texto en el color
+  // normal. Antes era una caja amarilla con título en mayúsculas que gritaba
+  // más que el contenido principal de la página.
   return (
     <div
       className={cn(
-        "flex items-start gap-3 rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 shadow-sm",
+        "border-l-2 border-amber-500 py-1 pl-4 text-left text-sm leading-relaxed text-foreground/80",
         className,
       )}
       role="note"
     >
-      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-      <div className="space-y-1">
-        <p className="text-sm font-bold uppercase tracking-wide text-amber-900">
-          Importante
-        </p>
-        <p className="text-sm leading-relaxed text-amber-900">
-          BitHauss <strong>no verifica terrenos, remates ni preventas</strong>. La certificación BRC aplica únicamente a propiedades edificadas.
-        </p>
-      </div>
+      <strong className="font-semibold text-foreground">Importante:</strong>{" "}
+      BitHauss <strong className="font-semibold text-foreground">no verifica terrenos, remates ni preventas</strong>. La certificación BRC aplica únicamente a propiedades edificadas.
     </div>
   )
 }

@@ -26,27 +26,14 @@ export function ShieldBrc({ className, strokeWidth = 1.25, style, gradient }: Sh
       {gradient && (
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="hsl(221, 83%, 53%)" />
-            <stop offset="100%" stopColor="hsl(160, 84%, 39%)" />
+            <stop offset="0%" stopColor="var(--brand-from)" />
+            <stop offset="100%" stopColor="var(--brand-to)" />
           </linearGradient>
         </defs>
       )}
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      <text
-        x="12"
-        y="12"
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontSize="4.8"
-        fontWeight="900"
-        fontFamily="system-ui, -apple-system, sans-serif"
-        fill={paint}
-        stroke="none"
-        letterSpacing="-0.5"
-        paintOrder="stroke"
-      >
-        BRC
-      </text>
+      {/* Identidad 2027: escudo con palomita, igual que el sello BRC 3D. */}
+      <path d="M8.5 12.2l2.4 2.4 4.8-4.9" strokeWidth={Math.max(strokeWidth * 1.6, 2)} />
     </svg>
   )
 }

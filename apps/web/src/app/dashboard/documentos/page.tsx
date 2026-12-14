@@ -19,7 +19,7 @@ export default function Page() {
       <Link
         href="/dashboard"
         className="mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-        style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+        style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
       >
         Volver al Dashboard
       </Link>

@@ -49,8 +49,8 @@ export function PublishedNudge() {
         </div>
         <Link
           href={`/dashboard/propiedades/${propertyId}/solicitar-brc`}
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_hsl(221_83%_53%/0.6)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
-          style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--brand-from)_60%,transparent)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+          style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
         >
           <ShieldBrc className="h-4 w-4" aria-hidden />
           Certificar ahora

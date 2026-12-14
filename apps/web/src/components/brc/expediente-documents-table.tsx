@@ -193,9 +193,9 @@ const BAND_CERTIFICADOS =
   "MÓDULO DE CERTIFICADOS RECABADOS POR NOTARIA (RPP / PREDIAL / AGUA / OTROS)";
 
 const BLUE_GRADIENT =
-  "linear-gradient(135deg, hsl(221 83% 53%), hsl(210 80% 45%))";
+  "linear-gradient(135deg, var(--brand-from), hsl(210 80% 45%))";
 const GREEN_GRADIENT =
-  "linear-gradient(135deg, hsl(160 84% 39%), hsl(158 75% 32%))";
+  "linear-gradient(135deg, var(--brand-to), hsl(158 75% 32%))";
 const NAVY = "hsl(222 47% 24%)";
 
 /** Height of the group band row; the column header row sticks right below it. */

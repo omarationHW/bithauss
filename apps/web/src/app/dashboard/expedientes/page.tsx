@@ -34,7 +34,7 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 /** Degradado de marca: reservado a CTAs primarios. */
 const BRAND_GRADIENT =
-  "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))";
+  "linear-gradient(135deg, var(--brand-from), var(--brand-to))";
 const PRIMARY_BTN =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2";
 const SECONDARY_BTN =
@@ -165,8 +165,8 @@ function getStatusProgress(status: string, docProgress: number) {
 }
 
 function getProgressColor(progreso: number) {
-  if (progreso >= 100) return "hsl(160 84% 39%)";
-  if (progreso >= 60) return "hsl(221 83% 53%)";
+  if (progreso >= 100) return "var(--brand-to)";
+  if (progreso >= 60) return "var(--brand-from)";
   if (progreso >= 30) return "hsl(45 93% 47%)";
   return "hsl(0 72% 51%)";
 }
@@ -362,9 +362,9 @@ export default function ExpedientesPage() {
       label: isNotario ? "Expedientes Asignados" : "Total Solicitudes",
       value: String(expedientes.length),
       icon: FileText,
-      color: "hsl(221 83% 53%)",
-      bgColor: "hsl(221 83% 53% / 0.1)",
-      glow: "hsl(221 83% 53% / 0.12)",
+      color: "var(--brand-from)",
+      bgColor: "color-mix(in srgb, var(--brand-from) 10%, transparent)",
+      glow: "color-mix(in srgb, var(--brand-from) 12%, transparent)",
     },
     {
       label: "En Revision",
@@ -388,9 +388,9 @@ export default function ExpedientesPage() {
         expedientes.filter((e) => e.status === "CERTIFICADO").length
       ),
       icon: CheckCircle2,
-      color: "hsl(160 84% 39%)",
-      bgColor: "hsl(160 84% 39% / 0.1)",
-      glow: "hsl(160 84% 39% / 0.12)",
+      color: "var(--brand-to)",
+      bgColor: "color-mix(in srgb, var(--brand-to) 10%, transparent)",
+      glow: "color-mix(in srgb, var(--brand-to) 12%, transparent)",
     },
     {
       label: "Rechazados",

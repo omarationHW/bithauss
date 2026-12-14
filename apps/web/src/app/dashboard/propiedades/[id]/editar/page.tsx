@@ -1112,7 +1112,7 @@ export default function EditarPropiedadPage() {
               className="inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               style={{
                 background:
-                  "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                  "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
               }}
             >
               <ShieldBrc className="h-4 w-4" />
@@ -1127,7 +1127,7 @@ export default function EditarPropiedadPage() {
           <div className="flex items-center gap-4">
             <div
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-              style={{ background: "hsl(221 83% 53% / 0.15)" }}
+              style={{ background: "color-mix(in srgb, var(--brand-from) 15%, transparent)" }}
             >
               <Clock className="h-5 w-5 text-blue-600" />
             </div>
@@ -1152,7 +1152,7 @@ export default function EditarPropiedadPage() {
           <div className="flex items-center gap-4">
             <div
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-              style={{ background: "hsl(160 84% 39% / 0.15)" }}
+              style={{ background: "color-mix(in srgb, var(--brand-to) 15%, transparent)" }}
             >
               <ShieldBrc className="h-5 w-5 text-emerald-600" />
             </div>
@@ -1621,7 +1621,7 @@ export default function EditarPropiedadPage() {
           onClick={() => handleSubmit("publicado")}
           className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
           style={{
-            background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+            background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
           }}
         >
           {submitting ? (

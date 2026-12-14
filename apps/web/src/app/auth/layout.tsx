@@ -21,7 +21,7 @@ export default async function AuthLayout({
   return (
     <div className="flex min-h-screen">
       {/* Left branding panel - hidden on mobile */}
-      <div className="relative hidden w-1/2 overflow-hidden bg-gradient-to-br from-primary via-blue-700 to-indigo-900 lg:flex lg:flex-col lg:items-center lg:justify-center">
+      <div className="relative hidden w-1/2 overflow-hidden bg-gradient-to-br from-primary via-[var(--brand-blue)] to-[var(--brand-navy)] lg:flex lg:flex-col lg:items-center lg:justify-center">
         {/* Decorative circles */}
         <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/5" />
         <div className="absolute -bottom-16 -right-16 h-80 w-80 rounded-full bg-white/5" />

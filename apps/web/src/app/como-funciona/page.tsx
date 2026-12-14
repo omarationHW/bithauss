@@ -34,7 +34,7 @@ const buyerSteps = [
     title: 'Compra con seguridad',
     description: 'Realiza tu compra con total confianza y respaldo jurídico',
     image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/COMPRA-CON-SEGURIDAD.webp',
-    bg: 'bg-blue-600',
+    bg: 'bg-primary',
     textWhite: true,
     fullImage: true,
   },
@@ -65,42 +65,30 @@ const sellerSteps = [
 
 const brcSteps = [
   {
-    step: 1,
     title: 'Solicitud',
-    description: 'El broker o vendedor solicita la certificación BRC para su propiedad',
+    description: 'El broker o vendedor solicita la certificación BRC para su propiedad.',
     image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Solicitud-jpg.webp',
-    cta: 'Comienza tu solicitud',
-    badgeColor: 'bg-blue-500',
   },
   {
-    step: 2,
-    title: 'Carga de Documentos',
-    description: 'Se suben escritura, identificación oficial, comprobante predial y más',
+    title: 'Carga de documentos',
+    description: 'Se suben escritura, identificación oficial, comprobante predial y más.',
     image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/Carga-De-Documentos.jpg',
-    badgeGradient: 'linear-gradient(135deg, #1FC32D, #0DB582)',
   },
   {
-    step: 3,
-    title: 'Primera Revisión',
-    description: 'Nuestro equipo Legal efectúa la revisión documental del expediente.\nUsamos Inteligencia Artificial',
+    title: 'Primera revisión',
+    description: 'Nuestro equipo Legal efectúa la revisión documental del expediente, apoyado en Inteligencia Artificial.',
     image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Primera-Revision.webp',
-    badgeColor: 'bg-orange-500',
   },
   {
-    step: 4,
-    title: 'Validación Notarial',
-    description: 'Un Notario Público revisa a fondo la documentación legal y el status del Inmueble',
+    title: 'Validación notarial',
+    description: 'Un Notario Público revisa a fondo la documentación legal y el status del inmueble.',
     image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Validacion-Notarial-jpg.webp',
-    badgeColor: 'bg-violet-500',
   },
   {
-    step: 5,
-    title: 'Certificado Digital',
-    description: 'Se emite el Certificado BRC con sello digital verificable',
-    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/ICONO-DE-VERIFICACION.png',
-    cta: 'Certifica tu propiedad',
-    badgeColor: 'bg-emerald-500',
-    smallImage: true,
+    title: 'Certificado digital',
+    description: 'Se emite el Certificado BRC con sello digital verificable.',
+    image: 'https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/marca/escudo-brc.webp',
+    seal: true,
   },
 ]
 
@@ -152,7 +140,7 @@ export default function ComoFuncionaPage() {
         <div
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(135deg, hsl(221 83% 53%) 0%, hsl(160 84% 39%) 100%)',
+            background: 'linear-gradient(135deg, var(--brand-from) 0%, var(--brand-to) 100%)',
           }}
         />
 
@@ -189,7 +177,7 @@ export default function ComoFuncionaPage() {
                 <span
                   className="font-semibold"
                   style={{
-                    background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))',
+                    background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                   }}
@@ -208,7 +196,7 @@ export default function ComoFuncionaPage() {
                     <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/Casa1.webp" alt="" fill className="object-cover" />
                     <div
                       className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full flex items-center justify-center"
-                      style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                      style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
                     >
                       <ShieldBrc className="h-3 w-3 text-white" />
                     </div>
@@ -218,7 +206,7 @@ export default function ComoFuncionaPage() {
                     <Image src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/opt/casa2.webp" alt="" fill className="object-cover" />
                     <div
                       className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full flex items-center justify-center"
-                      style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                      style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
                     >
                       <ShieldBrc className="h-3 w-3 text-white" />
                     </div>
@@ -245,7 +233,7 @@ export default function ComoFuncionaPage() {
                   className="mb-2 h-11 w-11 rounded-full flex items-center justify-center"
                   style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #DBDBDB 100%)' }}
                 >
-                  <ArrowRight className="h-5 w-5 text-blue-600 rotate-[-90deg]" />
+                  <ArrowRight className="h-5 w-5 text-primary rotate-[-90deg]" />
                 </div>
                 <p className="text-xs text-white/70 leading-snug text-justify">
                   Tu propiedad recibirá el mayor número de compradores
@@ -339,80 +327,70 @@ export default function ComoFuncionaPage() {
       {/* ================================================================== */}
       {/*  4. El Proceso BRC                                                 */}
       {/* ================================================================== */}
-      <section
-        className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
-        style={{
-          background: 'linear-gradient(135deg, hsl(221 83% 53% / 0.04) 0%, hsl(160 84% 39% / 0.04) 100%)',
-        }}
-      >
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-14 text-center">
-            <span
-              className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium text-white"
-              style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
-            >
-              <ShieldBrc className="h-4 w-4" />
-              Certificación BRC
-            </span>
-            <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-              El Proceso BRC
+      <section className="border-y border-border/60 bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          {/* Encabezado: se queda fijo mientras se leen los pasos */}
+          <div className="lg:sticky lg:top-[calc(var(--header-offset)+2rem)] lg:self-start">
+            <p className="text-sm font-semibold text-primary">Certificación BRC</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              Así certificamos una propiedad
             </h2>
-            <p className="text-muted-foreground mt-3 max-w-2xl mx-auto">
-              Conoce paso a paso como certificamos cada propiedad para garantizar tu tranquilidad
+            <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
+              Cinco pasos, de la solicitud al certificado. Cada expediente lo
+              revisa nuestro equipo Legal y lo valida un Notario Público.
             </p>
+            <BrcExclusionNotice className="mt-6 max-w-md" />
+            <Button asChild className="mt-8">
+              <Link href="/auth/registro">
+                Comienza tu solicitud
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
 
-          <BrcExclusionNotice className="mb-8 max-w-3xl mx-auto" />
-
-          <div className="space-y-6">
-            {brcSteps.map((step, index) => {
-              const isOdd = index % 2 !== 0
-              return (
-                <div
-                  key={step.title}
-                  className="rounded-2xl bg-gradient-to-r from-blue-50/50 to-green-50/30 border border-border/30 overflow-hidden transition-all duration-300 hover:shadow-lg"
+          {/* Pasos */}
+          <ol className="border-t border-border">
+            {brcSteps.map((step, index) => (
+              <li
+                key={step.title}
+                className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 border-b border-border py-6 sm:grid-cols-[4rem_minmax(0,1fr)_8.5rem] sm:gap-x-6 sm:py-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="text-3xl font-bold tabular-nums leading-none text-primary/50 sm:text-4xl"
+                  style={{ fontFamily: 'Barlow, Inter, sans-serif' }}
                 >
-                  <div className={`grid md:grid-cols-2 gap-6 p-6 ${isOdd ? '' : ''}`}>
-                    {/* Text side */}
-                    <div className={`flex flex-col justify-center ${isOdd ? 'md:order-2' : ''}`}>
-                      <span
-                        className={`inline-flex items-center gap-1.5 w-fit rounded-full px-3 py-1 text-xs font-bold text-white ${step.badgeColor || ''}`}
-                        style={step.badgeGradient ? { background: step.badgeGradient } : undefined}
-                      >
-                        <span className="text-[10px]">✦</span> Paso {step.step}
-                      </span>
-                      <h3 className="mt-3 text-xl font-bold sm:text-2xl">{step.title}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
-                        {step.description}
-                      </p>
-                      {step.cta && (
-                        <Button
-                          asChild
-                          size="sm"
-                          className="mt-4 w-fit border-0 text-white"
-                          style={{
-                            background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))',
-                          }}
-                        >
-                          <Link href="/auth/registro">{step.cta}</Link>
-                        </Button>
-                      )}
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold leading-snug sm:text-xl">
+                    <span className="sr-only">Paso {index + 1}: </span>
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {step.description}
+                  </p>
+                </div>
+                <div className="hidden sm:block">
+                  {step.seal ? (
+                    <div className="flex h-24 w-full items-center justify-center rounded-lg bg-muted/60 sm:w-[8.5rem]">
+                      <Image src={step.image} alt="" width={52} height={60} />
                     </div>
-
-                    {/* Image side */}
-                    <div className={`relative h-48 sm:h-56 rounded-xl overflow-hidden ${isOdd ? 'md:order-1' : ''} ${step.smallImage ? 'flex items-center justify-center' : ''}`}>
+                  ) : (
+                    <div className="relative h-24 w-full overflow-hidden rounded-lg sm:w-[8.5rem]">
                       <Image
                         src={step.image}
-                        alt={step.title}
-                        {...(step.smallImage ? { width: 210, height: 210 } : { fill: true })}
-                        className={step.smallImage ? "object-contain" : "object-cover"}
+                        alt=""
+                        fill
+                        sizes="136px"
+                        className="object-cover"
                       />
                     </div>
-                  </div>
+                  )}
                 </div>
-              )
-            })}
-          </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -473,7 +451,7 @@ export default function ComoFuncionaPage() {
                     asChild
                     className="border-0 text-white"
                     style={{
-                      background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))',
+                      background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))',
                     }}
                   >
                     <Link href="/auth/registro">

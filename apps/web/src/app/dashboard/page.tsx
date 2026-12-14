@@ -494,7 +494,7 @@ function useDashboardData(userId: string | undefined, role: string) {
 }
 
 const HEADING_FONT = { fontFamily: "Barlow, Inter, sans-serif" } as const;
-const BRAND_GRADIENT = "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))";
+const BRAND_GRADIENT = "linear-gradient(135deg, var(--brand-from), var(--brand-to))";
 
 /* ------------------------------------------------------------------ */
 /*  KPI card: clicable cuando tiene destino                            */
@@ -745,7 +745,7 @@ export default function DashboardPage() {
                   href={action.href}
                   className={`group/action flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-[background-color,box-shadow,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 ${
                     action.primary
-                      ? "text-white shadow-sm hover:shadow-[0_10px_24px_-12px_hsl(221_83%_53%/0.6)] motion-safe:hover:-translate-y-0.5"
+                      ? "text-white shadow-sm hover:shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--brand-from)_60%,transparent)] motion-safe:hover:-translate-y-0.5"
                       : "bg-gray-50/80 text-gray-700 hover:bg-gray-100/80 hover:text-gray-900"
                   }`}
                   style={action.primary ? { background: BRAND_GRADIENT } : undefined}
@@ -860,7 +860,7 @@ export default function DashboardPage() {
       {/*  Membresía Card (broker only)                                */}
       {/* ============================================================ */}
       {isBrokerRole(userRole) && (
-        <SpotlightCard padding="lg" spotlightColor="hsl(160 84% 39% / 0.12)">
+        <SpotlightCard padding="lg" spotlightColor="color-mix(in srgb, var(--brand-to) 12%, transparent)">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <span
@@ -890,7 +890,7 @@ export default function DashboardPage() {
               </Link>
               <Link
                 href="/dashboard/membresia"
-                className="inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-bold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_hsl(221_83%_53%/0.6)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+                className="inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-bold text-white shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-[0_10px_24px_-12px_color-mix(in_srgb,var(--brand-from)_60%,transparent)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
                 style={{ background: BRAND_GRADIENT }}
               >
                 Renovar Plan

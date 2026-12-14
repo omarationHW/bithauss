@@ -182,7 +182,7 @@ export default function UsuariosPage() {
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { label: "Total Usuarios", value: stats.total, icon: Users, change: "registrados", iconBg: "bg-blue-50", iconColor: "text-blue-600", glow: undefined },
-          { label: "Brokers", value: stats.brokers, icon: Building2, change: "activos", iconBg: "bg-emerald-50", iconColor: "text-emerald-600", glow: "hsl(160 84% 39% / 0.12)" },
+          { label: "Brokers", value: stats.brokers, icon: Building2, change: "activos", iconBg: "bg-emerald-50", iconColor: "text-emerald-600", glow: "color-mix(in srgb, var(--brand-to) 12%, transparent)" },
           { label: "Compradores", value: stats.compradores, icon: UserCheck, change: "registrados", iconBg: "bg-violet-50", iconColor: "text-violet-600", glow: "hsl(262 83% 58% / 0.12)" },
           { label: "Notarios", value: stats.notarios, icon: ShieldBrc, change: "registrados", iconBg: "bg-amber-50", iconColor: "text-amber-600", glow: "hsl(38 92% 50% / 0.14)" },
         ].map((kpi) => (

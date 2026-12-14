@@ -1,5 +1,6 @@
 "use client";
 
+import { BrcSeal } from "@/components/brc/brc-seal";
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -519,7 +520,7 @@ function ContactForm({ propertyId, ownerId }: { propertyId: string; ownerId: str
           type="submit"
           disabled={sending}
           className="w-full border-0 text-white"
-          style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+          style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
         >
           {sending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
           {sending ? "Enviando..." : "Enviar mensaje"}
@@ -847,7 +848,7 @@ export default function PropertyDetailClient() {
               disabled={downloadingFicha}
               className="gap-1.5 text-muted-foreground hover:text-white"
               style={{ transition: "all 0.3s" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))"; }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, var(--brand-from), var(--brand-to))"; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
               onClick={() => setFichaDialogOpen(true)}
               aria-label="Descargar ficha técnica"
@@ -866,7 +867,7 @@ export default function PropertyDetailClient() {
               variant="ghost"
               className="gap-1.5 text-muted-foreground hover:text-white"
               style={{ transition: "all 0.3s" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))"; }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "linear-gradient(135deg, var(--brand-from), var(--brand-to))"; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
               onClick={() => {
                 // Link corto (/p/9b218809) en lugar de la URL completa.
@@ -906,6 +907,10 @@ export default function PropertyDetailClient() {
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 priority
               />
+              {/* Sello BRC 3D: solo propiedades con certificado emitido. */}
+              {isBrcCertified && (
+                <BrcSeal size="lg" className="absolute top-3 right-3 z-10 scale-75 sm:scale-100 origin-top-right" />
+              )}
               <div className="absolute top-3 left-3 flex gap-2">
                 <span className="bg-primary text-white text-xs font-semibold px-2.5 py-1 rounded-lg">
                   {propertyOperationLabel(property.operation)}
@@ -913,7 +918,7 @@ export default function PropertyDetailClient() {
                 {isBrcCertified && (
                   <span
                     className="text-white text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1"
-                    style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                    style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
                   >
                     <ShieldBrc className="h-3 w-3" />
                     Certificada BRC
@@ -977,7 +982,7 @@ export default function PropertyDetailClient() {
                         priceRender.consult
                           ? undefined
                           : {
-                              background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))',
+                              background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))',
                               WebkitBackgroundClip: 'text',
                               WebkitTextFillColor: 'transparent',
                             }
@@ -1046,7 +1051,7 @@ export default function PropertyDetailClient() {
                         className={`rounded-xl border border-border/50 p-4 text-center transition-all duration-300 hover:shadow-md hover:border-primary/30 ${specs.length === 1 ? "col-span-2 sm:col-span-1" : ""}`}
                       >
                         <div className="mx-auto mb-2 h-10 w-10 rounded-full flex items-center justify-center"
-                          style={{ background: 'linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))' }}
+                          style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))' }}
                         >
                           <Icon className="h-5 w-5 text-primary" />
                         </div>
@@ -1065,11 +1070,11 @@ export default function PropertyDetailClient() {
             {isBrcCertified && (
               <div
                 className="rounded-2xl p-5 flex items-center gap-4"
-                style={{ background: 'linear-gradient(135deg, hsl(221 83% 53% / 0.08), hsl(160 84% 39% / 0.08))' }}
+                style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 8%, transparent), color-mix(in srgb, var(--brand-to) 8%, transparent))' }}
               >
                 <div
                   className="h-12 w-12 rounded-full flex items-center justify-center shrink-0"
-                  style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                  style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
                 >
                   <ShieldBrc className="h-6 w-6 text-white" />
                 </div>
@@ -1084,7 +1089,7 @@ export default function PropertyDetailClient() {
                     asChild
                     size="sm"
                     className="ml-auto shrink-0 border-0 text-white text-xs"
-                    style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                    style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
                   >
                     <Link href={`/certificado/${property.brc_certificate_id}`}>Ver certificado</Link>
                   </Button>
@@ -1113,7 +1118,7 @@ export default function PropertyDetailClient() {
                     asChild
                     size="sm"
                     className="ml-auto shrink-0 text-xs border-0 text-white"
-                    style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                    style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
                   >
                     <Link href={`/dashboard/propiedades/${property.id}/solicitar-brc`}>Solicitar certificación BRC</Link>
                   </Button>
@@ -1128,10 +1133,10 @@ export default function PropertyDetailClient() {
             {isBrcInProgress(property.brc_status) && (
               <div
                 className="rounded-2xl p-5 flex items-center gap-4"
-                style={{ background: 'hsl(221 83% 53% / 0.06)' }}
+                style={{ background: 'color-mix(in srgb, var(--brand-from) 6%, transparent)' }}
               >
                 <div className="h-12 w-12 rounded-full flex items-center justify-center shrink-0 bg-blue-100">
-                  <ShieldBrc className="h-6 w-6 text-blue-600" />
+                  <ShieldBrc className="h-6 w-6 text-primary" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-sm">Certificación BRC en revisión</h3>
@@ -1139,7 +1144,7 @@ export default function PropertyDetailClient() {
                     La documentación de esta propiedad está siendo revisada por un Notario Público. Te notificaremos cuando esté lista.
                   </p>
                 </div>
-                <span className="ml-auto shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600">
+                <span className="ml-auto shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-primary">
                   <ShieldBrc className="h-3.5 w-3.5" />
                   {BRC_STATUS_LABELS[property.brc_status] ?? "En revisión"}
                 </span>
@@ -1312,7 +1317,7 @@ export default function PropertyDetailClient() {
                 <h3 className="font-semibold text-sm mb-3">Información Notarial</h3>
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
-                    <ShieldBrc className="h-5 w-5 text-blue-600" />
+                    <ShieldBrc className="h-5 w-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-medium">
@@ -1340,7 +1345,7 @@ export default function PropertyDetailClient() {
                   saltado por su cliente. */}
               <div
                 className="rounded-2xl p-5 text-white"
-                style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20">
@@ -1390,7 +1395,7 @@ export default function PropertyDetailClient() {
                         <div className="absolute top-2 right-2">
                           <span
                             className="text-white text-[10px] font-semibold px-2 py-1 rounded-lg flex items-center gap-1"
-                            style={{ background: 'linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))' }}
+                            style={{ background: 'linear-gradient(135deg, var(--brand-from), var(--brand-to))' }}
                           >
                             <ShieldBrc className="h-3 w-3" />
                             BRC

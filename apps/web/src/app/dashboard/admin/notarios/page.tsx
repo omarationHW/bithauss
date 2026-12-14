@@ -206,7 +206,7 @@ export default function NotariosVerificacionPage() {
             label: "Total Notarios",
             value: stats.total,
             icon: Users,
-            accent: "hsl(221 83% 53%)",
+            accent: "var(--brand-from)",
           },
           {
             label: "Pendientes de Verificacion",
@@ -218,7 +218,7 @@ export default function NotariosVerificacionPage() {
             label: "Verificados",
             value: stats.verificados,
             icon: CheckCircle2,
-            accent: "hsl(160 84% 39%)",
+            accent: "var(--brand-to)",
           },
         ].map((kpi) => (
           <SpotlightCard
@@ -336,7 +336,7 @@ export default function NotariosVerificacionPage() {
                 padding="none"
                 interactive
                 spotlightColor={
-                  np?.is_verified ? "hsl(160 84% 39% / 0.12)" : "hsl(38 92% 50% / 0.14)"
+                  np?.is_verified ? "color-mix(in srgb, var(--brand-to) 12%, transparent)" : "hsl(38 92% 50% / 0.14)"
                 }
               >
                 <div className="relative p-6">
@@ -441,7 +441,7 @@ export default function NotariosVerificacionPage() {
                         className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-[box-shadow,opacity] duration-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 disabled:opacity-50"
                         style={{
                           background:
-                            "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                            "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                         }}
                       >
                         {isUpdating ? (

@@ -31,7 +31,7 @@ const marketStats = [
     badge: "BILLONES USD",
     label: "Valor de bienes inmuebles en el mundo",
     bg: "bg-blue-50",
-    badgeBg: "bg-blue-100 text-blue-700",
+    badgeBg: "bg-blue-100 text-primary",
   },
   {
     value: "3.5x",
@@ -240,7 +240,7 @@ export default async function NosotrosPage() {
         </h2>
         <div className="mx-auto max-w-5xl grid md:grid-cols-2 gap-6">
           {/* Misión */}
-          <div className="relative overflow-hidden rounded-2xl bg-blue-500 p-8 text-white min-h-[320px] flex flex-col justify-between transition-all duration-500 hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1">
+          <div className="relative overflow-hidden rounded-2xl bg-primary p-8 text-white min-h-[320px] flex flex-col justify-between transition-all duration-500 hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1">
             <div className="text-center">
               <h3 className="text-2xl font-bold mb-4">Nuestra Misión</h3>
               <p className="text-white/90 leading-relaxed">
@@ -476,7 +476,7 @@ export default async function NosotrosPage() {
                   <p
                     className="text-sm font-semibold mt-0.5"
                     style={{
-                      background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                      background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                     }}
@@ -546,7 +546,7 @@ export default async function NosotrosPage() {
                     className="text-4xl sm:text-5xl font-bold"
                     style={{
                       background:
-                        "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                        "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                     }}
@@ -580,14 +580,14 @@ export default async function NosotrosPage() {
               className="absolute top-0 right-0 w-64 h-64 opacity-20 rounded-full blur-3xl animate-float-slow"
               style={{
                 background:
-                  "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                  "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
               }}
             />
             <div
               className="absolute -bottom-10 -left-10 w-48 h-48 opacity-15 rounded-full blur-3xl animate-float-reverse"
               style={{
                 background:
-                  "linear-gradient(135deg, hsl(160 84% 39%), hsl(221 83% 53%))",
+                  "linear-gradient(135deg, var(--brand-to), var(--brand-from))",
               }}
             />
             {/* Shimmer line */}
@@ -614,7 +614,7 @@ export default async function NosotrosPage() {
                   className="h-12 px-8 border-0 text-white"
                   style={{
                     background:
-                      "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                      "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                   }}
                 >
                   <Link href="/auth/registro">Crear cuenta</Link>

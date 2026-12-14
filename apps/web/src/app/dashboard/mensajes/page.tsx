@@ -590,7 +590,7 @@ export default function MensajesPage() {
           className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
           style={{
             background:
-              "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+              "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
           }}
         >
           <Plus className="h-4 w-4" />
@@ -673,7 +673,7 @@ export default function MensajesPage() {
                         className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
                         style={{
                           background:
-                            "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                            "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                         }}
                       >
                         {conv.participant.initials}
@@ -705,7 +705,7 @@ export default function MensajesPage() {
                             className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
                             style={{
                               background:
-                                "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                                "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                             }}
                           >
                             {conv.unreadCount}
@@ -762,7 +762,7 @@ export default function MensajesPage() {
                     className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold text-white"
                     style={{
                       background:
-                        "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                        "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                     }}
                   >
                     {selected.participant.initials}
@@ -857,7 +857,7 @@ export default function MensajesPage() {
                     className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md disabled:opacity-50 disabled:hover:translate-y-0"
                     style={{
                       background:
-                        "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                        "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                     }}
                   >
                     {sendingMessage ? (
@@ -939,7 +939,7 @@ export default function MensajesPage() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md disabled:opacity-50 disabled:hover:translate-y-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                    "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                 }}
               >
                 {creatingConv ? (

@@ -16,7 +16,7 @@ const steps: Step[] = [
     title: 'Solicitud',
     description:
       'El propietario o broker inicia el proceso de certificación registrando la propiedad en la plataforma.',
-    color: 'text-blue-600',
+    color: 'text-primary',
     bgColor: 'bg-blue-100',
     keepOriginalColor: true,
   },

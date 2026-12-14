@@ -533,7 +533,7 @@ export default function OcrTestPage() {
           disabled={!file || loading}
           className="w-full inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
           style={{
-            background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+            background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
           }}
         >
           {loading ? (
@@ -576,7 +576,7 @@ export default function OcrTestPage() {
               style={{
                 background: result.valid
                   ? result.confidence === "high"
-                    ? "linear-gradient(135deg, hsl(160 84% 39%), hsl(160 70% 30%))"
+                    ? "linear-gradient(135deg, var(--brand-to), hsl(160 70% 30%))"
                     : "linear-gradient(135deg, hsl(45 93% 47%), hsl(30 90% 40%))"
                   : "linear-gradient(135deg, hsl(0 72% 51%), hsl(0 60% 40%))",
               }}

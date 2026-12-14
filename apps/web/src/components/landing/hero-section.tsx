@@ -120,7 +120,7 @@ export function HeroSection() {
       <div
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+          background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
           opacity: 0.17,
         }}
       />
@@ -135,7 +135,7 @@ export function HeroSection() {
           <br className="hidden sm:block" />
           en Bienes Raíces{" "}
           <span className="relative inline-block">
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Certificados</span>
+            <span className="bg-gradient-to-r from-[var(--brand-sky)] to-[var(--brand-mint)] bg-clip-text text-transparent">Certificados</span>
             <svg
               className="absolute -bottom-2 left-0 w-full"
               viewBox="0 0 300 12"
@@ -144,7 +144,7 @@ export function HeroSection() {
             >
               <path
                 d="M1 8.5C50 2.5 100 1 150 3.5C200 6 250 2.5 299 8.5"
-                stroke="hsl(160 84% 39%)"
+                stroke="var(--brand-mint)"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
@@ -169,7 +169,7 @@ export function HeroSection() {
             >
               {tab}
               {activeTab === tab && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-accent rounded-full" />
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[var(--brand-sky)] to-[var(--brand-mint)] rounded-full" />
               )}
             </button>
           ))}

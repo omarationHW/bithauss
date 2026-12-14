@@ -2,18 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgePercent,
-  Building2,
-  CalendarCheck,
-  Check,
-  Clock3,
-  CreditCard,
-  Minus,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { ArrowRight, Check, Clock3, Minus } from "lucide-react";
 
 import {
   MEMBERSHIP_BENEFIT_ROWS,
@@ -31,7 +20,6 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ElectricBorder } from "@/components/ui/electric-border";
 
 /**
  * Membership pricing — the six real BitHauss tiers.
@@ -54,8 +42,6 @@ const PERIOD_TAB_LABEL: Record<MembershipPeriodKey, string> = {
   ANUAL_ANTICIPADO: "Anual · pago anticipado",
 };
 
-const BRAND_COLORS: [string, string] = ["hsl(221 83% 53%)", "hsl(160 84% 39%)"];
-const BRAND_GRADIENT = `linear-gradient(135deg, ${BRAND_COLORS[0]}, ${BRAND_COLORS[1]})`;
 
 /** "o un solo pago trimestral de…" */
 const PERIOD_ADJECTIVE: Record<MembershipPeriodKey, string> = {
@@ -104,22 +90,13 @@ const AUDIENCE: Record<MembershipTierDefinition["tier"], string> = {
   PLATINO: "Red completa",
 };
 
-/** Color del número de nivel, como los metales del nombre comercial. */
-const LEVEL_BADGE: Record<MembershipTierDefinition["tier"], string> = {
-  START: "bg-slate-100 text-slate-700",
-  GROW: "bg-emerald-100 text-emerald-800",
-  BLUE: "bg-blue-100 text-blue-800",
-  GOLD: "bg-amber-100 text-amber-800",
-  BLACK: "bg-slate-900 text-white",
-  PLATINO: "bg-white/15 text-white ring-1 ring-white/30",
-};
 
 /** Mayor ahorro del pago anual anticipado, para el selector de vigencia. */
 const MAX_PREPAID_SAVINGS_PCT = Math.max(
   ...TIERS.map((t) => getPrepaidAnnualSavingsPct(t.tier)),
 );
 
-/** Nombre sin el número ("1 START" → "START"); el número va en su insignia. */
+/** Nombre sin el número ("1 START" → "START"); el número solo se anuncia a lectores de pantalla. */
 function tierLabel(tier: MembershipTierDefinition): string {
   return tier.name.replace(/^\d+\s*/, "");
 }
@@ -132,9 +109,8 @@ export function PricingSection() {
     <section
       id="membresias"
       aria-labelledby="membresias-heading"
-      // overflow-x-clip: the GOLD electric-border canvas bleeds ~40px past the
-      // card; on a phone that would widen the page. clip (not hidden) keeps
-      // the section from becoming a scroll container.
+      // overflow-x-clip: nothing here may widen the page on a phone. clip (not
+      // hidden) keeps the section from becoming a scroll container.
       className="overflow-x-clip bg-muted/30 px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
@@ -148,23 +124,7 @@ export function PricingSection() {
             className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
             style={{ fontFamily: "Barlow, Inter, sans-serif" }}
           >
-            Membresías{" "}
-            <span className="relative inline-block">
-              <span className="text-primary">BitHauss</span>
-              <svg
-                className="absolute -bottom-2 left-0 w-full"
-                viewBox="0 0 300 12"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M1 8.5C50 2.5 100 1 150 3.5C200 6 250 2.5 299 8.5"
-                  stroke="hsl(160 84% 39%)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            Membresías BitHauss
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
             Publica tu cartera, administra a tu equipo en el CRM y certifica
@@ -173,40 +133,16 @@ export function PricingSection() {
           </p>
         </div>
 
-        {/* ── Lo que incluye toda membresía ─────────────────── */}
-        <ul className="mx-auto mb-10 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-3">
+        {/* ── Lo que incluye toda membresía: una línea, sin tarjetas ── */}
+        <ul className="mx-auto mb-10 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-foreground/80">
           {[
-            {
-              icon: CalendarCheck,
-              title: `${MEMBERSHIP_TRIAL_DAYS} días de prueba`,
-              text: "Pruébala antes de decidir",
-            },
-            {
-              icon: CreditCard,
-              title: "Contado o domiciliado",
-              text: "Un solo pago o mensualidades a tarjeta",
-            },
-            {
-              icon: BadgePercent,
-              title: "BRC con descuento",
-              text: "Desde el nivel GOLD, hasta 15%",
-            },
-          ].map(({ icon: Icon, title, text }) => (
-            <li
-              key={title}
-              className="flex items-center gap-3 rounded-xl border border-border/60 bg-white px-4 py-3 shadow-sm"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="text-left">
-                <span className="block text-sm font-semibold text-foreground">
-                  {title}
-                </span>
-                <span className="block text-xs text-muted-foreground">
-                  {text}
-                </span>
-              </span>
+            `${MEMBERSHIP_TRIAL_DAYS} días de prueba`,
+            "Pago de contado o domiciliado a tarjeta",
+            "Descuento en BRC desde GOLD, hasta 15%",
+          ].map((text) => (
+            <li key={text} className="flex items-center gap-1.5">
+              <Check className="h-4 w-4 text-accent" strokeWidth={2.5} aria-hidden="true" />
+              {text}
             </li>
           ))}
         </ul>
@@ -215,7 +151,7 @@ export function PricingSection() {
         <div
           role="radiogroup"
           aria-label="Vigencia del plan"
-          className="mx-auto mb-4 grid w-full max-w-3xl grid-cols-2 gap-1.5 rounded-2xl border border-border/60 bg-white p-1.5 shadow-sm sm:grid-cols-4"
+          className="mx-auto mb-4 grid w-full max-w-3xl grid-cols-2 gap-1 rounded-xl border border-border bg-white p-1 sm:grid-cols-4"
         >
           {MEMBERSHIP_PERIODS.map((option) => {
             const selected = option === period;
@@ -227,21 +163,17 @@ export function PricingSection() {
                 aria-checked={selected}
                 onClick={() => setPeriod(option)}
                 className={cn(
-                  "relative min-h-11 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                  "min-h-11 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
                   selected
-                    ? "text-white shadow-sm"
+                    ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
-                style={selected ? { background: BRAND_GRADIENT } : undefined}
               >
                 {PERIOD_TAB_LABEL[option]}
                 {option === "ANUAL_ANTICIPADO" && (
                   <span
                     aria-hidden="true"
-                    className={cn(
-                      "absolute -top-2.5 right-2 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none",
-                      selected ? "bg-white text-emerald-700" : "bg-emerald-600 text-white",
-                    )}
+                    className={cn("ml-1.5 font-bold", selected ? "text-white/80" : "text-accent")}
                   >
                     −{MAX_PREPAID_SAVINGS_PCT}%
                   </span>
@@ -323,55 +255,38 @@ function TierCard({
     tier.legalFormsLibrary && "Biblioteca jurídica: formatos inmobiliarios",
   ].filter(Boolean) as string[];
 
-  const card = (
+  return (
     <article
       aria-labelledby={`tier-${tier.tier}`}
       className={cn(
-        "relative flex h-full flex-col rounded-2xl border p-6 transition-all duration-300 sm:p-7",
+        "relative flex h-full flex-col overflow-hidden rounded-2xl border p-6 sm:p-7",
         dark
-          ? "border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white shadow-xl"
+          ? "border-transparent bg-[var(--brand-navy)] text-white"
           : recommended
-            ? "border-transparent bg-white"
-            : "border-border/50 bg-white hover:-translate-y-1 hover:shadow-lg motion-reduce:hover:translate-y-0",
+            ? "border-2 border-primary bg-white"
+            : "border-border bg-white",
+        recommended && "pt-12 sm:pt-12",
       )}
     >
       {recommended && (
-        <span
-          className="absolute -top-3 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold text-white shadow-md"
-          style={{ background: BRAND_GRADIENT }}
-        >
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+        <p className="absolute inset-x-0 top-0 bg-primary py-1.5 text-center text-xs font-semibold tracking-wide text-primary-foreground">
           Recomendado
-        </span>
+        </p>
       )}
 
-      {/* Nivel, nombre y para quién es */}
-      <div className="mb-5 flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className={cn(
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold",
-            LEVEL_BADGE[tier.tier],
-          )}
+      {/* Nombre y para quién es */}
+      <div className="mb-3">
+        <p className={cn("text-sm font-medium", muted)}>{AUDIENCE[tier.tier]}</p>
+        <h3
+          id={`tier-${tier.tier}`}
+          className={cn("mt-0.5 text-2xl font-bold tracking-tight", strong)}
           style={{ fontFamily: "Barlow, Inter, sans-serif" }}
         >
-          {tier.level}
-        </span>
-        <div className="min-w-0">
-          <p className={cn("text-xs font-semibold uppercase tracking-wider", dark ? "text-emerald-300" : "text-primary")}>
-            {AUDIENCE[tier.tier]}
-          </p>
-          <h3
-            id={`tier-${tier.tier}`}
-            className={cn("text-xl font-bold leading-tight", strong)}
-            style={{ fontFamily: "Barlow, Inter, sans-serif" }}
-          >
-            <span className="sr-only">{tier.level} </span>
-            {tierLabel(tier)}
-          </h3>
-        </div>
+          <span className="sr-only">{tier.level} </span>
+          {tierLabel(tier)}
+        </h3>
       </div>
-      <p className={cn("mb-5 text-sm sm:min-h-10", muted)}>{tier.description}</p>
+      <p className={cn("mb-6 text-sm sm:min-h-10", muted)}>{tier.description}</p>
 
       {/* Precio: la mensualidad manda; el pago por periodo es la opción que conviene */}
       {pricing.instalmentAmount !== null ? (
@@ -391,14 +306,7 @@ function TierCard({
             {pricing.instalments} mensualidades domiciliadas · MXN + IVA
           </p>
 
-          <div
-            className={cn(
-              "mb-6 rounded-xl border px-3 py-2.5 text-sm",
-              dark
-                ? "border-emerald-400/30 bg-emerald-400/10 text-white"
-                : "border-emerald-200 bg-emerald-50 text-foreground",
-            )}
-          >
+          <div className={cn("mb-6 border-t pt-4 text-sm", dark ? "border-white/15 text-slate-200" : "border-border text-foreground/80")}>
             <p>
               o un solo pago {PERIOD_ADJECTIVE[period]} de{" "}
               <strong
@@ -408,7 +316,7 @@ function TierCard({
                 {formatMembershipPrice(pricing.total)}
               </strong>
             </p>
-            <p className="mt-1 inline-flex items-center gap-1 rounded-md bg-emerald-600 px-1.5 py-0.5 text-xs font-bold text-white">
+            <p className={cn("mt-1 text-sm font-semibold", dark ? "text-[var(--brand-mint)]" : "text-accent")}>
               Ahorras {formatMembershipPrice(instalmentSavings.amount)} (
               {instalmentSavings.pct}%) vs. pagar mes a mes
             </p>
@@ -433,14 +341,7 @@ function TierCard({
             al mes
           </p>
 
-          <div
-            className={cn(
-              "mb-6 rounded-xl border px-3 py-2.5 text-sm",
-              dark
-                ? "border-emerald-400/30 bg-emerald-400/10 text-white"
-                : "border-emerald-200 bg-emerald-50 text-foreground",
-            )}
-          >
+          <div className={cn("mb-6 border-t pt-4 text-sm font-semibold", dark ? "border-white/15 text-[var(--brand-mint)]" : "border-border text-accent")}>
             Ahorras{" "}
             <strong className="tabular-nums">
               {formatMembershipPrice(savings)}
@@ -451,24 +352,15 @@ function TierCard({
       )}
 
       {/* Lo esencial en tres cifras */}
-      <dl className="mb-6 grid grid-cols-3 gap-2 text-center">
+      <dl className={cn("mb-6 grid grid-cols-3 border-y py-3", dark ? "border-white/15" : "border-border")}>
         {[
-          { icon: Building2, label: "Propiedades", value: String(tier.propertyLimit) },
-          { icon: Users, label: tier.crmSeats === 1 ? "Usuario CRM" : "Usuarios CRM", value: String(tier.crmSeats) },
-          { icon: BadgePercent, label: "Desc. BRC", value: tier.brcDiscountPct > 0 ? `${tier.brcDiscountPct}%` : "—" },
-        ].map(({ icon: Icon, label, value }) => (
-          <div
-            key={label}
-            className={cn(
-              "rounded-xl px-2 py-2.5",
-              dark ? "bg-white/5 ring-1 ring-white/10" : "bg-muted/60",
-            )}
-          >
-            <dt className={cn("flex items-center justify-center gap-1 text-[11px] font-medium", muted)}>
-              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-              {label}
-            </dt>
-            <dd className={cn("mt-0.5 text-lg font-bold tabular-nums", strong)}>{value}</dd>
+          { label: "Propiedades", value: String(tier.propertyLimit) },
+          { label: tier.crmSeats === 1 ? "Usuario CRM" : "Usuarios CRM", value: String(tier.crmSeats) },
+          { label: "Desc. BRC", value: tier.brcDiscountPct > 0 ? `${tier.brcDiscountPct}%` : "—" },
+        ].map(({ label, value }) => (
+          <div key={label} className="flex flex-col-reverse">
+            <dt className={cn("text-xs", muted)}>{label}</dt>
+            <dd className={cn("text-xl font-bold tabular-nums", strong)}>{value}</dd>
           </div>
         ))}
       </dl>
@@ -481,7 +373,7 @@ function TierCard({
           {tier.crmSeats === 1 ? "1 usuario" : `${tier.crmSeats} usuarios`}
         </Benefit>
         {tier.brcDiscountPct === 0 && (
-          <li className={cn("pl-8 text-xs", muted)}>
+          <li className={cn("pl-7 text-xs", muted)}>
             El descuento en certificación BRC empieza en GOLD.
           </li>
         )}
@@ -504,10 +396,8 @@ function TierCard({
           variant={recommended || dark ? "default" : "outline"}
           className={cn(
             "group min-h-11 w-full font-semibold",
-            recommended && "border-0 text-white shadow-md hover:opacity-95",
-            dark && "bg-white text-slate-900 hover:bg-slate-100",
+            dark && "bg-white text-[var(--brand-navy)] hover:bg-slate-100",
           )}
-          style={recommended ? { background: BRAND_GRADIENT } : undefined}
         >
           <Link
             href={`/auth/registro?plan=${tier.tier.toLowerCase()}`}
@@ -523,16 +413,6 @@ function TierCard({
       </div>
     </article>
   );
-
-  // Recomendado: borde "eléctrico" animado con el degradado de marca.
-  if (recommended) {
-    return (
-      <ElectricBorder colors={BRAND_COLORS} chaos={0.1} speed={0.9} borderRadius={16} className="h-full [&>.eb-content]:h-full">
-        {card}
-      </ElectricBorder>
-    );
-  }
-  return card;
 }
 
 function Benefit({
@@ -546,24 +426,13 @@ function Benefit({
 }) {
   return (
     <li className="flex items-start gap-3">
-      <div
-        className={cn(
-          "mt-0.5 shrink-0 rounded-full p-1",
-          soon
-            ? dark
-              ? "bg-white/10 text-slate-300"
-              : "bg-muted text-muted-foreground"
-            : dark
-              ? "bg-emerald-400/20 text-emerald-300"
-              : "bg-accent/15 text-accent",
-        )}
-      >
+      <span className={cn("mt-0.5 shrink-0", soon ? (dark ? "text-slate-400" : "text-muted-foreground") : dark ? "text-[var(--brand-mint)]" : "text-accent")}>
         {soon ? (
-          <Clock3 className="h-3 w-3" aria-hidden="true" />
+          <Clock3 className="h-4 w-4" aria-hidden="true" />
         ) : (
-          <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+          <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
         )}
-      </div>
+      </span>
       <span
         className={cn(
           "text-sm",

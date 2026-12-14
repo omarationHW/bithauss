@@ -173,7 +173,7 @@ export function Navbar() {
                 ) : (
                   <div
                     className="h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                    style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                    style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
                   >
                     {user.initials}
                   </div>
@@ -303,7 +303,7 @@ export function Navbar() {
                       ) : (
                         <div
                           className="h-10 w-10 rounded-full flex items-center justify-center text-sm font-bold text-white"
-                          style={{ background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))" }}
+                          style={{ background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))" }}
                         >
                           {user.initials}
                         </div>

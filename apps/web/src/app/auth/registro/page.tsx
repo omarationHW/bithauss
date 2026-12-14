@@ -688,11 +688,11 @@ export default function RegistroPage() {
         {/* ---- Notary-specific ---- */}
         {isNotario && (
           <div className="space-y-4 mt-4 p-4 rounded-xl border border-blue-200 bg-blue-50/50">
-            <div className="flex items-center gap-2 text-sm font-semibold text-blue-700">
+            <div className="flex items-center gap-2 text-sm font-semibold text-primary">
               <Scale className="h-4 w-4" />
               Solicitud de alta notarial
             </div>
-            <p className="text-xs text-blue-700/80">
+            <p className="text-xs text-primary/80">
               El rol de Notario lo otorga BitHauss. Enviaremos tus datos a
               revisión: hasta que un administrador verifique tu número de
               notaría, tu cuenta operará con el perfil estándar.
@@ -772,7 +772,7 @@ export default function RegistroPage() {
           size="lg"
           disabled={loading}
           style={{
-            background: "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+            background: "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
           }}
         >
           {loading ? (

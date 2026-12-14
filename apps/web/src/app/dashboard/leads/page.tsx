@@ -306,7 +306,7 @@ export default function LeadsPage() {
       filtro: "todos",
       iconBg: "bg-blue-50",
       iconColor: "text-blue-600",
-      glow: "hsl(221 83% 53% / 0.12)",
+      glow: "color-mix(in srgb, var(--brand-from) 12%, transparent)",
     },
     {
       label: "Nuevos",
@@ -316,7 +316,7 @@ export default function LeadsPage() {
       filtro: "Nuevo",
       iconBg: "bg-blue-50",
       iconColor: "text-blue-600",
-      glow: "hsl(221 83% 53% / 0.12)",
+      glow: "color-mix(in srgb, var(--brand-from) 12%, transparent)",
     },
     {
       label: "Contactados",
@@ -340,7 +340,7 @@ export default function LeadsPage() {
       filtro: "Convertido",
       iconBg: "bg-emerald-50",
       iconColor: "text-emerald-600",
-      glow: "hsl(160 84% 39% / 0.12)",
+      glow: "color-mix(in srgb, var(--brand-to) 12%, transparent)",
     },
   ];
 
@@ -759,7 +759,7 @@ export default function LeadsPage() {
               className="sticky top-0 z-10 rounded-t-2xl p-6 text-white"
               style={{
                 background:
-                  "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                  "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
               }}
             >
               <div className="flex items-center justify-between">
@@ -883,12 +883,12 @@ export default function LeadsPage() {
                       className="h-9 w-9 rounded-lg flex items-center justify-center"
                       style={{
                         background:
-                          "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                          "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
                       }}
                     >
                       <Eye
                         className="h-4 w-4"
-                        style={{ color: "hsl(221 83% 53%)" }}
+                        style={{ color: "var(--brand-from)" }}
                       />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -907,12 +907,12 @@ export default function LeadsPage() {
                       className="h-9 w-9 rounded-lg flex items-center justify-center"
                       style={{
                         background:
-                          "linear-gradient(135deg, hsl(221 83% 53% / 0.1), hsl(160 84% 39% / 0.1))",
+                          "linear-gradient(135deg, color-mix(in srgb, var(--brand-from) 10%, transparent), color-mix(in srgb, var(--brand-to) 10%, transparent))",
                       }}
                     >
                       <Eye
                         className="h-4 w-4"
-                        style={{ color: "hsl(221 83% 53%)" }}
+                        style={{ color: "var(--brand-from)" }}
                       />
                     </div>
                     <div>
@@ -997,7 +997,7 @@ export default function LeadsPage() {
                     className="flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-white transition-all hover:opacity-90"
                     style={{
                       background:
-                        "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+                        "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
                     }}
                   >
                     <Phone className="h-4 w-4" />

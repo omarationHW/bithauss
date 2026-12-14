@@ -195,7 +195,7 @@ export function BrcPriceSummary({
         </div>
         <p
           className="text-2xl font-bold tabular-nums"
-          style={{ color: "hsl(221 83% 45%)" }}
+          style={{ color: "var(--brand-blue)" }}
           data-testid="brc-total"
         >
           {formatMoney(breakdown.total, breakdown.currency, { cents: true })}
@@ -212,7 +212,7 @@ export function BrcPriceSummary({
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-8 py-3 text-sm font-semibold text-white shadow-sm transition-[transform,box-shadow] duration-300 hover:shadow-lg motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto"
           style={{
             background:
-              "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))",
+              "linear-gradient(135deg, var(--brand-from), var(--brand-to))",
           }}
         >
           {submitting ? (

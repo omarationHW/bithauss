@@ -1,5 +1,6 @@
 'use client'
 
+import { BrcSeal } from "@/components/brc/brc-seal";
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -314,15 +315,7 @@ export function FeaturedProperties() {
 
                       {/* BRC Shield */}
                       {property.certified && (
-                        <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center">
-                          <Image
-                            src="https://bithauss-images-fpdpe5auefacdweh.z03.azurefd.net/images/ICONO-DE-VERIFICACION.png"
-                            alt="Verificado BRC"
-                            width={32}
-                            height={32}
-                            className="object-contain"
-                          />
-                        </div>
+                        <BrcSeal size="sm" className="absolute top-3 right-3 z-10" />
                       )}
 
                       {/* Crypto badge overlay on image */}
@@ -330,7 +323,7 @@ export function FeaturedProperties() {
                         <div
                           className={cn(
                             'absolute right-3 z-10 flex items-center gap-1 rounded-full bg-white/95 px-2 py-1 shadow-md backdrop-blur-sm',
-                            property.certified ? 'top-14' : 'top-3',
+                            property.certified ? 'top-16' : 'top-3',
                           )}
                         >
                           <Image
@@ -350,7 +343,7 @@ export function FeaturedProperties() {
                       {property.certified && (
                         <div className="absolute bottom-14 left-1/2 z-10 -translate-x-1/2">
                           <span className="inline-flex items-center rounded-full border border-white/10 bg-black/80 px-4 py-1.5 backdrop-blur-sm">
-                            <span className="from-primary to-accent bg-gradient-to-r bg-clip-text text-xs font-bold text-transparent">
+                            <span className="text-xs font-bold bg-gradient-to-r from-[var(--brand-sky)] to-[var(--brand-mint)] bg-clip-text text-transparent">
                               Certificado BRC
                             </span>
                           </span>

@@ -143,7 +143,7 @@ function pageStyle(orientation: FichaOrientation): React.CSSProperties {
 }
 
 const ACCENT_GRADIENT =
-  "linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%))";
+  "linear-gradient(135deg, var(--brand-from), var(--brand-to))";
 
 const SECTION_TITLE_STYLE: React.CSSProperties = {
   fontSize: "13px",

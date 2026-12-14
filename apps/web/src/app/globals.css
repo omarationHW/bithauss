@@ -3,39 +3,40 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* BitHauss Brand - Deep blue + emerald accent */
+  /* BitHauss — identidad 2027: azul marino/rey principal + verde de acento.
+     Los valores de marca viven en :root (--brand-*). */
   --color-background: hsl(210 20% 98%);
   --color-foreground: hsl(222 47% 11%);
   --color-card: hsl(0 0% 100%);
   --color-card-foreground: hsl(222 47% 11%);
   --color-popover: hsl(0 0% 100%);
   --color-popover-foreground: hsl(222 47% 11%);
-  --color-primary: hsl(221 83% 53%);
+  --color-primary: hsl(217 73% 31%);
   --color-primary-foreground: hsl(0 0% 100%);
   --color-secondary: hsl(210 40% 96%);
   --color-secondary-foreground: hsl(222 47% 11%);
   --color-muted: hsl(210 40% 96%);
   --color-muted-foreground: hsl(215 16% 47%);
-  --color-accent: hsl(160 84% 39%);
+  --color-accent: hsl(160 84% 32%);
   --color-accent-foreground: hsl(0 0% 100%);
   --color-destructive: hsl(0 84% 60%);
   --color-destructive-foreground: hsl(0 0% 98%);
   --color-border: hsl(214 32% 91%);
   --color-input: hsl(214 32% 91%);
-  --color-ring: hsl(221 83% 53%);
-  --color-chart-1: hsl(221 83% 53%);
-  --color-chart-2: hsl(160 84% 39%);
+  --color-ring: hsl(218 56% 41%);
+  --color-chart-1: hsl(217 73% 31%);
+  --color-chart-2: hsl(160 84% 32%);
   --color-chart-3: hsl(30 80% 55%);
   --color-chart-4: hsl(280 65% 60%);
   --color-chart-5: hsl(340 75% 55%);
-  --color-sidebar-background: hsl(222 47% 11%);
+  --color-sidebar-background: hsl(217 81% 14%);
   --color-sidebar-foreground: hsl(210 40% 96%);
-  --color-sidebar-primary: hsl(221 83% 53%);
+  --color-sidebar-primary: hsl(218 56% 41%);
   --color-sidebar-primary-foreground: hsl(0 0% 100%);
   --color-sidebar-accent: hsl(217 33% 17%);
   --color-sidebar-accent-foreground: hsl(210 40% 96%);
   --color-sidebar-border: hsl(217 33% 17%);
-  --color-sidebar-ring: hsl(221 83% 53%);
+  --color-sidebar-ring: hsl(218 56% 41%);
   --radius: 0.625rem;
 }
 
@@ -44,6 +45,20 @@
    otherwise the ticker sits on top of the first heading. */
 :root {
   --header-offset: 6.25rem;
+
+  /* Marca BitHauss (estudio cromático 2027). Azul = tecnología, seguridad,
+     confianza; verde = cercanía, exclusividad, crecimiento patrimonial.
+     --brand-from/--brand-to forman el degradado de la marca en todo el sitio;
+     para darle más verde, basta con cambiar --brand-to por --brand-green. */
+  --brand-navy: hsl(217 81% 20%);       /* #0A2A5E */
+  --brand-blue: hsl(217 73% 31%);       /* #154189 */
+  --brand-blue-light: hsl(218 56% 41%); /* #2E5AA5 */
+  --brand-green: hsl(160 84% 32%);
+  --brand-from: var(--brand-blue);
+  --brand-to: var(--brand-blue-light);
+  /* Para texto/acentos sobre fondos oscuros o fotos (contraste AA). */
+  --brand-sky: hsl(214 95% 75%);
+  --brand-mint: hsl(158 64% 62%);
 }
 
 @layer base {
@@ -96,21 +111,6 @@
   }
 }
 
-@keyframes float-slower {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  25% {
-    transform: translate(-12px, 10px) scale(1.03);
-  }
-  50% {
-    transform: translate(8px, -12px) scale(0.97);
-  }
-  75% {
-    transform: translate(15px, 5px) scale(1.01);
-  }
-}
-
 @keyframes float-drift {
   0%, 100% {
     transform: translate(0, 0) rotate(0deg);
@@ -123,15 +123,6 @@
   }
   75% {
     transform: translate(-20px, 10px) rotate(1deg);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 4px 2px hsl(160 84% 39% / 0.3);
-  }
-  50% {
-    box-shadow: 0 0 12px 6px hsl(160 84% 39% / 0.5);
   }
 }
 
@@ -167,16 +158,8 @@
   animation: float-slow 12s ease-in-out infinite;
 }
 
-@utility animate-float-slower {
-  animation: float-slower 18s ease-in-out infinite;
-}
-
 @utility animate-float-drift {
   animation: float-drift 20s ease-in-out infinite;
-}
-
-@utility animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
 }
 
 @utility animate-shimmer {
@@ -246,10 +229,10 @@
 /* Pricing card popular glow */
 @keyframes card-glow {
   0%, 100% {
-    box-shadow: 0 0 20px hsl(221 83% 53% / 0.15), 0 8px 32px hsl(221 83% 53% / 0.1);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--brand-from) 15%, transparent), 0 8px 32px color-mix(in srgb, var(--brand-from) 10%, transparent);
   }
   50% {
-    box-shadow: 0 0 35px hsl(221 83% 53% / 0.25), 0 8px 40px hsl(221 83% 53% / 0.15);
+    box-shadow: 0 0 35px color-mix(in srgb, var(--brand-from) 25%, transparent), 0 8px 40px color-mix(in srgb, var(--brand-from) 15%, transparent);
   }
 }
 
@@ -351,7 +334,7 @@
 
 /* --- Gradient text using brand primary to accent --- */
 @utility gradient-text {
-  background: linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%));
+  background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -367,7 +350,7 @@
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(135deg, hsl(221 83% 53%), hsl(160 84% 39%));
+    background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
@@ -453,7 +436,7 @@
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--spot-x) var(--spot-y),
-    var(--spotlight-color, hsl(221 83% 53% / 0.14)),
+    var(--spotlight-color, color-mix(in srgb, var(--brand-from) 14%, transparent)),
     transparent 65%
   );
   opacity: 0;
@@ -467,74 +450,4 @@
   .spotlight-card__glow {
     transition: none;
   }
-}
-
-/* ------------------------------------------------------------------ */
-/*  ElectricBorder (React Bits) con degradado de marca                */
-/* ------------------------------------------------------------------ */
-.electric-border {
-  position: relative;
-  border-radius: inherit;
-  overflow: visible;
-  isolation: isolate;
-}
-.eb-canvas-container {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 2;
-}
-.eb-canvas {
-  display: block;
-}
-.eb-content {
-  position: relative;
-  border-radius: inherit;
-  z-index: 1;
-}
-.eb-layers {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 0;
-}
-.eb-glow-1,
-.eb-glow-2,
-.eb-background-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-sizing: border-box;
-}
-/* Anillos de resplandor con degradado: fondo + máscara que recorta el centro. */
-.eb-glow-1,
-.eb-glow-2 {
-  padding: 2px;
-  background: linear-gradient(135deg, var(--eb-from), var(--eb-to));
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.eb-glow-1 {
-  opacity: 0.6;
-  filter: blur(1px);
-}
-.eb-glow-2 {
-  filter: blur(4px);
-}
-.eb-background-glow {
-  z-index: -1;
-  transform: scale(1.1);
-  filter: blur(32px);
-  opacity: 0.3;
-  background: linear-gradient(-30deg, var(--eb-to), transparent, var(--eb-from));
 }
