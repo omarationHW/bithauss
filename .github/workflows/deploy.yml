@@ -40,6 +40,8 @@ jobs:
           # Without the prefix, client-side fetch(`${process.env.NEXT_PUBLIC_API_URL}/...`)
           # collapses to a relative path and hits the web host (500 on /api/v1/*).
           NEXT_PUBLIC_API_URL: https://bithauss-api.azurewebsites.net
+          # Dominio público: canonical, sitemap, robots y links para compartir.
+          NEXT_PUBLIC_SITE_URL: https://bithauss.com
 
       - name: Prepare standalone package
         run: |
@@ -81,6 +83,8 @@ jobs:
               NEXT_PUBLIC_SUPABASE_ANON_KEY="${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" \
               NEXT_PUBLIC_API_URL="https://bithauss-api.azurewebsites.net" \
               API_URL="https://bithauss-api.azurewebsites.net" \
+              NEXT_PUBLIC_SITE_URL="https://bithauss.com" \
+              CANONICAL_HOST="bithauss.com" \
               SUPABASE_SERVICE_ROLE_KEY="${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
               BRC_VERIFY_SECRET="${{ secrets.BRC_VERIFY_SECRET }}" \
               SENTRY_DSN="${{ secrets.SENTRY_DSN }}" \
@@ -136,7 +140,8 @@ jobs:
             --resource-group bithauss-rg \
             --settings \
               SCM_DO_BUILD_DURING_DEPLOYMENT=false \
-              FRONTEND_URL="https://bithauss-web.azurewebsites.net" \
+              FRONTEND_URL="https://bithauss.com,https://www.bithauss.com,https://bithauss-web.azurewebsites.net" \
+              APP_URL="https://bithauss.com" \
               SUPABASE_URL="${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" \
               SUPABASE_ANON_KEY="${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" \
               SUPABASE_SERVICE_ROLE_KEY="${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \

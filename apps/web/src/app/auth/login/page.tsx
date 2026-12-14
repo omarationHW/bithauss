@@ -308,7 +308,7 @@ export default function LoginPage() {
       {/* Terms */}
       <p className="mt-6 text-center text-xs text-muted-foreground">
         Al iniciar sesión acepto los{" "}
-        <Link href="#" className="text-primary hover:underline">
+        <Link href="/terminos" target="_blank" className="text-primary hover:underline">
           Términos y Condiciones
         </Link>{" "}
         de BitHauss

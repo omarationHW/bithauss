@@ -986,7 +986,7 @@ describe('BrcService.issueBrc', () => {
         (c.payload as Record<string, unknown>).qr_code_url !== undefined,
     );
     expect((qrUpdate?.payload as { qr_code_url: string }).qr_code_url).toContain(
-      '/verify/new-cert-id',
+      '/certificado/new-cert-id',
     );
   });
 

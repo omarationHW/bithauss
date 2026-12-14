@@ -1,6 +1,6 @@
 import { wrapEmail } from './_base';
 
-const APP_URL = process.env.FRONTEND_URL?.split(',')[0]?.trim() ?? 'https://bithauss-web.azurewebsites.net';
+const APP_URL = process.env.FRONTEND_URL?.split(',')[0]?.trim() ?? 'https://bithauss.com';
 
 export interface EmailMessage {
   subject: string;

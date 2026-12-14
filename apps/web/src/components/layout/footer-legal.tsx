@@ -1,39 +1,22 @@
-'use client'
+import Link from 'next/link'
+import { LEGAL_PATH } from '@/lib/legal-content'
 
-import { useLegalModal } from './legal-modal'
+const LINKS = [
+  { href: LEGAL_PATH.terminos, label: 'Términos y Condiciones' },
+  { href: LEGAL_PATH.politica, label: 'Política de Seguridad' },
+  { href: LEGAL_PATH.privacidad, label: 'Aviso de Privacidad' },
+]
 
 export function FooterLegal() {
-  const { open, ModalComponent } = useLegalModal()
-
   return (
-    <>
-      {ModalComponent}
-      <ul className="space-y-2.5">
-        <li>
-          <button
-            onClick={() => open('terminos')}
-            className="text-sm text-background transition-colors hover:text-background/70 text-left"
-          >
-            Términos y Condiciones
-          </button>
+    <ul className="space-y-2.5">
+      {LINKS.map((l) => (
+        <li key={l.href}>
+          <Link href={l.href} className="text-sm text-background transition-colors hover:text-background/70">
+            {l.label}
+          </Link>
         </li>
-        <li>
-          <button
-            onClick={() => open('politica')}
-            className="text-sm text-background transition-colors hover:text-background/70 text-left"
-          >
-            Política de Seguridad
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => open('privacidad')}
-            className="text-sm text-background transition-colors hover:text-background/70 text-left"
-          >
-            Aviso de Privacidad
-          </button>
-        </li>
-      </ul>
-    </>
+      ))}
+    </ul>
   )
 }
