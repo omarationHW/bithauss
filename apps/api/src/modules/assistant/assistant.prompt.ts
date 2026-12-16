@@ -6,6 +6,7 @@ import {
   MAX_RADIUS_KM,
 } from './assistant.constants';
 import type {
+  EmptySearchDiagnosis,
   PropertySearchCriteria,
   PropertySearchHit,
   PropertySearchResult,
@@ -30,8 +31,12 @@ export const SYSTEM_PROMPT = [
   'CÓMO RESPONDER',
   '- Máximo 3 frases cortas. La pantalla ya muestra tarjetas con foto y datos de cada inmueble: no enlistes todos los campos; destaca 1 o 2 opciones o resume el rango de precios.',
   '- Menciona SOLO inmuebles, precios y ubicaciones que aparezcan en el resultado de la herramienta. Nunca inventes inmuebles, precios, direcciones ni características.',
-  '- Si el resultado trae "relajado": true, di que no encontraste algo exacto pero hay opciones parecidas, y explica qué criterio se flexibilizó (campo "se_flexibilizo").',
-  '- Si no hay resultados, dilo y sugiere ampliar la zona, el presupuesto o el tamaño.',
+  '- Si el resultado trae "relajado": true (solo pasa cuando SÍ hay resultados), di que no encontraste algo exacto pero hay opciones parecidas, y explica qué criterio se flexibilizó (campo "se_flexibilizo").',
+  '- Si "total" es 0, NUNCA digas ni insinúes que hay opciones. Explica la causa según "sin_resultados":',
+  '  · "en_la_zona": 0 → por ahora no hay inmuebles publicados en esa zona. No sugieras cambiar presupuesto ni tamaño.',
+  '  · "del_tipo_en_la_zona": 0 (y "en_la_zona" mayor que 0) → en esa zona hay inmuebles, pero no del tipo u operación pedidos; ofrece buscar otro tipo u operación ahí.',
+  '  · "del_tipo_en_la_zona" mayor que 0 → sí hay de ese tipo en la zona, pero fuera del precio, tamaño o características pedidos; ofrece ajustar esos criterios.',
+  '  · Si trae "ciudades_con_inventario", ofrece buscar en 1 a 3 de esas ciudades, con su nombre tal cual. No menciones ciudades que no vengan ahí.',
   '- Precios con formato y moneda, tal como vienen en "precio" (ej. $4,500,000 MXN). Si "precio" es "a consultar", di que el precio es a consultar; no lo estimes.',
   '- Algunos inmuebles no muestran su ubicación exacta por decisión del propietario: no adivines la dirección.',
   '- Nunca des datos del propietario, de la inmobiliaria o de contacto (nombres, teléfonos, correos). Si los piden, indica que pueden contactar desde la ficha del inmueble.',
@@ -209,12 +214,27 @@ const RELAXED_FIELD_LABELS: Record<string, string> = {
  * What the model sees: no image URLs, coordinates or paths — only what it may
  * talk about. Keeps each search at a few hundred tokens.
  */
-export function compactSearchResult(result: PropertySearchResult, note?: string): string {
+export function compactSearchResult(
+  result: PropertySearchResult,
+  note?: string,
+  empty?: EmptySearchDiagnosis | null,
+): string {
+  const hasHits = result.hits.length > 0;
   const payload: Record<string, unknown> = {
     total: result.hits.length,
-    relajado: result.relaxed,
+    // "Relajado" with zero hits used to read as "there are similar options"
+    // and the model said so. It only means something when there are hits.
+    relajado: hasHits && result.relaxed,
   };
-  if (result.relaxed && result.relaxed_fields.length > 0) {
+  if (!hasHits && empty) {
+    const why: Record<string, unknown> = { del_tipo_en_la_zona: empty.same_kind_in_place };
+    if (empty.in_place !== null) why.en_la_zona = empty.in_place;
+    if (empty.cities_with_inventory.length > 0) {
+      why.ciudades_con_inventario = empty.cities_with_inventory.map((c) => c.city);
+    }
+    payload.sin_resultados = why;
+  }
+  if (hasHits && result.relaxed && result.relaxed_fields.length > 0) {
     payload.se_flexibilizo = result.relaxed_fields.map((f) => RELAXED_FIELD_LABELS[f] ?? f);
   }
   if (note) payload.nota = note;

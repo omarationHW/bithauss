@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 
-import { PropertiesService, accentInsensitive } from './properties.service';
+import { PropertiesService, accentInsensitive, cityFilter, displayCity } from './properties.service';
 import type { SupabaseConfigService } from '../../config/supabase.config';
 
 /* ------------------------------------------------------------------ */
@@ -307,5 +307,84 @@ describe('accentInsensitive', () => {
     await service.searchForAssistant({ neighborhood: 'Juárez', city: 'Cuauhtémoc' });
     expect(nth(queries, 0)).toContainEqual(['ilike', 'neighborhood', '%Ju_rez%']);
     expect(nth(queries, 0)).toContainEqual(['ilike', 'city', '%Cuauht_moc%']);
+  });
+});
+
+describe('PropertiesService.diagnoseEmptyAssistantSearch', () => {
+  it('nada en la ciudad: cuenta 0 y dice dónde sí hay de ese tipo', async () => {
+    // Orden de consultas: en la zona, del tipo en la zona, ciudades con inventario.
+    const { service, queries } = makeSupabase([
+      [],
+      [],
+      [{ city: 'Cancún' }, { city: 'Cancún' }, { city: 'Mérida' }, { city: ' ' }],
+    ]);
+    const d = await service.diagnoseEmptyAssistantSearch({
+      type: 'CASA',
+      operation: 'RENTA',
+      city: 'Guadalajara',
+      price_max: 25000,
+    });
+    expect(d).toEqual({
+      in_place: 0,
+      same_kind_in_place: 0,
+      cities_with_inventory: [
+        { city: 'Cancún', count: 2 },
+        { city: 'Mérida', count: 1 },
+      ],
+    });
+    // Ninguna de las tres consultas filtra por precio.
+    for (const q of queries) {
+      const filters = q.filter((c) => ['or', 'gte', 'lte'].includes(c[0]));
+      expect(filters.some((c) => String(c[1] ?? '').includes('price'))).toBe(false);
+    }
+    // La de "en la zona" no filtra por tipo.
+    expect(callsOf(nth(queries, 0), 'eq').some((c) => c[1] === 'type')).toBe(false);
+  });
+
+  it('hay del tipo en la zona: no busca otras ciudades', async () => {
+    const { service, queries } = makeSupabase([[row()], [row()]]);
+    const d = await service.diagnoseEmptyAssistantSearch({ type: 'DEPARTAMENTO', city: 'Ciudad de México', price_max: 1 });
+    expect(d).toEqual({ in_place: 1, same_kind_in_place: 1, cities_with_inventory: [] });
+    expect(queries).toHaveLength(2);
+  });
+
+  it('sin lugar pedido: in_place es null', async () => {
+    const { service } = makeSupabase([[], [{ city: 'Cancún' }]]);
+    const d = await service.diagnoseEmptyAssistantSearch({ type: 'BODEGA' });
+    expect(d.in_place).toBeNull();
+    expect(d.cities_with_inventory).toEqual([{ city: 'Cancún', count: 1 }]);
+  });
+});
+
+describe('displayCity', () => {
+  it('muestra la ciudad conocida para municipios de Quintana Roo', () => {
+    expect(displayCity('Benito Juárez', 'Quintana Roo')).toBe('Cancún');
+    expect(displayCity('Solidaridad', 'Q. Roo')).toBe('Playa del Carmen');
+  });
+  it('no toca la alcaldía Benito Juárez de la CDMX ni nombres sin estado', () => {
+    expect(displayCity('Benito Juárez', 'Ciudad de México')).toBe('Benito Juárez');
+    expect(displayCity('Benito Juárez', null)).toBe('Benito Juárez');
+    expect(displayCity('  ', 'Jalisco')).toBeNull();
+  });
+});
+
+describe('cityFilter', () => {
+  it('Cancún también busca el municipio Benito Juárez, solo en Quintana Roo', () => {
+    const f = cityFilter(accentInsensitive('Cancún'));
+    expect(f).toBe('or(city.ilike."*Canc_n*",and(city.ilike."*b_n_t_ j__r_z*",state.ilike."*quintana*"))');
+    expect(cityFilter('Cancun')).toContain('b_n_t_ j__r_z');
+    expect(cityFilter('Playa del Carmen')).toContain('s_l_d_r_d_d');
+  });
+  it('otras ciudades quedan igual', () => {
+    expect(cityFilter('Guadalajara')).toBe('city.ilike."*Guadalajara*"');
+    expect(cityFilter('Benito Ju_rez')).toBe('city.ilike."*Benito Ju_rez*"');
+  });
+  it('la búsqueda por ciudad usa el filtro con alias', async () => {
+    const { service, queries } = makeSupabase([[row({ city: 'Benito Juárez', state: 'Quintana Roo' })]]);
+    const res = await service.searchForAssistant({ type: 'DEPARTAMENTO', city: 'Cancún' });
+    expect(res.hits).toHaveLength(1);
+    const ors = callsOf(nth(queries, 0), 'or').map((c) => String(c[1]));
+    expect(ors.some((o) => o.includes('b_n_t_ j__r_z') && o.includes('quintana'))).toBe(true);
+    expect(callsOf(nth(queries, 0), 'ilike').some((c) => c[1] === 'city')).toBe(false);
   });
 });

@@ -11,6 +11,7 @@ import type {
   PropertySearchCriteria,
   PropertySearchHit,
   PropertySearchResult,
+  EmptySearchDiagnosis,
 } from './property-search.types';
 
 // ────────────────────────────────────────────────────────────
@@ -232,6 +233,50 @@ const ASSISTANT_SEARCH_COLUMNS =
 
 /** Rows fetched per query; ranking and radius filtering happen in JS. */
 const ASSISTANT_CANDIDATE_LIMIT = 50;
+
+/**
+ * Municipios que la gente conoce por el nombre de su ciudad principal. El
+ * catálogo guarda el municipio; al sugerir ciudades se muestra el nombre que
+ * alguien escribiría (y que el geocodificador sí encuentra).
+ */
+const QUINTANA_ROO_MUNICIPALITY_CITY: Record<string, string> = {
+  'benito juarez': 'Cancún',
+  solidaridad: 'Playa del Carmen',
+  'othon p. blanco': 'Chetumal',
+};
+
+const fold = (s: string) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+/**
+ * Filtro PostgREST para una ciudad, incluyendo el municipio con que el
+ * catálogo la guarda: "Cancún" también encuentra city="Benito Juárez" de
+ * Quintana Roo (sin traer la alcaldía Benito Juárez de la CDMX). `city` ya
+ * viene sanitizado y con acentos convertidos a comodín.
+ */
+export function cityFilter(city: string): string {
+  const terms = [`city.ilike."*${city}*"`];
+  // `city` trae "_" donde había acento: se compara como comodín de una letra.
+  const asked = new RegExp(`^${fold(city).replace(/[^a-z0-9_ ]/g, '').replace(/_/g, '.')}$`);
+  for (const [municipality, known] of Object.entries(QUINTANA_ROO_MUNICIPALITY_CITY)) {
+    if (asked.test(fold(known))) {
+      // Vocales como comodín para que "juarez" encuentre "Juárez".
+      const pattern = municipality.replace(/[aeiou]/g, '_').replace(/\./g, '*');
+      terms.push(`and(city.ilike."*${pattern}*",state.ilike."*quintana*")`);
+    }
+  }
+  return terms.length === 1 ? terms[0]! : `or(${terms.join(',')})`;
+}
+
+export function displayCity(city: string | null | undefined, state: string | null | undefined): string | null {
+  const name = city?.trim();
+  if (!name) return null;
+  // "Benito Juárez" también es alcaldía de la CDMX: solo se traduce en Q. Roo.
+  // Sin estado no se puede saber, así que se deja el nombre tal cual.
+  const inQuintanaRoo = /quintana|q\.?\s*roo/.test(fold(state ?? ''));
+  return (inQuintanaRoo && QUINTANA_ROO_MUNICIPALITY_CITY[fold(name)]) || name;
+}
+
 const ASSISTANT_DEFAULT_LIMIT = 5;
 const ASSISTANT_MAX_LIMIT = 10;
 const ASSISTANT_DEFAULT_RADIUS_KM = 3;
@@ -887,6 +932,72 @@ export class PropertiesService {
     return { hits, relaxed: relaxedFields.length > 0, relaxed_fields: relaxedFields };
   }
 
+  /**
+   * Called only when searchForAssistant found nothing, even relaxed. Tells
+   * apart "nothing in that place", "nothing of that kind there" and "there
+   * is, but outside the price/size asked" — three different honest answers.
+   */
+  async diagnoseEmptyAssistantSearch(
+    criteria: PropertySearchCriteria,
+  ): Promise<EmptySearchDiagnosis> {
+    const c = criteria ?? {};
+    const lat = toNum(c.near?.lat);
+    const lng = toNum(c.near?.lng);
+    const near =
+      lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+        ? { lat, lng }
+        : null;
+    const radius = near
+      ? Math.min(positive(c.near?.radius_km) ?? ASSISTANT_DEFAULT_RADIUS_KM, ASSISTANT_MAX_RADIUS_KM)
+      : null;
+    const open: AssistantSearchPlan = {
+      area_min: null,
+      area_max: null,
+      price_min: null,
+      price_max: null,
+      radius_km: radius,
+      keywords: '',
+    };
+    const place = { city: c.city, state: c.state, neighborhood: c.neighborhood };
+    const hasPlace = !!(near || c.city || c.state || c.neighborhood);
+
+    const [inPlace, sameKind] = await Promise.all([
+      hasPlace ? this.fetchAssistantCandidates(place, near, open) : Promise.resolve(null),
+      this.fetchAssistantCandidates({ ...place, type: c.type, operation: c.operation }, near, open),
+    ]);
+
+    let cities: { city: string; count: number }[] = [];
+    if (sameKind.length === 0) {
+      const supabase = this.supabaseConfig.getAdminClient();
+      let query = supabase.from('properties').select('city, state').eq('status', 'PUBLICADO');
+      if (c.type) query = query.eq('type', c.type);
+      if (c.operation) {
+        const ops = operationsMatching(c.operation);
+        query = ops.length > 1 ? query.in('operation', ops) : query.eq('operation', ops[0]);
+      }
+      const { data, error } = await query.limit(5000);
+      if (error) {
+        this.logger.error(`Assistant diagnosis failed: ${error.message}`);
+      } else {
+        const counts = new Map<string, number>();
+        for (const row of (data ?? []) as { city: string | null; state?: string | null }[]) {
+          const city = displayCity(row.city, row.state);
+          if (city) counts.set(city, (counts.get(city) ?? 0) + 1);
+        }
+        cities = [...counts.entries()]
+          .map(([city, count]) => ({ city, count }))
+          .sort((x, y) => y.count - x.count)
+          .slice(0, 5);
+      }
+    }
+
+    return {
+      in_place: inPlace ? inPlace.length : null,
+      same_kind_in_place: sameKind.length,
+      cities_with_inventory: cities,
+    };
+  }
+
   private async fetchAssistantCandidates(
     c: PropertySearchCriteria,
     near: { lat: number; lng: number } | null,
@@ -948,7 +1059,7 @@ export class PropertiesService {
       if (city || neighborhood) {
         // Coordinate-less listings matching the text, as a lower-priority tier.
         const text = [
-          city ? `city.ilike."*${city}*"` : null,
+          city ? cityFilter(city) : null,
           state ? `state.ilike."*${state}*"` : null,
           neighborhood ? `neighborhood.ilike."*${neighborhood}*"` : null,
         ]
@@ -959,7 +1070,10 @@ export class PropertiesService {
         query = query.or(`and(${box})`);
       }
     } else {
-      if (city) query = query.ilike('city', `%${city}%`);
+      if (city) {
+        const filter = cityFilter(city);
+        query = filter.startsWith('or(') ? query.or(filter.slice(3, -1)) : query.ilike('city', `%${city}%`);
+      }
       if (state) query = query.ilike('state', `%${state}%`);
       if (neighborhood) query = query.ilike('neighborhood', `%${neighborhood}%`);
     }

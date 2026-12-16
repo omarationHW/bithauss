@@ -381,7 +381,7 @@ function useDashboardData(userId: string | undefined, role: string) {
 
       setKpis([
         { label: "Expedientes Asignados", value: String(totalAssigned ?? 0), change: "asignados", icon: ShieldBrc, href: "/dashboard/expedientes", hint: "Ver expedientes" },
-        { label: "En Revision", value: String(enRevision ?? 0), change: "pendientes", icon: Eye, href: "/dashboard/expedientes", hint: "Ver pendientes" },
+        { label: "En revisión", value: String(enRevision ?? 0), change: "pendientes", icon: Eye, href: "/dashboard/expedientes", hint: "Ver pendientes" },
         { label: "Certificados Emitidos", value: String(certificados ?? 0), change: "emitidos", icon: Building2, href: "/dashboard/expedientes", hint: "Ver certificados" },
         { label: "Rechazados", value: String(rechazados ?? 0), change: "rechazados", icon: Users, href: "/dashboard/expedientes", hint: "Ver rechazados" },
       ]);

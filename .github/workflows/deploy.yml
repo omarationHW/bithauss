@@ -32,9 +32,9 @@ jobs:
           cache: 'pnpm'
 
       - run: pnpm install --frozen-lockfile
-      # Las pruebas bloquean el deploy: entre otras, impiden publicar textos
-      # legales con datos «PENDIENTE» (apps/web/src/lib/legal-content.test.ts).
-      - run: pnpm --filter @bithauss/web test
+      # Las pruebas bloquean el deploy. Con turbo para que primero se compilen
+      # los paquetes compartidos (@bithauss/config, types, validators).
+      - run: pnpm turbo run test --filter=@bithauss/web
       - run: pnpm turbo run build --filter=@bithauss/web
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

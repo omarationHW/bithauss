@@ -15,12 +15,13 @@ export type LegalDoc = 'terminos' | 'politica' | 'privacidad'
 
 export const LEGAL_ENTITY = {
   /** Razón social completa, tal como aparece en el acta constitutiva. */
-  razonSocial: '«PENDIENTE: RAZÓN SOCIAL»',
+  razonSocial: 'PROTOCOLO DIGITAL REAL ESTATE, S.A. DE C.V.',
   /** Domicilio completo: calle, número, colonia, alcaldía/municipio, C.P., estado. */
-  domicilio: '«PENDIENTE: DOMICILIO COMPLETO»',
+  domicilio:
+    'Calle Poniente 140 número 839, Colonia Industrial Vallejo, Alcaldía Azcapotzalco, C.P. 02300, Ciudad de México',
 }
 
-export const LEGAL_UPDATED_AT = '14 de diciembre de 2026'
+export const LEGAL_UPDATED_AT = '16 de diciembre de 2026'
 
 const E = LEGAL_ENTITY
 
@@ -58,7 +59,7 @@ export const legalContent: Record<LegalDoc, { title: string; sections: { heading
       },
       {
         heading: '8. Cancelación y reembolsos',
-        body: '«PENDIENTE: definir con el área legal y comercial cuándo surte efecto la cancelación de una membresía pagada (al término del periodo pagado o de inmediato), si procede algún reembolso, total o proporcional, y si se reembolsa el pago de un Certificado BRC cuya solicitud es rechazada o cancelada.» El usuario puede solicitar la cancelación escribiendo a contacto@bithauss.com. La falta de pago de un cargo domiciliado podrá dar lugar a la suspensión o cancelación de la membresía.',
+        body: 'Las membresías pagadas por anticipado no son reembolsables: si el usuario cancela, no procede la devolución de ninguna parte del monto pagado. El pago del Certificado BRC cubre un servicio que se presta desde que se ingresa la solicitud: la revisión documental y las consultas que el Notario realiza ante el Registro Público de la Propiedad, el Catastro y el organismo operador del agua, cuyos derechos paga la Notaría a las autoridades y no son reembolsables. Por ello, si la solicitud de Certificado BRC es rechazada, no procede reembolso; BitHauss informará al usuario las inconsistencias encontradas y lo que debe hacer para solucionarlas, y le otorgará un descuento del 20% sobre el precio del Certificado BRC cuando vuelva a ingresar el trámite. Cuando, durante la revisión, BitHauss requiera documentación adicional y otorgue un plazo para entregarla, no se realiza un nuevo cobro: el trámite continúa con el mismo pago una vez que el usuario la entregue dentro de dicho plazo. El usuario puede solicitar la cancelación de su membresía escribiendo a contacto@bithauss.com. La falta de pago de un cargo domiciliado podrá dar lugar a la suspensión o cancelación de la membresía.',
       },
       {
         heading: '9. Propiedad Intelectual',

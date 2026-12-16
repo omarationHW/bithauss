@@ -825,7 +825,7 @@ export default function ExpedienteDetailPage() {
   /** Opens the Certificado Notarial through a short-lived signed URL. */
   /**
    * Emite el certificado BRC desde el expediente (mismo endpoint que el panel
-   * /admin/brc). El API valida el Certificado Notarial vigente y la puerta de
+   * /dashboard/admin/emision-brc). El API valida el Certificado Notarial vigente y la puerta de
    * pago (exenta mientras los pagos en línea estén pausados).
    */
   async function handleIssueBrc() {

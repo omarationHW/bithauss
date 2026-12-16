@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Cómo funciona la certificación BRC',
   alternates: { canonical: '/como-funciona' },
   description:
-    'Descubre como funciona BitHauss: la plataforma mas segura para comprar, vender e invertir en bienes raices en Mexico con certificacion BRC.',
+    'Descubre cómo funciona BitHauss: la plataforma más segura para comprar, vender e invertir en bienes raíces en México con certificación BRC.',
 }
 
 /* -------------------------------------------------------------------------- */
