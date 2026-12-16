@@ -248,6 +248,26 @@ const QUINTANA_ROO_MUNICIPALITY_CITY: Record<string, string> = {
 const fold = (s: string) =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
+/**
+ * Filtro PostgREST para una ciudad, incluyendo el municipio con que el
+ * catálogo la guarda: "Cancún" también encuentra city="Benito Juárez" de
+ * Quintana Roo (sin traer la alcaldía Benito Juárez de la CDMX). `city` ya
+ * viene sanitizado y con acentos convertidos a comodín.
+ */
+export function cityFilter(city: string): string {
+  const terms = [`city.ilike."*${city}*"`];
+  // `city` trae "_" donde había acento: se compara como comodín de una letra.
+  const asked = new RegExp(`^${fold(city).replace(/[^a-z0-9_ ]/g, '').replace(/_/g, '.')}$`);
+  for (const [municipality, known] of Object.entries(QUINTANA_ROO_MUNICIPALITY_CITY)) {
+    if (asked.test(fold(known))) {
+      // Vocales como comodín para que "juarez" encuentre "Juárez".
+      const pattern = municipality.replace(/[aeiou]/g, '_').replace(/\./g, '*');
+      terms.push(`and(city.ilike."*${pattern}*",state.ilike."*quintana*")`);
+    }
+  }
+  return terms.length === 1 ? terms[0]! : `or(${terms.join(',')})`;
+}
+
 export function displayCity(city: string | null | undefined, state: string | null | undefined): string | null {
   const name = city?.trim();
   if (!name) return null;
@@ -1039,7 +1059,7 @@ export class PropertiesService {
       if (city || neighborhood) {
         // Coordinate-less listings matching the text, as a lower-priority tier.
         const text = [
-          city ? `city.ilike."*${city}*"` : null,
+          city ? cityFilter(city) : null,
           state ? `state.ilike."*${state}*"` : null,
           neighborhood ? `neighborhood.ilike."*${neighborhood}*"` : null,
         ]
@@ -1050,7 +1070,10 @@ export class PropertiesService {
         query = query.or(`and(${box})`);
       }
     } else {
-      if (city) query = query.ilike('city', `%${city}%`);
+      if (city) {
+        const filter = cityFilter(city);
+        query = filter.startsWith('or(') ? query.or(filter.slice(3, -1)) : query.ilike('city', `%${city}%`);
+      }
       if (state) query = query.ilike('state', `%${state}%`);
       if (neighborhood) query = query.ilike('neighborhood', `%${neighborhood}%`);
     }
