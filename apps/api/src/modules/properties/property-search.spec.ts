@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 
-import { PropertiesService, accentInsensitive, displayCity } from './properties.service';
+import { PropertiesService, accentInsensitive, cityFilter, displayCity } from './properties.service';
 import type { SupabaseConfigService } from '../../config/supabase.config';
 
 /* ------------------------------------------------------------------ */
@@ -365,5 +365,26 @@ describe('displayCity', () => {
     expect(displayCity('Benito Juárez', 'Ciudad de México')).toBe('Benito Juárez');
     expect(displayCity('Benito Juárez', null)).toBe('Benito Juárez');
     expect(displayCity('  ', 'Jalisco')).toBeNull();
+  });
+});
+
+describe('cityFilter', () => {
+  it('Cancún también busca el municipio Benito Juárez, solo en Quintana Roo', () => {
+    const f = cityFilter(accentInsensitive('Cancún'));
+    expect(f).toBe('or(city.ilike."*Canc_n*",and(city.ilike."*b_n_t_ j__r_z*",state.ilike."*quintana*"))');
+    expect(cityFilter('Cancun')).toContain('b_n_t_ j__r_z');
+    expect(cityFilter('Playa del Carmen')).toContain('s_l_d_r_d_d');
+  });
+  it('otras ciudades quedan igual', () => {
+    expect(cityFilter('Guadalajara')).toBe('city.ilike."*Guadalajara*"');
+    expect(cityFilter('Benito Ju_rez')).toBe('city.ilike."*Benito Ju_rez*"');
+  });
+  it('la búsqueda por ciudad usa el filtro con alias', async () => {
+    const { service, queries } = makeSupabase([[row({ city: 'Benito Juárez', state: 'Quintana Roo' })]]);
+    const res = await service.searchForAssistant({ type: 'DEPARTAMENTO', city: 'Cancún' });
+    expect(res.hits).toHaveLength(1);
+    const ors = callsOf(nth(queries, 0), 'or').map((c) => String(c[1]));
+    expect(ors.some((o) => o.includes('b_n_t_ j__r_z') && o.includes('quintana'))).toBe(true);
+    expect(callsOf(nth(queries, 0), 'ilike').some((c) => c[1] === 'city')).toBe(false);
   });
 });
