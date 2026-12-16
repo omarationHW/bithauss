@@ -233,6 +233,30 @@ const ASSISTANT_SEARCH_COLUMNS =
 
 /** Rows fetched per query; ranking and radius filtering happen in JS. */
 const ASSISTANT_CANDIDATE_LIMIT = 50;
+
+/**
+ * Municipios que la gente conoce por el nombre de su ciudad principal. El
+ * catálogo guarda el municipio; al sugerir ciudades se muestra el nombre que
+ * alguien escribiría (y que el geocodificador sí encuentra).
+ */
+const QUINTANA_ROO_MUNICIPALITY_CITY: Record<string, string> = {
+  'benito juarez': 'Cancún',
+  solidaridad: 'Playa del Carmen',
+  'othon p. blanco': 'Chetumal',
+};
+
+const fold = (s: string) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+export function displayCity(city: string | null | undefined, state: string | null | undefined): string | null {
+  const name = city?.trim();
+  if (!name) return null;
+  // "Benito Juárez" también es alcaldía de la CDMX: solo se traduce en Q. Roo.
+  // Sin estado no se puede saber, así que se deja el nombre tal cual.
+  const inQuintanaRoo = /quintana|q\.?\s*roo/.test(fold(state ?? ''));
+  return (inQuintanaRoo && QUINTANA_ROO_MUNICIPALITY_CITY[fold(name)]) || name;
+}
+
 const ASSISTANT_DEFAULT_LIMIT = 5;
 const ASSISTANT_MAX_LIMIT = 10;
 const ASSISTANT_DEFAULT_RADIUS_KM = 3;
@@ -925,7 +949,7 @@ export class PropertiesService {
     let cities: { city: string; count: number }[] = [];
     if (sameKind.length === 0) {
       const supabase = this.supabaseConfig.getAdminClient();
-      let query = supabase.from('properties').select('city').eq('status', 'PUBLICADO');
+      let query = supabase.from('properties').select('city, state').eq('status', 'PUBLICADO');
       if (c.type) query = query.eq('type', c.type);
       if (c.operation) {
         const ops = operationsMatching(c.operation);
@@ -936,8 +960,8 @@ export class PropertiesService {
         this.logger.error(`Assistant diagnosis failed: ${error.message}`);
       } else {
         const counts = new Map<string, number>();
-        for (const row of (data ?? []) as { city: string | null }[]) {
-          const city = row.city?.trim();
+        for (const row of (data ?? []) as { city: string | null; state?: string | null }[]) {
+          const city = displayCity(row.city, row.state);
           if (city) counts.set(city, (counts.get(city) ?? 0) + 1);
         }
         cities = [...counts.entries()]

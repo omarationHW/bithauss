@@ -220,6 +220,27 @@ describe('AssistantService.chat — tool flow', () => {
     expect(res.properties).toEqual([]);
   });
 
+  it('ciudad por nombre sin resultados: reintenta alrededor de la ciudad en el mapa (Cancún = municipio Benito Juárez)', async () => {
+    const { service, properties, geocoder } = setup();
+    properties.searchForAssistant
+      .mockResolvedValueOnce({ hits: [], relaxed: false, relaxed_fields: [] })
+      .mockResolvedValueOnce(RESULT);
+    geocoder.geocode.mockResolvedValueOnce({ lat: 21.16, lng: -86.85, extent_km: 12 });
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(toolCallResponse({ type: 'DEPARTAMENTO', operation: 'VENTA', city: 'Cancún' })))
+      .mockResolvedValueOnce(jsonResponse(textResponse('Encontré un departamento en Cancún.')));
+
+    const res = await service.chat([{ role: 'user', content: 'Departamento en venta en Cancún' }]);
+
+    expect(geocoder.geocode).toHaveBeenCalledWith('Cancún');
+    const second = properties.searchForAssistant.mock.calls[1][0];
+    expect(second).toMatchObject({ city: 'Cancún', near: { lat: 21.16, lng: -86.85, radius_km: 12 } });
+    expect(properties.diagnoseEmptyAssistantSearch).not.toHaveBeenCalled();
+    expect(res.properties).toEqual([HIT]);
+    const tool = requestBody(fetchMock, 1).messages.find((m: { role: string }) => m.role === 'tool');
+    expect(JSON.parse(tool.content).nota).toContain('municipio');
+  });
+
   it('si el diagnóstico falla, la búsqueda vacía sigue respondiendo', async () => {
     const { service, properties } = setup();
     properties.searchForAssistant.mockResolvedValue({ hits: [], relaxed: false, relaxed_fields: [] });
