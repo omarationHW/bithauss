@@ -83,7 +83,14 @@ function requestBody(fetchMock: jest.SpyInstance, n: number) {
 }
 
 function setup(env?: Record<string, string>) {
-  const properties = { searchForAssistant: jest.fn().mockResolvedValue(RESULT) };
+  const properties = {
+    searchForAssistant: jest.fn().mockResolvedValue(RESULT),
+    diagnoseEmptyAssistantSearch: jest.fn().mockResolvedValue({
+      in_place: 0,
+      same_kind_in_place: 0,
+      cities_with_inventory: [],
+    }),
+  };
   const geocoder = { geocode: jest.fn().mockResolvedValue({ lat: 21.16, lng: -86.81 }) };
   const service = new AssistantService(
     config(env),
@@ -174,6 +181,67 @@ describe('AssistantService.chat — tool flow', () => {
     const res = await service.chat(USER);
     expect(properties.searchForAssistant).toHaveBeenCalledTimes(2);
     expect(res.properties).toEqual([]);
+  });
+
+  it('sin resultados: dice al modelo que no hay nada en la zona y dónde sí hay, sin "relajado"', async () => {
+    const { service, properties } = setup();
+    // Relajó el precio y aun así nada: antes esto se leía como "hay opciones parecidas".
+    properties.searchForAssistant.mockResolvedValue({ hits: [], relaxed: true, relaxed_fields: ['price'] });
+    properties.diagnoseEmptyAssistantSearch.mockResolvedValue({
+      in_place: 0,
+      same_kind_in_place: 0,
+      cities_with_inventory: [
+        { city: 'Cancún', count: 40 },
+        { city: 'Playa del Carmen', count: 12 },
+      ],
+    });
+    fetchMock
+      .mockResolvedValueOnce(
+        jsonResponse(toolCallResponse({ type: 'CASA', operation: 'RENTA', city: 'Guadalajara', price_max: 25000 })),
+      )
+      .mockResolvedValueOnce(jsonResponse(textResponse('Por ahora no tenemos casas en Guadalajara.')));
+
+    const res = await service.chat([{ role: 'user', content: 'Casa en renta en Guadalajara por menos de $25,000' }]);
+
+    expect(properties.diagnoseEmptyAssistantSearch).toHaveBeenCalledWith(
+      expect.objectContaining({ city: 'Guadalajara', type: 'CASA', operation: 'RENTA' }),
+    );
+    const tool = requestBody(fetchMock, 1).messages.find((m: { role: string }) => m.role === 'tool');
+    const payload = JSON.parse(tool.content);
+    expect(payload.total).toBe(0);
+    expect(payload.relajado).toBe(false);
+    expect(payload.se_flexibilizo).toBeUndefined();
+    expect(payload.sin_resultados).toEqual({
+      en_la_zona: 0,
+      del_tipo_en_la_zona: 0,
+      ciudades_con_inventario: ['Cancún', 'Playa del Carmen'],
+    });
+    expect(res.relaxed).toBe(false);
+    expect(res.properties).toEqual([]);
+  });
+
+  it('si el diagnóstico falla, la búsqueda vacía sigue respondiendo', async () => {
+    const { service, properties } = setup();
+    properties.searchForAssistant.mockResolvedValue({ hits: [], relaxed: false, relaxed_fields: [] });
+    properties.diagnoseEmptyAssistantSearch.mockRejectedValue(new Error('db down'));
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(toolCallResponse({ type: 'CASA', city: 'Mérida' })))
+      .mockResolvedValueOnce(jsonResponse(textResponse('No encontré casas en Mérida.')));
+
+    const res = await service.chat(USER);
+    const tool = requestBody(fetchMock, 1).messages.find((m: { role: string }) => m.role === 'tool');
+    expect(JSON.parse(tool.content)).toMatchObject({ total: 0, relajado: false });
+    expect(JSON.parse(tool.content).error).toBeUndefined();
+    expect(res.reply).toContain('Mérida');
+  });
+
+  it('no diagnostica cuando sí hay resultados', async () => {
+    const { service, properties } = setup();
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(toolCallResponse({ type: 'OFICINA', city: 'Cancún' })))
+      .mockResolvedValueOnce(jsonResponse(textResponse('Encontré una oficina.')));
+    await service.chat(USER);
+    expect(properties.diagnoseEmptyAssistantSearch).not.toHaveBeenCalled();
   });
 
   it('sends system prompt first, cost limits, and a compact tool result without image URLs', async () => {

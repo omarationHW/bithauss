@@ -65,3 +65,17 @@ export interface PropertySearchResult {
   /** Which criteria were loosened, e.g. ["area", "radius", "price"]. */
   relaxed_fields: string[];
 }
+
+/**
+ * Why a search came back empty, so the assistant can say something true
+ * ("no tenemos nada en Guadalajara") instead of guessing ("sube tu presupuesto").
+ * Counts are "at least" (capped at the candidate limit), enough to tell 0 from some.
+ */
+export interface EmptySearchDiagnosis {
+  /** Published listings in the requested place, any type/price/size. null when no place was asked. */
+  in_place: number | null;
+  /** Published listings of the requested type and operation in that place, any price/size. */
+  same_kind_in_place: number;
+  /** Where there IS inventory of the requested type/operation, most first. Only when same_kind_in_place is 0. */
+  cities_with_inventory: { city: string; count: number }[];
+}
