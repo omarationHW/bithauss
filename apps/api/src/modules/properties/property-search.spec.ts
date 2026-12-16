@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 
-import { PropertiesService, accentInsensitive } from './properties.service';
+import { PropertiesService, accentInsensitive, displayCity } from './properties.service';
 import type { SupabaseConfigService } from '../../config/supabase.config';
 
 /* ------------------------------------------------------------------ */
@@ -353,5 +353,17 @@ describe('PropertiesService.diagnoseEmptyAssistantSearch', () => {
     const d = await service.diagnoseEmptyAssistantSearch({ type: 'BODEGA' });
     expect(d.in_place).toBeNull();
     expect(d.cities_with_inventory).toEqual([{ city: 'Cancún', count: 1 }]);
+  });
+});
+
+describe('displayCity', () => {
+  it('muestra la ciudad conocida para municipios de Quintana Roo', () => {
+    expect(displayCity('Benito Juárez', 'Quintana Roo')).toBe('Cancún');
+    expect(displayCity('Solidaridad', 'Q. Roo')).toBe('Playa del Carmen');
+  });
+  it('no toca la alcaldía Benito Juárez de la CDMX ni nombres sin estado', () => {
+    expect(displayCity('Benito Juárez', 'Ciudad de México')).toBe('Benito Juárez');
+    expect(displayCity('Benito Juárez', null)).toBe('Benito Juárez');
+    expect(displayCity('  ', 'Jalisco')).toBeNull();
   });
 });

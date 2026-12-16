@@ -8,6 +8,7 @@ import { ConfigService } from '@nestjs/config';
 
 import {
   AREA_RADIUS_CAP_KM,
+  DEFAULT_RADIUS_KM,
   CHAT_API_VERSION,
   LLM_MAX_TOKENS,
   LLM_TEMPERATURE,
@@ -188,6 +189,23 @@ export class AssistantService {
           note = 'Se buscó por nombre de la zona porque el punto en el mapa no tenía resultados.';
         }
       }
+      if (result.hits.length === 0) {
+        // The listing's `city` is often the municipality ("Benito Juárez" for
+        // Cancún, "Solidaridad" for Playa del Carmen), so a city NAME can miss
+        // everything. Place the city on the map and search around it instead.
+        const aroundCity = await this.aroundCity(criteria);
+        if (aroundCity) {
+          const byMap = await this.properties.searchForAssistant(aroundCity);
+          if (byMap.hits.length > 0) {
+            criteria = aroundCity;
+            result = byMap;
+            note = 'Se buscó alrededor de la ciudad en el mapa; algunos inmuebles aparecen con el nombre de su municipio.';
+          } else {
+            // Better diagnosis input: the map catches listings filed by municipality.
+            criteria = aroundCity;
+          }
+        }
+      }
       this.logger.log(`assistant search ${describeSearch(criteria)} hits=${result.hits.length} relaxed=${result.relaxed_fields.join('+') || '-'}`);
       // Nothing found: find out why, so the reply says something true.
       const empty = result.hits.length === 0 ? await this.diagnoseEmpty(criteria) : null;
@@ -198,6 +216,21 @@ export class AssistantService {
         content: JSON.stringify({ error: 'busqueda_no_disponible' }),
         result: null,
       };
+    }
+  }
+
+  /** City searched by name (no map point yet) → same search around the city's point. */
+  private async aroundCity(c: PropertySearchCriteria): Promise<PropertySearchCriteria | null> {
+    if (!c.city || c.near) return null;
+    try {
+      const point = await this.geocoder.geocode(
+        [c.city, c.state].filter(Boolean).join(', '),
+      );
+      if (!point) return null;
+      const radius = Math.min(AREA_RADIUS_CAP_KM, Math.max(DEFAULT_RADIUS_KM, point.extent_km ?? 0));
+      return { ...c, near: { lat: point.lat, lng: point.lng, radius_km: radius } };
+    } catch {
+      return null;
     }
   }
 
