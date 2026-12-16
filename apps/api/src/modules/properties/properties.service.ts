@@ -11,6 +11,7 @@ import type {
   PropertySearchCriteria,
   PropertySearchHit,
   PropertySearchResult,
+  EmptySearchDiagnosis,
 } from './property-search.types';
 
 // ────────────────────────────────────────────────────────────
@@ -885,6 +886,72 @@ export class PropertiesService {
     }
 
     return { hits, relaxed: relaxedFields.length > 0, relaxed_fields: relaxedFields };
+  }
+
+  /**
+   * Called only when searchForAssistant found nothing, even relaxed. Tells
+   * apart "nothing in that place", "nothing of that kind there" and "there
+   * is, but outside the price/size asked" — three different honest answers.
+   */
+  async diagnoseEmptyAssistantSearch(
+    criteria: PropertySearchCriteria,
+  ): Promise<EmptySearchDiagnosis> {
+    const c = criteria ?? {};
+    const lat = toNum(c.near?.lat);
+    const lng = toNum(c.near?.lng);
+    const near =
+      lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+        ? { lat, lng }
+        : null;
+    const radius = near
+      ? Math.min(positive(c.near?.radius_km) ?? ASSISTANT_DEFAULT_RADIUS_KM, ASSISTANT_MAX_RADIUS_KM)
+      : null;
+    const open: AssistantSearchPlan = {
+      area_min: null,
+      area_max: null,
+      price_min: null,
+      price_max: null,
+      radius_km: radius,
+      keywords: '',
+    };
+    const place = { city: c.city, state: c.state, neighborhood: c.neighborhood };
+    const hasPlace = !!(near || c.city || c.state || c.neighborhood);
+
+    const [inPlace, sameKind] = await Promise.all([
+      hasPlace ? this.fetchAssistantCandidates(place, near, open) : Promise.resolve(null),
+      this.fetchAssistantCandidates({ ...place, type: c.type, operation: c.operation }, near, open),
+    ]);
+
+    let cities: { city: string; count: number }[] = [];
+    if (sameKind.length === 0) {
+      const supabase = this.supabaseConfig.getAdminClient();
+      let query = supabase.from('properties').select('city').eq('status', 'PUBLICADO');
+      if (c.type) query = query.eq('type', c.type);
+      if (c.operation) {
+        const ops = operationsMatching(c.operation);
+        query = ops.length > 1 ? query.in('operation', ops) : query.eq('operation', ops[0]);
+      }
+      const { data, error } = await query.limit(5000);
+      if (error) {
+        this.logger.error(`Assistant diagnosis failed: ${error.message}`);
+      } else {
+        const counts = new Map<string, number>();
+        for (const row of (data ?? []) as { city: string | null }[]) {
+          const city = row.city?.trim();
+          if (city) counts.set(city, (counts.get(city) ?? 0) + 1);
+        }
+        cities = [...counts.entries()]
+          .map(([city, count]) => ({ city, count }))
+          .sort((x, y) => y.count - x.count)
+          .slice(0, 5);
+      }
+    }
+
+    return {
+      in_place: inPlace ? inPlace.length : null,
+      same_kind_in_place: sameKind.length,
+      cities_with_inventory: cities,
+    };
   }
 
   private async fetchAssistantCandidates(

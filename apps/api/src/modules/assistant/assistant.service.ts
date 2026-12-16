@@ -161,7 +161,8 @@ export class AssistantService {
     return {
       reply: reply || EMPTY_REPLY,
       properties: (lastSearch?.hits ?? []) as PropertySearchHit[],
-      relaxed: lastSearch?.relaxed ?? false,
+      // Sin resultados no hay "opciones parecidas" que anunciar.
+      relaxed: !!lastSearch?.relaxed && lastSearch.hits.length > 0,
     };
   }
 
@@ -188,13 +189,25 @@ export class AssistantService {
         }
       }
       this.logger.log(`assistant search ${describeSearch(criteria)} hits=${result.hits.length} relaxed=${result.relaxed_fields.join('+') || '-'}`);
-      return { content: compactSearchResult(result, note), result };
+      // Nothing found: find out why, so the reply says something true.
+      const empty = result.hits.length === 0 ? await this.diagnoseEmpty(criteria) : null;
+      return { content: compactSearchResult(result, note, empty), result };
     } catch (err) {
       this.logger.error(`searchForAssistant falló: ${(err as Error).message}`);
       return {
         content: JSON.stringify({ error: 'busqueda_no_disponible' }),
         result: null,
       };
+    }
+  }
+
+  /** Best effort: without a diagnosis the reply just says nothing was found. */
+  private async diagnoseEmpty(criteria: PropertySearchCriteria) {
+    try {
+      return await this.properties.diagnoseEmptyAssistantSearch(criteria);
+    } catch (err) {
+      this.logger.error(`diagnoseEmptyAssistantSearch falló: ${(err as Error).message}`);
+      return null;
     }
   }
 
